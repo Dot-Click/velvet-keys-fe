@@ -2,6 +2,7 @@ import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { LogoHorizontal } from "@/components/brand";
+import { IllustrativeNote } from "./illustrative-note";
 
 export function LuxuryFooter() {
   const { t } = useTranslation(["landing", "common"]);
@@ -9,7 +10,7 @@ export function LuxuryFooter() {
   return (
     <footer className="relative bg-[#0B0B0B] border-t border-border/70 pt-20 pb-16 px-6 sm:px-10 lg:px-16 overflow-hidden">
       {/* Background ambient gold gradient */}
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] rounded-full bg-primary/4 blur-[140px] -z-10" />
+      <div className="pointer-events-none hidden md:block absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] rounded-full bg-primary/4 blur-[140px] -z-10" />
 
       <div className="mx-auto max-w-7xl space-y-16">
         {/* Oversized VELVET KEYS Wordmark across full width in outlined serif */}
@@ -54,6 +55,8 @@ export function LuxuryFooter() {
             </a>
           </nav>
         </div>
+
+        <IllustrativeNote className="justify-center text-center" />
 
         {/* Sub-footer Copyright and Discretion notice */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-muted-foreground/80 uppercase font-mono tracking-widest pt-4">

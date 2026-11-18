@@ -486,6 +486,7 @@
     "statusUpdated": "Ticket updated",
     "statusUpdatedBody": "Moved to {{status}}.",
     "titleRequired": "Enter a title for the repair.",
+    "photosFailed": "{{count}} photo(s) could not be uploaded. The repair was saved without them.",
     "ticketCreated": "Repair ticket created",
     "ticketCreatedBody": "{{title}} assigned to {{worker}}.",
     "openHint": "Across all your properties",

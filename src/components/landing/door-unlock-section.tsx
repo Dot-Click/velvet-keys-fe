@@ -203,7 +203,7 @@ export function DoorUnlockSection() {
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center px-4 sm:px-8">
         {/* Background Atmosphere */}
         <div className="pointer-events-none absolute inset-0 bg-radial from-[#121212] via-[#0B0B0B] to-black -z-30" />
-        <div className="pointer-events-none absolute size-[800px] rounded-full bg-primary/[0.04] blur-[160px] -z-20" />
+        <div className="pointer-events-none hidden md:block absolute size-[800px] rounded-full bg-primary/[0.04] blur-[160px] -z-20" />
 
         {/* ========================================================
             REVEALED CONTENT: Owner Dashboard Mockup Behind the Doors
@@ -260,6 +260,7 @@ export function DoorUnlockSection() {
             gross={YTD.gross}
             str={YTD.str}
             ltr={YTD.ltr}
+            otaFee={YTD.otaFee}
             commissionPct={MONTH.commissionPct}
             commission={YTD.commission}
             costs={YTD.costs}

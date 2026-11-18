@@ -28,9 +28,10 @@
     "ltr": "LTR",
     "splitLabel": "Short-term {{str}}, long-term {{ltr}}",
     "gross": "Gross revenue",
-    "commission": "Commission {{pct}}%",
+    "commission": "Commission {{pct}}% (after channel fees)",
     "costs": "Operating costs",
-    "net": "Net profit"
+    "net": "Net profit",
+    "otaFee": "Airbnb / Booking.com fees"
   },
   "reveal": {
     "live": "Live",
@@ -201,7 +202,7 @@
       ],
       "repair": "Chilled water loop calibration",
       "earnedHeading": "Commission earned this month",
-      "strCommission": "STR commission ({{pct}}%)",
+      "strCommission": "STR commission ({{pct}}%, after fees)",
       "ltrCommission": "LTR commission ({{pct}}%)",
       "earned": "Commission earned"
     },
@@ -266,7 +267,7 @@
     "events": {
       "booking": "New booking · {{platform}}",
       "stay": "{{property}} · {{nights}} nights",
-      "commission": "Commission {{pct}}% · {{amount}}",
+      "commission": "Commission {{pct}}% on net · {{amount}}",
       "availability": "Availability updated on both channels",
       "blocked": "{{property}} · {{from}} to {{to}} blocked",
       "rate": "Nightly rate updated on both channels",
@@ -283,7 +284,7 @@
       },
       "commission": {
         "title": "Commission included",
-        "desc": "Each booking arrives with its gross amount and the commission it earns."
+        "desc": "Each booking arrives with its gross amount, the platform fee and the commission it earns."
       }
     }
   },
@@ -392,7 +393,7 @@
     "commission": {
       "tag": "Transparent earnings",
       "title": "Commission and net profit",
-      "body": "Set a commission per owner. Every statement shows gross revenue, the short-term and long-term split, the commission, the costs and the net profit, in dirhams.",
+      "body": "Set a commission per owner. On Airbnb and Booking.com bookings it is charged after the platform’s own fee. Every statement shows gross revenue, the short-term and long-term split, the platform fees, the commission, the costs and the net profit, in dirhams.",
       "footer": "STR and LTR on one statement"
     }
   },
@@ -429,5 +430,8 @@
     "signUp": "Sign up",
     "signIn": "Sign in",
     "linksLabel": "Account"
+  },
+  "illustrative": {
+    "note": "All figures shown on this page are illustrative examples, not real client data. Your own dashboard shows only your real properties, bookings and revenue."
   }
 }

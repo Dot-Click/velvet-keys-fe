@@ -112,6 +112,7 @@ function OwnerMockup() {
         gross={MONTH.gross}
         str={MONTH.str}
         ltr={MONTH.ltr}
+        otaFee={MONTH.otaFee}
         commissionPct={MONTH.commissionPct}
         commission={MONTH.commission}
         costs={MONTH.costs}
@@ -348,7 +349,7 @@ export function TwoHorizonsSection() {
     >
       {/* Background ambient lighting */}
       <div
-        className="pointer-events-none absolute top-1/2 start-1/3 -translate-y-1/2 size-[650px] rounded-full blur-[190px] -z-10 transition-colors duration-700"
+        className="pointer-events-none hidden md:block absolute top-1/2 start-1/3 -translate-y-1/2 size-[650px] rounded-full blur-[190px] -z-10 transition-colors duration-700"
         style={{ backgroundColor: style.glow }}
       />
 

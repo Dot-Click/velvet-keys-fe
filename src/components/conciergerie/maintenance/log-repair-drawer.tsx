@@ -83,16 +83,25 @@ function RepairForm({ onDone }: { onDone: () => void }) {
   const uploaded = React.useRef(new Map<File, string>());
   const create = usePanelMutation(async (input: RepairInput) => {
     // Each photo goes browser -> storage directly; a retry skips the ones already uploaded
+    // A failed photo upload (storage unreachable, CORS, bucket not activated) must never block the
+    // repair itself: the ticket is created with the photos that did upload and the user is told
+    // how many were skipped, instead of the whole "Log repair" action failing.
     const photoFileIds: string[] = [];
+    let failedPhotos = 0;
     for (const file of input.files) {
       let fileId = uploaded.current.get(file);
       if (!fileId) {
-        fileId = await filesService.upload(file, "ticket_photo");
-        uploaded.current.set(file, fileId);
+        try {
+          fileId = await filesService.upload(file, "ticket_photo");
+          uploaded.current.set(file, fileId);
+        } catch {
+          failedPhotos += 1;
+          continue;
+        }
       }
       photoFileIds.push(fileId);
     }
-    return ticketsService.create({
+    const ticket = await ticketsService.create({
       unitId: input.unitId,
       title: input.title,
       description: input.description,
@@ -101,6 +110,7 @@ function RepairForm({ onDone }: { onDone: () => void }) {
       estCostMinor: input.estCostMinor,
       ...(photoFileIds.length > 0 ? { photoFileIds } : {}),
     });
+    return { ticket, failedPhotos };
   });
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [title, setTitle] = React.useState("");
@@ -142,7 +152,12 @@ function RepairForm({ onDone }: { onDone: () => void }) {
     setTitleError(!trimmedTitle);
     setDescriptionError(!trimmedDescription);
     setCostError(invalidCost);
-    if (!trimmedTitle || !trimmedDescription || invalidCost || !unitId) return;
+    if (!unitId) {
+      // Used to return silently, so the button looked dead when a property had no active unit.
+      toast.error(t("maintenance.noUnits"));
+      return;
+    }
+    if (!trimmedTitle || !trimmedDescription || invalidCost) return;
     const worker = workers.data?.find((item) => item.id === workerId);
     create.mutate(
       {
@@ -155,7 +170,10 @@ function RepairForm({ onDone }: { onDone: () => void }) {
         files,
       },
       {
-        onSuccess: () => {
+        onSuccess: ({ failedPhotos }) => {
+          if (failedPhotos > 0) {
+            toast.warning(t("maintenance.photosFailed", { count: failedPhotos }));
+          }
           toast.success(t("maintenance.ticketCreated"), {
             description: worker
               ? t("maintenance.ticketCreatedBody", { title: trimmedTitle, worker: worker.name })

@@ -3,17 +3,17 @@ import axios, { AxiosError, type AxiosInstance, type InternalAxiosRequestConfig 
 // =====================================================================================
 // API BASE URL — the ONE place in the codebase that knows where the backend lives.
 //
-// In production this is a RELATIVE path. The frontend (Vercel) and backend (Railway) are on
-// different registrable domains, so a direct cross-site call made the refresh-token cookie a
-// third-party cookie -- blocked outright by Safari, and increasingly by Chrome, regardless of
-// SameSite=None. Calling our own origin and letting vercel.json rewrite /api/* to Railway
-// server-side makes every request same-origin, so the cookie is first-party and always sent.
-//
-// To deploy to production, comment out the localhost line below and uncomment the relative
-// path. To switch back to local development, reverse it (there is no Vercel rewrite locally).
+// Default: the RELATIVE path "/api/v1". The frontend (Vercel) and backend (Railway) are on
+// different registrable domains, so a direct cross-site call would make the refresh-token
+// cookie a third-party cookie -- blocked by Safari and increasingly Chrome. Calling our own
+// origin keeps every request same-origin, so the cookie is first-party and always sent:
+//   - production: vercel.json rewrites /api/* to Railway;
+//   - local dev:  vite.config.ts proxies /api/* to VITE_DEV_API_TARGET (default
+//                 http://localhost:8000; set it to the Railway URL to develop against the
+//                 deployed backend).
+// Nobody has to hand-edit this file. Only set VITE_API_URL to bypass the proxy entirely.
 // =====================================================================================
-// const API_URL = "http://localhost:8000/api/v1"; // LOCAL — active for development
-const API_URL = "/api/v1"; // PRODUCTION — relative, proxied to Railway by vercel.json
+const API_URL: string = (import.meta.env["VITE_API_URL"] as string | undefined) || "/api/v1";
 
 /** The backend's standard error body: { error: { code, message, details } }. */
 export interface ApiErrorBody {

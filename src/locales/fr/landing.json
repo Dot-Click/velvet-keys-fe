@@ -28,9 +28,10 @@
     "ltr": "LTR",
     "splitLabel": "Courte durée {{str}}, longue durée {{ltr}}",
     "gross": "Revenu brut",
-    "commission": "Commission {{pct}} %",
+    "commission": "Commission {{pct}} % (après frais des plateformes)",
     "costs": "Charges d'exploitation",
-    "net": "Bénéfice net"
+    "net": "Bénéfice net",
+    "otaFee": "Frais Airbnb / Booking.com"
   },
   "reveal": {
     "live": "En direct",
@@ -201,7 +202,7 @@
       ],
       "repair": "Calibrage de la boucle d'eau glacée",
       "earnedHeading": "Commission gagnée ce mois-ci",
-      "strCommission": "Commission STR ({{pct}} %)",
+      "strCommission": "Commission STR ({{pct}} %, après frais)",
       "ltrCommission": "Commission LTR ({{pct}} %)",
       "earned": "Commission gagnée"
     },
@@ -266,7 +267,7 @@
     "events": {
       "booking": "Nouvelle réservation · {{platform}}",
       "stay": "{{property}} · {{nights}} nuits",
-      "commission": "Commission {{pct}} % · {{amount}}",
+      "commission": "Commission {{pct}} % sur le net · {{amount}}",
       "availability": "Disponibilités mises à jour sur les deux canaux",
       "blocked": "{{property}} · du {{from}} au {{to}} bloqué",
       "rate": "Tarif par nuit mis à jour sur les deux canaux",
@@ -283,7 +284,7 @@
       },
       "commission": {
         "title": "Commission incluse",
-        "desc": "Chaque réservation arrive avec son montant brut et la commission qu'elle rapporte."
+        "desc": "Chaque réservation arrive avec son montant brut, les frais de la plateforme et la commission qu'elle rapporte."
       }
     }
   },
@@ -392,7 +393,7 @@
     "commission": {
       "tag": "Gains transparents",
       "title": "Commission et bénéfice net",
-      "body": "Fixez une commission par propriétaire. Chaque relevé montre le revenu brut, la répartition courte et longue durée, la commission, les charges et le bénéfice net, en dirhams.",
+      "body": "Fixez une commission par propriétaire. Sur les réservations Airbnb et Booking.com, elle est calculée après les frais propres à la plateforme. Chaque relevé montre le revenu brut, la répartition courte et longue durée, les frais des plateformes, la commission, les charges et le bénéfice net, en dirhams.",
       "footer": "STR et LTR sur un seul relevé"
     }
   },
@@ -429,5 +430,8 @@
     "signUp": "S'inscrire",
     "signIn": "Se connecter",
     "linksLabel": "Compte"
+  },
+  "illustrative": {
+    "note": "Tous les chiffres affichés sur cette page sont des exemples illustratifs, pas des données clients réelles. Votre propre tableau de bord n’affiche que vos biens, réservations et revenus réels."
   }
 }

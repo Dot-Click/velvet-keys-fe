@@ -497,6 +497,7 @@
     "statusUpdated": "Ticket mis à jour",
     "statusUpdatedBody": "Déplacé vers {{status}}.",
     "titleRequired": "Saisissez un titre pour la réparation.",
+    "photosFailed": "{{count}} photo(s) n’ont pas pu être téléversée(s). La réparation a été enregistrée sans elles.",
     "ticketCreated": "Ticket de réparation créé",
     "ticketCreatedBody": "{{title}} attribué à {{worker}}.",
     "openHint": "Sur l'ensemble de vos biens",

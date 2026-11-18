@@ -60,7 +60,7 @@ export function HowItWorksSection() {
       className="relative px-6 py-28 sm:px-10 lg:px-16 lg:py-36 bg-[#0B0B0B] border-t border-border/70 overflow-hidden"
     >
       {/* Background radial glow */}
-      <div className="pointer-events-none absolute inset-x-0 top-1/3 mx-auto size-[650px] rounded-full bg-primary/4 blur-[180px] -z-10" />
+      <div className="pointer-events-none hidden md:block absolute inset-x-0 top-1/3 mx-auto size-[650px] rounded-full bg-primary/4 blur-[180px] -z-10" />
 
       {/* Header */}
       <div className="mx-auto max-w-4xl text-center space-y-4 mb-24">
@@ -254,6 +254,12 @@ export function HowItWorksSection() {
                   <div className="flex justify-between gap-3 text-muted-foreground">
                     <span>{t("landing:mock.gross")}</span>
                     <span className="text-foreground font-mono">{formatMAD(MONTH.gross)}</span>
+                  </div>
+                  <div className="flex justify-between gap-3 text-muted-foreground">
+                    <span>{t("landing:mock.otaFee")}</span>
+                    <span className="font-mono">
+                      <Deduction amount={MONTH.otaFee} />
+                    </span>
                   </div>
                   <div className="flex justify-between gap-3 text-muted-foreground">
                     <span className="text-primary">

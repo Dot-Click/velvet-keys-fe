@@ -76,6 +76,7 @@ export function PnlLedger({
   gross,
   str,
   ltr,
+  otaFee,
   commissionPct,
   commission,
   costs,
@@ -85,6 +86,8 @@ export function PnlLedger({
   gross: number;
   str: number;
   ltr: number;
+  /** Airbnb / Booking.com fees on the short stays; the commission is charged after them */
+  otaFee: number;
   commissionPct: number;
   commission: number;
   costs: number;
@@ -104,6 +107,13 @@ export function PnlLedger({
         <span className="font-mono font-medium text-foreground">{formatMAD(gross)}</span>
       </div>
       <SplitBar str={str} ltr={ltr} />
+
+      <div className="flex items-baseline justify-between gap-3 px-3 text-muted-foreground">
+        <span>{t("mock.otaFee")}</span>
+        <span className="font-mono">
+          <Deduction amount={otaFee} />
+        </span>
+      </div>
 
       <div className="flex items-baseline justify-between gap-3 rounded-lg border border-primary/25 bg-primary/[0.06] px-3 py-2">
         <span className="font-medium text-primary">

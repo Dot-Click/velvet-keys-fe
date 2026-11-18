@@ -6,14 +6,14 @@ export function AmbientDrift() {
 
   if (prefersReducedMotion) {
     return (
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden md:block">
         <div className="absolute top-1/4 left-1/3 size-160 rounded-full bg-primary/4 blur-[140px]" />
       </div>
     );
   }
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden md:block" aria-hidden="true">
       {/* Orb 1: Primary Warm Gold slow drift */}
       <motion.div
         animate={{

@@ -530,6 +530,7 @@
     "statusUpdated": "تم تحديث التذكرة",
     "statusUpdatedBody": "نُقلت إلى {{status}}.",
     "titleRequired": "أدخل عنوانًا للإصلاح.",
+    "photosFailed": "تعذّر رفع {{count}} صورة. تم حفظ الإصلاح بدونها.",
     "ticketCreated": "تم إنشاء تذكرة الإصلاح",
     "ticketCreatedBody": "أُسندت {{title}} إلى {{worker}}.",
     "openHint": "عبر جميع عقاراتك",

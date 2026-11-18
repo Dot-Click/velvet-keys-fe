@@ -67,7 +67,7 @@ export function FeatureBentoSection() {
       className="relative px-6 py-28 sm:px-10 lg:px-16 lg:py-36 bg-[#0B0B0B] overflow-hidden"
     >
       {/* Background Lighting */}
-      <div className="pointer-events-none absolute bottom-1/4 end-1/4 size-[600px] rounded-full bg-primary/4 blur-[180px] -z-10" />
+      <div className="pointer-events-none hidden md:block absolute bottom-1/4 end-1/4 size-[600px] rounded-full bg-primary/4 blur-[180px] -z-10" />
 
       {/* Header */}
       <div className="mx-auto max-w-4xl text-center space-y-4 mb-20">
@@ -330,6 +330,7 @@ export function FeatureBentoSection() {
             gross={MONTH.gross}
             str={MONTH.str}
             ltr={MONTH.ltr}
+            otaFee={MONTH.otaFee}
             commissionPct={MONTH.commissionPct}
             commission={MONTH.commission}
             costs={MONTH.costs}

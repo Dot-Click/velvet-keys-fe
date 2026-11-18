@@ -1,17 +1,39 @@
 /**
  * Illustrative figures behind every mockup on the landing page, in MAD. They are chosen to add up
  * (gross = STR + LTR, net = gross - commission - operating costs), so the page tells one story.
+ *
+ * Commission follows the real rule: on short-term bookings that came through Airbnb or
+ * Booking.com it is charged on the revenue AFTER the platform's own fee (gross - fee); on long-term
+ * rent it is charged on the rent collected. The sample assumes every short stay is a channel
+ * booking with a 15% platform fee.
  */
+
+export const COMMISSION_PCT = 20;
+export const OTA_FEE_PCT = 15;
+
+/** The platform fee on a channel booking amount, whole dirhams. */
+export const otaFeeOf = (strGross: number) => Math.round((strGross * OTA_FEE_PCT) / 100);
+
+/** Fee, the amount commission is charged on, and the commission itself, for a short/long split. */
+export function commissionOf(str: number, ltr: number, pct = COMMISSION_PCT) {
+  const otaFee = otaFeeOf(str);
+  const base = str - otaFee + ltr;
+  return { otaFee, base, commission: Math.round((base * pct) / 100) };
+}
 
 /** One month of an owner's portfolio. */
 export const MONTH = {
   gross: 184_000,
   str: 142_000,
   ltr: 42_000,
-  commissionPct: 20,
-  commission: 36_800,
+  commissionPct: COMMISSION_PCT,
+  /** Platform fees on the short stays: 15% of 142,000 */
+  otaFee: 21_300,
+  /** 20% of (142,000 - 21,300 + 42,000) */
+  commission: 32_540,
   costs: 17_200,
-  net: 130_000,
+  /** 184,000 - 17,200 - 32,540 */
+  net: 134_260,
 } as const;
 
 /** The same portfolio, year to date. */
@@ -19,11 +41,15 @@ export const YTD = {
   gross: 1_480_000,
   str: 1_140_000,
   ltr: 340_000,
-  commission: 296_000,
+  /** 15% of 1,140,000 */
+  otaFee: 171_000,
+  /** 20% of (1,140,000 - 171,000 + 340,000) */
+  commission: 261_800,
   costs: 138_000,
-  net: 1_046_000,
-  /** Net profit as a share of gross revenue */
-  margin: 70.7,
+  /** 1,480,000 - 138,000 - 261,800 */
+  net: 1_080_200,
+  /** Net profit as a share of gross revenue: 1,080,200 / 1,480,000 */
+  margin: 73.0,
 } as const;
 
 /** The best month of the year so far, which is the month the mockups show. */
@@ -75,8 +101,12 @@ export const RESIDENCE_FIGURES: Record<string, { str: number; ltr: number }> = {
 export const CONCIERGE_MONTH = {
   strGross: 155_300,
   ltrGross: 51_000,
-  commissionPct: 20,
-  strCommission: 31_060,
+  commissionPct: COMMISSION_PCT,
+  /** 15% of 155,300 */
+  strOtaFee: 23_295,
+  /** 20% of (155,300 - 23,295) */
+  strCommission: 26_401,
+  /** 20% of the 51,000 of rent collected (no platform fee on long-term rent) */
   ltrCommission: 10_200,
 } as const;
 

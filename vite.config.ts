@@ -83,7 +83,19 @@ const pwaPlugins = VitePWA({
   applyToEnvironment: (environment: { name: string }) => environment.name === "client",
 }));
 
+// Local dev: /api/* is proxied to the backend so the browser only ever talks to its own origin
+// (same as production, where vercel.json does the rewriting). Point VITE_DEV_API_TARGET at the
+// Railway URL to develop against the deployed backend; the default is a local FastAPI.
+const devApiTarget = process.env["VITE_DEV_API_TARGET"] || "http://localhost:8000";
+
 export default defineConfig({
+  vite: {
+    server: {
+      proxy: {
+        "/api": { target: devApiTarget, changeOrigin: true, secure: true },
+      },
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

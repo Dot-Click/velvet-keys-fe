@@ -162,7 +162,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
 function AppShellSkeleton() {
   return (
-    <div className="min-h-screen bg-[#0B0B0B] luxury-canvas" aria-busy="true">
+    <div className="min-h-dvh bg-[#0B0B0B] luxury-canvas" aria-busy="true">
       <aside className="fixed inset-y-0 start-0 hidden w-68 flex-col gap-4 border-e border-sidebar-border bg-[#0D0D0D]/95 p-6 lg:flex">
         <div className="gold-skeleton h-9 w-40" />
         <div className="gold-skeleton mt-4 h-6 w-32 rounded-full" />
@@ -252,7 +252,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
     <div
       ref={shellRef}
       data-shell={ops ? "operations" : undefined}
-      className="min-h-screen bg-[#0B0B0B] text-foreground luxury-canvas"
+      className="min-h-dvh bg-[#0B0B0B] text-foreground luxury-canvas"
     >
       {/* Texture noise & hairline subtle grid */}
       <div className="fixed inset-0 pointer-events-none texture-vein opacity-60 z-0" />
@@ -677,7 +677,13 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
           variants={ops ? opsPageVariants : pageMotionVariants}
           initial="initial"
           animate="animate"
-          className={ops ? "pb-24 md:pb-10" : showMobileNav ? "pb-28 lg:pb-16" : "pb-16"}
+          className={
+            ops
+              ? "pb-[calc(4rem+env(safe-area-inset-bottom)+2rem)] md:pb-10"
+              : showMobileNav
+                ? "pb-[calc(5rem+env(safe-area-inset-bottom)+2rem)] lg:pb-16"
+                : "pb-16"
+          }
         >
           {children}
         </motion.main>

@@ -5,7 +5,7 @@ import { formatMAD, formatPercent } from "@/lib/currency";
 import { LUXURY_EASE } from "@/lib/motion";
 import { AnimatedFigure } from "./animated-figure";
 import { GradedImage } from "./graded-image";
-import { MONTH, PEAK_MONTH_GROSS, PROPERTY_ROWS, YTD } from "./landing-figures";
+import { MONTH, PEAK_MONTH_GROSS, PROPERTY_ROWS, YTD, commissionOf } from "./landing-figures";
 import { Deduction, LTR_COLOR, PnlLedger, Pill, STR_COLOR, SplitBar } from "./landing-mockups";
 import { useLandingLocale } from "./use-landing-locale";
 
@@ -97,7 +97,7 @@ export function ProductRevealSection() {
       className="relative min-h-[300vh] overflow-x-clip bg-[#0B0B0B] px-6 sm:px-10 lg:px-16"
     >
       {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 size-[700px] rounded-full bg-primary/4 blur-[180px] -z-10" />
+      <div className="pointer-events-none hidden md:block absolute top-1/3 left-1/2 -translate-x-1/2 size-[700px] rounded-full bg-primary/4 blur-[180px] -z-10" />
 
       <div className="mx-auto max-w-7xl">
         {/* 2 columns, 5/7 split */}
@@ -242,6 +242,7 @@ export function ProductRevealSection() {
                           gross={YTD.gross}
                           str={YTD.str}
                           ltr={YTD.ltr}
+                          otaFee={YTD.otaFee}
                           commissionPct={MONTH.commissionPct}
                           commission={YTD.commission}
                           costs={YTD.costs}
@@ -389,12 +390,18 @@ export function ProductRevealSection() {
                               {formatMAD(MONTH.str)}
                             </span>
                           </div>
+                          <div className="flex items-baseline justify-between gap-3 px-3 text-muted-foreground">
+                            <span>{t("mock.otaFee")}</span>
+                            <span className="font-mono">
+                              <Deduction amount={MONTH.otaFee} />
+                            </span>
+                          </div>
                           <div className="flex items-baseline justify-between gap-3 rounded-lg border border-primary/25 bg-primary/[0.06] px-3 py-2">
                             <span className="font-medium text-primary">
                               {t("mock.commission", { pct: MONTH.commissionPct })}
                             </span>
                             <span className="font-mono text-primary">
-                              <Deduction amount={(MONTH.str * MONTH.commissionPct) / 100} />
+                              <Deduction amount={commissionOf(MONTH.str, 0).commission} />
                             </span>
                           </div>
                           <div className="flex items-baseline justify-between gap-3 border-t border-border/60 pt-2">
@@ -402,7 +409,7 @@ export function ProductRevealSection() {
                               {t("reveal.m2.ownerShare")}
                             </span>
                             <span className="font-mono text-sm font-semibold text-primary">
-                              {formatMAD(MONTH.str - (MONTH.str * MONTH.commissionPct) / 100)}
+                              {formatMAD(MONTH.str - commissionOf(MONTH.str, 0).commission)}
                             </span>
                           </div>
                         </div>
@@ -430,7 +437,7 @@ export function ProductRevealSection() {
 
                         {PROPERTY_ROWS.map((property, i) => {
                           const gross = property.str + property.ltr;
-                          const commission = (gross * MONTH.commissionPct) / 100;
+                          const { commission } = commissionOf(property.str, property.ltr);
                           return (
                             <motion.div
                               key={property.id}

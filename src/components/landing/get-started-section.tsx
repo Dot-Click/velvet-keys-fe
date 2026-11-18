@@ -36,7 +36,7 @@ export function GetStartedSection() {
       className="relative px-6 py-28 sm:px-10 lg:px-16 lg:py-36 bg-[#0B0B0B] border-t border-border/70 overflow-hidden"
     >
       {/* Background ambient radial glow */}
-      <div className="pointer-events-none absolute top-1/2 start-1/4 -translate-y-1/2 size-[650px] rounded-full bg-primary/4 blur-[180px] -z-10" />
+      <div className="pointer-events-none hidden md:block absolute top-1/2 start-1/4 -translate-y-1/2 size-[650px] rounded-full bg-primary/4 blur-[180px] -z-10" />
 
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">

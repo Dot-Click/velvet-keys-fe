@@ -9,6 +9,10 @@ import { Pill } from "./landing-mockups";
 import { useLandingLocale } from "./use-landing-locale";
 
 const COMMISSION_PCT = 20;
+const OTA_FEE_PCT = 15;
+/** Commission is charged on the booking AFTER the platform fee. */
+const commissionOnNet = (amount: number) =>
+  Math.round(((amount - (amount * OTA_FEE_PCT) / 100) * COMMISSION_PCT) / 100);
 
 /** Monochrome marks of the two platforms; they take the colour of the text around them. */
 function AirbnbMark({ className }: { className?: string }) {
@@ -104,7 +108,7 @@ export function ConnectedStripSection() {
       title: t("channels.events.booking", { platform: "Airbnb" }),
       detail: t("channels.events.stay", { property: "The Aurora", nights: 5 }),
       amount: formatMAD(5_900),
-      commission: formatMAD((5_900 * COMMISSION_PCT) / 100),
+      commission: formatMAD(commissionOnNet(5_900)),
     },
     {
       id: "booking",
@@ -112,7 +116,7 @@ export function ConnectedStripSection() {
       title: t("channels.events.booking", { platform: "Booking.com" }),
       detail: t("channels.events.stay", { property: "Marina House", nights: 3 }),
       amount: formatMAD(3_540),
-      commission: formatMAD((3_540 * COMMISSION_PCT) / 100),
+      commission: formatMAD(commissionOnNet(3_540)),
     },
     {
       id: "availability",
@@ -152,7 +156,7 @@ export function ConnectedStripSection() {
       ref={sectionRef}
       className="relative overflow-hidden border-t border-border/70 bg-[#0B0B0B] px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
     >
-      <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 mx-auto size-[620px] -translate-y-1/2 rounded-full bg-primary/4 blur-[180px]" />
+      <div className="pointer-events-none hidden md:block absolute inset-x-0 top-1/2 -z-10 mx-auto size-[620px] -translate-y-1/2 rounded-full bg-primary/4 blur-[180px]" />
 
       <div className="mx-auto max-w-5xl space-y-14">
         <div className="mx-auto max-w-2xl space-y-4 text-center">

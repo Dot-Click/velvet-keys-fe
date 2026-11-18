@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next";
 import { formatMAD, formatPercent } from "@/lib/currency";
 import { LUXURY_EASE } from "@/lib/motion";
 import { GradedImage } from "./graded-image";
-import { RESIDENCE_FIGURES } from "./landing-figures";
+import { COMMISSION_PCT, RESIDENCE_FIGURES, commissionOf } from "./landing-figures";
+import { IllustrativeNote } from "./illustrative-note";
 import { Deduction, Pill, SplitBar } from "./landing-mockups";
 
 interface ResidenceItem {
@@ -63,14 +64,12 @@ const RESIDENCES: ResidenceItem[] = [
   },
 ];
 
-const COMMISSION_PCT = 20;
-
 /** A residence's month in dirhams: what it earned, the STR / LTR split and the commission taken. */
 function ResidenceLedger({ id }: { id: string }) {
   const { t } = useTranslation("landing");
   const { str, ltr } = RESIDENCE_FIGURES[id] ?? { str: 0, ltr: 0 };
   const gross = str + ltr;
-  const commission = (gross * COMMISSION_PCT) / 100;
+  const { otaFee, commission } = commissionOf(str, ltr);
 
   return (
     <div className="space-y-3 rounded-xl border border-border/70 bg-[#141414]/80 p-4">
@@ -84,6 +83,14 @@ function ResidenceLedger({ id }: { id: string }) {
         </p>
       </div>
       <SplitBar str={str} ltr={ltr} />
+      {otaFee > 0 && (
+        <div className="flex items-baseline justify-between gap-3 px-3 text-xs text-muted-foreground">
+          <span>{t("mock.otaFee")}</span>
+          <span className="font-mono">
+            <Deduction amount={otaFee} />
+          </span>
+        </div>
+      )}
       <div className="flex items-baseline justify-between gap-3 rounded-lg border border-primary/25 bg-primary/[0.06] px-3 py-2 text-xs">
         <span className="font-medium text-primary">
           {t("mock.commission", { pct: COMMISSION_PCT })}
@@ -112,6 +119,40 @@ export function PropertyMarqueeSection() {
     return () => clearInterval(timer);
   }, [isHovered]);
 
+  const step = React.useCallback((direction: 1 | -1) => {
+    setSelectedIndex((prev) => (prev + direction + RESIDENCES.length) % RESIDENCES.length);
+  }, []);
+
+  // Desktop browsing without hovering the list: mouse drag, trackpad / shift+wheel horizontal
+  // scrolling, arrow keys and the on-image arrow buttons (touch swipe is the mobile layout's job).
+  const dragStartX = React.useRef<number | null>(null);
+  const lastWheelAt = React.useRef(0);
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    dragStartX.current = event.clientX;
+  };
+  const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartX.current === null) return;
+    const delta = event.clientX - dragStartX.current;
+    dragStartX.current = null;
+    if (Math.abs(delta) < 50) return;
+    const isRtl = document.documentElement.dir === "rtl";
+    step(delta < 0 !== isRtl ? 1 : -1);
+  };
+  const onWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey;
+    const delta = Math.abs(event.deltaX) > 0 ? event.deltaX : event.deltaY;
+    const now = Date.now();
+    if (!horizontal || Math.abs(delta) < 20 || now - lastWheelAt.current < 600) return;
+    lastWheelAt.current = now;
+    step(delta > 0 ? 1 : -1);
+  };
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const isRtl = document.documentElement.dir === "rtl";
+    step((event.key === "ArrowRight") !== isRtl ? 1 : -1);
+  };
+
   // The index always wraps within the list
   const activeResidence = RESIDENCES[selectedIndex] as ResidenceItem;
   const unitOf = (id: string) => t(`marquee.items.${id}.unit`);
@@ -124,7 +165,7 @@ export function PropertyMarqueeSection() {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute top-1/2 end-1/4 -translate-y-1/2 size-[600px] rounded-full bg-primary/4 blur-[180px] -z-10" />
+      <div className="pointer-events-none hidden md:block absolute top-1/2 end-1/4 -translate-y-1/2 size-[600px] rounded-full bg-primary/4 blur-[180px] -z-10" />
 
       <div className="mx-auto max-w-7xl w-full space-y-12">
         {/* Section Header */}
@@ -141,6 +182,7 @@ export function PropertyMarqueeSection() {
             {t("marquee.subtitle")}
           </p>
         </div>
+        <IllustrativeNote />
 
         {/* ========================================================
             DESKTOP LAYOUT (2 Columns, 5/7 Split, 100vh)
@@ -154,7 +196,6 @@ export function PropertyMarqueeSection() {
                 <div
                   key={res.id}
                   onClick={() => setSelectedIndex(index)}
-                  onMouseEnter={() => setSelectedIndex(index)}
                   className="group relative cursor-pointer border-b border-primary/20 py-5 transition-colors"
                 >
                   <div className="flex items-baseline justify-between gap-4">
@@ -205,7 +246,20 @@ export function PropertyMarqueeSection() {
           <div className="col-span-7 flex flex-col justify-center">
             <div className="relative w-full max-w-[560px] mx-auto">
               {/* 4:5 Aspect Ratio Frame with 12px radius */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[12px] border border-primary/30 bg-[#141414] shadow-[0_25px_80px_rgba(0,0,0,0.9)]">
+              <div
+                role="group"
+                aria-roledescription="carousel"
+                aria-label={t("marquee.title")}
+                tabIndex={0}
+                onPointerDown={onPointerDown}
+                onPointerUp={onPointerUp}
+                onPointerLeave={() => {
+                  dragStartX.current = null;
+                }}
+                onWheel={onWheel}
+                onKeyDown={onKeyDown}
+                className="relative aspect-[4/5] w-full cursor-grab touch-pan-y select-none overflow-hidden rounded-[12px] border border-primary/30 bg-[#141414] shadow-[0_25px_80px_rgba(0,0,0,0.9)] outline-none focus-visible:ring-2 focus-visible:ring-primary/60 active:cursor-grabbing"
+              >
                 {/* Thin gold inset border 12px inside the edge */}
                 <div className="pointer-events-none absolute inset-3 z-20 rounded-[8px] border border-primary/30" />
 
@@ -216,7 +270,7 @@ export function PropertyMarqueeSection() {
                     initial={{ clipPath: "inset(100% 0 0 0)", scale: 1.05 }}
                     animate={{ clipPath: "inset(0% 0 0 0)", scale: 1.0 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.8, ease: LUXURY_EASE }}
+                    transition={{ duration: 0.45, ease: LUXURY_EASE }}
                     className="absolute inset-0 size-full"
                   >
                     <GradedImage
@@ -226,6 +280,24 @@ export function PropertyMarqueeSection() {
                     />
                   </motion.div>
                 </AnimatePresence>
+
+                {/* Previous / next, for people who neither hover the list nor drag */}
+                <button
+                  type="button"
+                  onClick={() => step(-1)}
+                  aria-label={t("marquee.previous")}
+                  className="absolute start-3 top-1/2 z-30 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-primary/30 bg-[#0B0B0B]/80 text-primary backdrop-blur-md transition-colors hover:bg-[#141414]"
+                >
+                  <ChevronLeft className="size-5 rtl-flip" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => step(1)}
+                  aria-label={t("marquee.next")}
+                  className="absolute end-3 top-1/2 z-30 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-primary/30 bg-[#0B0B0B]/80 text-primary backdrop-blur-md transition-colors hover:bg-[#141414]"
+                >
+                  <ChevronRight className="size-5 rtl-flip" />
+                </button>
 
                 {/* Subtitle tag inside the top corner of the image */}
                 <div className="absolute top-6 end-6 z-20">
