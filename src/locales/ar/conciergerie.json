@@ -97,7 +97,7 @@
       "afternoon": "مساء الخير، {{name}}",
       "evening": "مساء الخير، {{name}}"
     },
-    "clock": "{{time}} GMT+1",
+    "clock": "{{time}} {{offset}}",
     "kpi": {
       "label": "اليوم في لمحة",
       "check_in": "الوصول",

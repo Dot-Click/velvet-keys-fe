@@ -85,7 +85,7 @@
       "afternoon": "Good afternoon, {{name}}",
       "evening": "Good evening, {{name}}"
     },
-    "clock": "{{time}} GMT+1",
+    "clock": "{{time}} {{offset}}",
     "kpi": {
       "label": "Today at a glance",
       "check_in": "Arrivals",

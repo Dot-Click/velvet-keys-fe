@@ -69,7 +69,7 @@ function writeItem({ item, done }: ItemWrite): Promise<Booking | HousekeepingTas
 function TodayContent({ data, refetch }: { data: Today; refetch: () => void }) {
   const { t } = useTranslation(["conciergerie", "common"]);
   const { session } = useAuth();
-  const { clock, label: clockLabel } = useMinuteClock();
+  const { clock, label: clockLabel, offset: clockOffset } = useMinuteClock();
   const [focus, setFocus] = useUrlState<TodayFocus>("focus", "all", parseOneOf(FOCUS_OPTIONS));
   const [search, setSearch] = React.useState("");
   const [focusItemId, setFocusItemId] = React.useState<string | null>(null);
@@ -211,7 +211,7 @@ function TodayContent({ data, refetch }: { data: Today; refetch: () => void }) {
           <span className="inline-flex h-9 items-center gap-2 rounded-full border border-[#A2E8DD]/30 bg-[#A2E8DD]/8 px-3 text-xs text-[#A2E8DD]">
             <span className="size-1.5 animate-pulse rounded-full bg-[#A2E8DD]" aria-hidden="true" />
             <time className="tabular-nums" dir="ltr">
-              {t("today.clock", { time: clockLabel })}
+              {t("today.clock", { time: clockLabel, offset: clockOffset })}
             </time>
           </span>
         }

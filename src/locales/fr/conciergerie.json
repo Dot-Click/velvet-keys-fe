@@ -88,7 +88,7 @@
       "afternoon": "Bon après-midi, {{name}}",
       "evening": "Bonsoir, {{name}}"
     },
-    "clock": "{{time}} GMT+1",
+    "clock": "{{time}} {{offset}}",
     "kpi": {
       "label": "La journée en un coup d’œil",
       "check_in": "Arrivées",
