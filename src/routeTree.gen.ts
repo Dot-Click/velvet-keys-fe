@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as ConciergerieRouteRouteImport } from './routes/conciergerie/route'
+import { Route as CreateAdminRouteImport } from './routes/create-admin'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
@@ -92,6 +93,11 @@ const AdminRouteRoute = AdminRouteRouteImport.update({
 const ConciergerieRouteRoute = ConciergerieRouteRouteImport.update({
   id: '/conciergerie',
   path: '/conciergerie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateAdminRoute = CreateAdminRouteImport.update({
+  id: '/create-admin',
+  path: '/create-admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesignSystemRoute = DesignSystemRouteImport.update({
@@ -416,6 +422,7 @@ export interface FileRoutesByFullPath {
   '/conciergerie': typeof ConciergerieRouteRouteWithChildren
   '/owner': typeof OwnerRouteRouteWithChildren
   '/tenant': typeof TenantRouteRouteWithChildren
+  '/create-admin': typeof CreateAdminRoute
   '/design-system': typeof DesignSystemRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -478,6 +485,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/create-admin': typeof CreateAdminRoute
   '/design-system': typeof DesignSystemRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -543,6 +551,7 @@ export interface FileRoutesById {
   '/conciergerie': typeof ConciergerieRouteRouteWithChildren
   '/owner': typeof OwnerRouteRouteWithChildren
   '/tenant': typeof TenantRouteRouteWithChildren
+  '/create-admin': typeof CreateAdminRoute
   '/design-system': typeof DesignSystemRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -611,6 +620,7 @@ export interface FileRouteTypes {
     | '/conciergerie'
     | '/owner'
     | '/tenant'
+    | '/create-admin'
     | '/design-system'
     | '/forgot-password'
     | '/login'
@@ -673,6 +683,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/create-admin'
     | '/design-system'
     | '/forgot-password'
     | '/login'
@@ -737,6 +748,7 @@ export interface FileRouteTypes {
     | '/conciergerie'
     | '/owner'
     | '/tenant'
+    | '/create-admin'
     | '/design-system'
     | '/forgot-password'
     | '/login'
@@ -805,6 +817,7 @@ export interface RootRouteChildren {
   ConciergerieRouteRoute: typeof ConciergerieRouteRouteWithChildren
   OwnerRouteRoute: typeof OwnerRouteRouteWithChildren
   TenantRouteRoute: typeof TenantRouteRouteWithChildren
+  CreateAdminRoute: typeof CreateAdminRoute
   DesignSystemRoute: typeof DesignSystemRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
@@ -845,6 +858,13 @@ declare module '@tanstack/react-router' {
       path: '/conciergerie'
       fullPath: '/conciergerie'
       preLoaderRoute: typeof ConciergerieRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create-admin': {
+      id: '/create-admin'
+      path: '/create-admin'
+      fullPath: '/create-admin'
+      preLoaderRoute: typeof CreateAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/design-system': {
@@ -1469,6 +1489,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConciergerieRouteRoute: ConciergerieRouteRouteWithChildren,
   OwnerRouteRoute: OwnerRouteRouteWithChildren,
   TenantRouteRoute: TenantRouteRouteWithChildren,
+  CreateAdminRoute: CreateAdminRoute,
   DesignSystemRoute: DesignSystemRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,

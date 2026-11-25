@@ -35,6 +35,29 @@ function passwordsMatch(values: { password: string; confirmPassword: string }) {
 
 const mismatch = { path: ["confirmPassword"], message: "validation.passwordMismatch" };
 
+// The backend requires 10+ characters (app/core/security.py MIN_PASSWORD_LENGTH); the
+// shared `passwordSchema` above only enforces 8, so /create-admin uses its own pair.
+const adminPasswordSchema = z
+  .string()
+  .min(10, "validation.passwordTooShort")
+  .refine((value) => /[A-Za-z؀-ۿ]/.test(value) && /\d/.test(value), "validation.passwordWeak");
+
+export const createAdminCodeSchema = z.object({
+  email: emailSchema,
+  code: z.string().trim().min(4, "validation.codeRequired"),
+});
+
+export type CreateAdminCodeValues = z.infer<typeof createAdminCodeSchema>;
+
+export const createAdminPasswordSchema = z
+  .object({
+    password: adminPasswordSchema,
+    confirmPassword: z.string().min(1, "validation.passwordRequired"),
+  })
+  .refine(passwordsMatch, mismatch);
+
+export type CreateAdminPasswordValues = z.infer<typeof createAdminPasswordSchema>;
+
 export const signupDetailsSchema = z
   .object({
     role: z.enum(["owner", "conciergerie"]),

@@ -130,7 +130,10 @@ export function setSessionLostHandler(handler: (() => void) | null) {
 // Client
 // -------------------------------------------------------------------------------------
 
-type RetriableConfig = InternalAxiosRequestConfig & { _retried?: boolean; _sentToken?: string | null };
+type RetriableConfig = InternalAxiosRequestConfig & {
+  _retried?: boolean;
+  _sentToken?: string | null;
+};
 
 function isNoRefreshPath(path: string) {
   return NO_REFRESH_PATHS.some((p) => path.startsWith(p));
@@ -146,6 +149,8 @@ const NO_REFRESH_PATHS = [
   "/auth/forgot-password",
   "/auth/reset-password",
   "/auth/verify-email",
+  "/admin-signup/verify-code",
+  "/admin-signup",
 ];
 
 export const apiClient: AxiosInstance = axios.create({
@@ -286,8 +291,7 @@ export const api = {
   /** Fetches a binary file (e.g. a server-rendered PDF) with the same auth as every other
    * request -- unlike a presigned storage URL, these endpoints require the Authorization
    * header, so a plain `<a href>` or `window.open` can't reach them directly. */
-  getBlob: (url: string) =>
-    apiClient.get<Blob>(url, { responseType: "blob" }).then((r) => r.data),
+  getBlob: (url: string) => apiClient.get<Blob>(url, { responseType: "blob" }).then((r) => r.data),
 };
 
 /**
