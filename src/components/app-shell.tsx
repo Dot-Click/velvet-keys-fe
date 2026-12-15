@@ -133,6 +133,7 @@ const PORTAL_SUBTITLE_KEYS: Record<UserRole, string> = {
   conciergerie: "roles.conciergerieOperations",
   owner: "roles.ownerPortal",
   tenant: "roles.tenantPortal",
+  worker: "roles.workerPortal",
 };
 
 function roleBadgeKey(profile: AuthProfile) {
@@ -142,6 +143,7 @@ function roleBadgeKey(profile: AuthProfile) {
     conciergerie: "roles.conciergerieBadge",
     owner: "roles.ownerBadge",
     tenant: "roles.tenantBadge",
+    worker: "roles.workerBadge",
   }[profile.role];
 }
 

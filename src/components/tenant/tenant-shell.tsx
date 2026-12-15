@@ -22,13 +22,30 @@ import { cn } from "@/lib/utils";
 import type { AuthProfile } from "@/types/auth";
 
 /**
- * The Tenant panel frame: a single calm top bar, no sidebar. Below desktop width the links sit in a
+ * The Tenant and Worker panel frame: a single calm top bar, no sidebar. Below desktop width the links sit in a
  * second row of the same bar.
  */
-export function TenantShell({ children }: { children: ReactNode }) {
+const PORTALS = {
+  tenant: { home: "/tenant", profile: "/tenant/profile", subtitleKey: "roles.tenantPortal" },
+  worker: { home: "/worker", profile: "/worker/profile", subtitleKey: "roles.workerPortal" },
+} as const;
+
+type Portal = keyof typeof PORTALS;
+
+export function TenantShell({
+  children,
+  portal = "tenant",
+}: {
+  children: ReactNode;
+  portal?: Portal;
+}) {
   const { session } = useAuth();
   if (!session) return <TenantShellSkeleton />;
-  return <TenantShellFrame profile={session.profile}>{children}</TenantShellFrame>;
+  return (
+    <TenantShellFrame profile={session.profile} portal={portal}>
+      {children}
+    </TenantShellFrame>
+  );
 }
 
 function TenantShellSkeleton() {
@@ -44,14 +61,23 @@ function TenantShellSkeleton() {
   );
 }
 
-function TenantShellFrame({ profile, children }: { profile: AuthProfile; children: ReactNode }) {
+function TenantShellFrame({
+  profile,
+  portal,
+  children,
+}: {
+  profile: AuthProfile;
+  portal: Portal;
+  children: ReactNode;
+}) {
+  const paths = PORTALS[portal];
   const { t } = useTranslation("common");
   const location = useLocation();
   const items = getNavSections(profile).flatMap((section) => section.items);
   // Home is the panel root, so it is only active on its own page
   const isActive = (item: NavItem) =>
-    item.to === "/tenant"
-      ? location.pathname.replace(/\/$/, "") === "/tenant"
+    item.to === paths.home
+      ? location.pathname.replace(/\/$/, "") === paths.home
       : isNavItemActive(item, location.pathname);
 
   return (
@@ -59,8 +85,8 @@ function TenantShellFrame({ profile, children }: { profile: AuthProfile; childre
       <header className="sticky top-0 z-30 border-b border-border/80 bg-[#0B0B0B]/90 backdrop-blur-xl">
         <OfflineBanner />
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-8">
-          <Link to="/tenant" aria-label={t("brand.name")} className="min-w-0 shrink">
-            <LogoHorizontal size="sm" subtitle={t("roles.tenantPortal")} />
+          <Link to={paths.home} aria-label={t("brand.name")} className="min-w-0 shrink">
+            <LogoHorizontal size="sm" subtitle={t(paths.subtitleKey)} />
           </Link>
 
           <nav aria-label={t("nav.mainNavigation")} className="hidden items-center gap-1 lg:flex">
@@ -90,7 +116,7 @@ function TenantShellFrame({ profile, children }: { profile: AuthProfile; childre
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <LanguageSwitcher variant="pill" />
-            <UserMenu profile={profile} />
+            <UserMenu profile={profile} profilePath={paths.profile} />
           </div>
         </div>
 
@@ -134,7 +160,13 @@ function TenantShellFrame({ profile, children }: { profile: AuthProfile; childre
   );
 }
 
-function UserMenu({ profile }: { profile: AuthProfile }) {
+function UserMenu({
+  profile,
+  profilePath,
+}: {
+  profile: AuthProfile;
+  profilePath: (typeof PORTALS)[Portal]["profile"];
+}) {
   const { t } = useTranslation("common");
   const navigate = useNavigate();
   const { signOut } = useAuth();
@@ -175,7 +207,7 @@ function UserMenu({ profile }: { profile: AuthProfile }) {
         </div>
         <DropdownMenuSeparator className="bg-border/60" />
         <DropdownMenuItem asChild className="cursor-pointer gap-2.5 py-2 text-xs">
-          <Link to="/tenant/profile">
+          <Link to={profilePath}>
             <CircleUserRound className="size-4 text-muted-foreground" />
             {t("nav.profile")}
           </Link>

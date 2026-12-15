@@ -5,7 +5,7 @@ import { InitialsAvatar } from "@/components/initials-avatar";
 import { formatRelativeTime } from "@/lib/currency";
 import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
-import type { Ticket, TicketPhoto, TicketUrgency } from "@/types/ops";
+import type { Ticket, TicketPhoto, TicketUrgency, TicketWorker } from "@/types/ops";
 
 export const URGENCY_META: Record<
   TicketUrgency,
@@ -123,7 +123,7 @@ export function TicketCard({ ticket, age }: { ticket: Ticket; age: string }) {
       <div className="flex items-center justify-between gap-2 border-t border-border/50 pt-2.5 text-[0.7rem]">
         <span className="flex min-w-0 items-center gap-1.5">
           {ticket.workerName ? (
-            <InitialsAvatar name={ticket.workerName} size="sm" className="size-6 text-[0.55rem]" />
+            <WorkerAvatars workers={ticket.workers} />
           ) : (
             <span className="grid size-6 place-items-center rounded-full border border-dashed border-border text-muted-foreground">
               ?
@@ -147,5 +147,28 @@ export function TicketCard({ ticket, age }: { ticket: Ticket; age: string }) {
         )}
       </div>
     </div>
+  );
+}
+
+/** Up to three overlapping worker initials, then "+n". */
+export function WorkerAvatars({ workers }: { workers: TicketWorker[] }) {
+  const shown = workers.slice(0, 3);
+  const extra = workers.length - shown.length;
+  return (
+    <span className="flex shrink-0 -space-x-2 rtl:space-x-reverse" aria-hidden="true">
+      {shown.map((worker) => (
+        <InitialsAvatar
+          key={worker.id}
+          name={worker.name}
+          size="sm"
+          className="size-6 text-[0.55rem] ring-2 ring-[#181818]"
+        />
+      ))}
+      {extra > 0 && (
+        <span className="grid size-6 place-items-center rounded-full bg-[#2A2A2A] text-[0.55rem] text-muted-foreground ring-2 ring-[#181818]">
+          +{extra}
+        </span>
+      )}
+    </span>
   );
 }

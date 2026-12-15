@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import { ReadOnlyGuard } from "@/components/account/read-only-guard";
 import { DrawerField, drawerInputClassName } from "@/components/conciergerie/drawer-field";
 import { DetailDrawer } from "@/components/detail-drawer";
-import { InitialsAvatar } from "@/components/initials-avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -25,6 +24,7 @@ import { filesService, ticketsService } from "@/services/ops-service";
 import type { TicketUrgency } from "@/types/ops";
 import { maintenanceErrorKey } from "./maintenance-errors";
 import { useAllWorkers } from "./use-all-workers";
+import { WorkerMultiPicker } from "./worker-picker";
 import { URGENCY_META } from "./ticket-parts";
 
 const URGENCIES: TicketUrgency[] = ["low", "medium", "critical"];
@@ -35,7 +35,7 @@ interface RepairInput {
   title: string;
   description: string;
   urgency: TicketUrgency;
-  workerId: string | null;
+  workerIds: string[];
   estCostMinor: number | null;
   files: File[];
 }
@@ -53,7 +53,7 @@ function useFilePreviews(files: File[]) {
 
 /**
  * "Log repair": photos dropped into a marching-border zone with a preview grid (uploaded straight
- * to storage when the repair is saved), urgency as three large tiles, the worker picked by
+ * to storage when the repair is saved), urgency as three large tiles, one or more workers picked by
  * avatar, and the estimated cost.
  */
 export function LogRepairDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -106,7 +106,7 @@ function RepairForm({ onDone }: { onDone: () => void }) {
       title: input.title,
       description: input.description,
       urgency: input.urgency,
-      workerId: input.workerId,
+      workerIds: input.workerIds,
       estCostMinor: input.estCostMinor,
       ...(photoFileIds.length > 0 ? { photoFileIds } : {}),
     });
@@ -117,7 +117,7 @@ function RepairForm({ onDone }: { onDone: () => void }) {
   const [propertyChoice, setPropertyChoice] = React.useState("");
   const [unitChoice, setUnitChoice] = React.useState("");
   const [urgency, setUrgency] = React.useState<TicketUrgency>("medium");
-  const [workerId, setWorkerId] = React.useState<string | null>(null);
+  const [workerIds, setWorkerIds] = React.useState<string[]>([]);
   const [cost, setCost] = React.useState("");
   const [description, setDescription] = React.useState("");
   const [files, setFiles] = React.useState<File[]>([]);
@@ -158,14 +158,14 @@ function RepairForm({ onDone }: { onDone: () => void }) {
       return;
     }
     if (!trimmedTitle || !trimmedDescription || invalidCost) return;
-    const worker = workers.data?.find((item) => item.id === workerId);
+    const chosen = (workers.data ?? []).filter((item) => workerIds.includes(item.id));
     create.mutate(
       {
         unitId,
         title: trimmedTitle,
         description: trimmedDescription,
         urgency,
-        workerId: worker?.id ?? null,
+        workerIds: chosen.map((item) => item.id),
         estCostMinor,
         files,
       },
@@ -175,9 +175,13 @@ function RepairForm({ onDone }: { onDone: () => void }) {
             toast.warning(t("maintenance.photosFailed", { count: failedPhotos }));
           }
           toast.success(t("maintenance.ticketCreated"), {
-            description: worker
-              ? t("maintenance.ticketCreatedBody", { title: trimmedTitle, worker: worker.name })
-              : trimmedTitle,
+            description:
+              chosen.length > 0
+                ? t("maintenance.ticketCreatedBody", {
+                    title: trimmedTitle,
+                    worker: chosen.map((item) => item.name).join(", "),
+                  })
+                : trimmedTitle,
           });
           onDone();
         },
@@ -382,8 +386,8 @@ function RepairForm({ onDone }: { onDone: () => void }) {
         </div>
       </div>
 
-      <div className="space-y-1.5" role="radiogroup" aria-label={t("maintenance.fieldWorker")}>
-        <p className="text-label-caps text-muted-foreground">{t("maintenance.fieldWorker")}</p>
+      <div className="space-y-1.5" role="group" aria-label={t("maintenance.fieldWorkers")}>
+        <p className="text-label-caps text-muted-foreground">{t("maintenance.fieldWorkers")}</p>
         {workers.isError ? (
           <div
             role="alert"
@@ -402,45 +406,7 @@ function RepairForm({ onDone }: { onDone: () => void }) {
         ) : workers.isPending ? (
           <Skeleton className="h-14 w-full rounded-xl" />
         ) : (
-          <div className="max-h-48 space-y-1.5 overflow-y-auto pe-1">
-            {workers.data.map((worker) => (
-              <button
-                key={worker.id}
-                type="button"
-                role="radio"
-                aria-checked={workerId === worker.id}
-                onClick={() => setWorkerId(worker.id)}
-                className={cn(
-                  "flex w-full items-center gap-3 rounded-xl border p-2 text-start transition-colors",
-                  workerId === worker.id
-                    ? "border-primary/60 bg-primary/10"
-                    : "border-border/60 bg-[#121212] hover:border-primary/30",
-                )}
-              >
-                <InitialsAvatar name={worker.name} size="sm" />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm text-foreground">{worker.name}</span>
-                  <span className="block truncate text-[0.7rem] text-muted-foreground">
-                    {worker.role}
-                  </span>
-                </span>
-              </button>
-            ))}
-            <button
-              type="button"
-              role="radio"
-              aria-checked={workerId === null}
-              onClick={() => setWorkerId(null)}
-              className={cn(
-                "w-full rounded-xl border border-dashed px-3 py-2 text-start text-xs transition-colors",
-                workerId === null
-                  ? "border-primary/60 text-primary"
-                  : "border-border/60 text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {t("maintenance.assignLater")}
-            </button>
-          </div>
+          <WorkerMultiPicker workers={workers.data} value={workerIds} onChange={setWorkerIds} />
         )}
       </div>
 

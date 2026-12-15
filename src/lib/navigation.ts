@@ -213,6 +213,16 @@ const TENANT_SECTION: NavSection = {
   ],
 };
 
+const WORKER_SECTION: NavSection = {
+  id: "worker",
+  titleKey: "roles.workerPortal",
+  items: [
+    { id: "repairs", labelKey: "nav.myRepairs", to: "/worker", icon: Wrench },
+    { id: "history", labelKey: "nav.repairHistory", to: "/worker/history", icon: CheckCircle2 },
+    { id: "profile", labelKey: "nav.profile", to: "/worker/profile", icon: CircleUserRound },
+  ],
+};
+
 export function getNavSections(profile: AuthProfile): NavSection[] {
   switch (profile.role) {
     case "admin":
@@ -227,6 +237,8 @@ export function getNavSections(profile: AuthProfile): NavSection[] {
     }
     case "tenant":
       return [TENANT_SECTION];
+    case "worker":
+      return [WORKER_SECTION];
   }
 }
 

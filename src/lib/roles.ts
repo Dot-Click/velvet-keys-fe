@@ -5,6 +5,7 @@ const ROLE_DESTINATIONS = {
   conciergerie: "/conciergerie/today",
   owner: "/owner/overview",
   tenant: "/tenant",
+  worker: "/worker",
 } as const satisfies Record<UserRole, string>;
 
 export function roleDestination<R extends UserRole>(role: R): (typeof ROLE_DESTINATIONS)[R] {
@@ -34,5 +35,5 @@ export function roleLabelKey(profile: AuthProfile) {
 export type RoleAccent = "gold" | "teal";
 
 export function roleAccent(role: UserRole): RoleAccent {
-  return role === "conciergerie" || role === "tenant" ? "teal" : "gold";
+  return role === "conciergerie" || role === "tenant" || role === "worker" ? "teal" : "gold";
 }

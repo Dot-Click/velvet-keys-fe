@@ -15,7 +15,11 @@ export interface Ticket {
   description: string;
   urgency: TicketUrgency;
   status: TicketStatus;
+  /** Every worker on the ticket, in assignment order. */
+  workers: TicketWorker[];
+  /** First assigned worker (older single-worker field). */
   workerId: string | null;
+  /** Every assigned worker's name, joined with ", ". */
   workerName: string | null;
   estCostMinor: number | null;
   actualCostMinor: number | null;
@@ -29,6 +33,8 @@ export interface TicketPhoto {
   fileId: string;
   /** Presigned download URL; null when storage is not configured. */
   url: string | null;
+  /** Same photo, served as an attachment so the browser saves it. */
+  downloadUrl?: string | null;
   note: string | null;
 }
 
@@ -37,6 +43,8 @@ export interface TicketEvent {
   note: string | null;
   at: string;
   byUserId: string | null;
+  /** Name of whoever did it (a manager or a worker). */
+  byName: string | null;
 }
 
 export interface TicketDetail extends Ticket {
@@ -59,6 +67,7 @@ export interface TicketListFilter {
   urgency?: TicketUrgency;
   unitId?: string;
   propertyId?: string;
+  workerId?: string;
   q?: string;
 }
 
@@ -67,7 +76,7 @@ export interface CreateTicketInput {
   title: string;
   description: string;
   urgency: TicketUrgency;
-  workerId?: string | null;
+  workerIds?: string[];
   estCostMinor?: number | null;
   photoFileIds?: string[];
 }
@@ -77,7 +86,8 @@ export interface UpdateTicketInput {
   description?: string;
   urgency?: TicketUrgency;
   status?: TicketStatus;
-  workerId?: string | null;
+  /** Replaces the whole set of assigned workers ([] unassigns everyone). */
+  workerIds?: string[];
   estCostMinor?: number | null;
   actualCostMinor?: number | null;
 }
@@ -89,17 +99,81 @@ export interface MaintenanceSummary {
   monthRepairSpendMinor: number;
 }
 
+/**
+ * A worker's app access: "none" (no login), "invited" (invitation sent, not accepted yet) or
+ * "active" (signs in to the worker portal and gets an email for each repair assigned to them).
+ */
+export type WorkerAccess = "none" | "invited" | "active";
+
 export interface Worker {
   id: string;
   name: string;
   role: string;
   phone: string | null;
+  email: string | null;
+  access: WorkerAccess;
+  /** Copyable link of a pending invitation. */
+  inviteUrl: string | null;
+}
+
+export interface TicketWorker {
+  id: string;
+  name: string;
+  role: string;
+  phone: string | null;
+  access: WorkerAccess;
 }
 
 export interface WorkerInput {
   name: string;
   role: string;
   phone?: string | null;
+  email?: string | null;
+  /** Also email them an invitation to the app (needs `email`). */
+  sendInvite?: boolean;
+  language?: "en" | "fr" | "ar";
+}
+
+export interface WorkerInviteInput {
+  email?: string;
+  language: "en" | "fr" | "ar";
+}
+
+// --- Worker portal (velvet-keys-be/app/schemas/maintenance.py, Worker* shapes) ------------
+
+export type WorkerTicketView = "open" | "resolved" | "all";
+
+export interface WorkerTicket {
+  id: string;
+  title: string;
+  description: string;
+  urgency: TicketUrgency;
+  status: TicketStatus;
+  unitName: string;
+  propertyName: string;
+  propertyAddress: string;
+  propertyCity: string;
+  reportedAt: string;
+  resolvedAt: string | null;
+  photoCount: number;
+  /** Names of the other workers on the same repair. */
+  coWorkers: string[];
+}
+
+export interface WorkerTicketDetail extends WorkerTicket {
+  photos: TicketPhoto[];
+  activity: TicketEvent[];
+}
+
+export interface WorkerHome {
+  workerName: string;
+  workerRole: string;
+  accountName: string;
+  managerName: string;
+  managerPhone: string | null;
+  openCount: number;
+  inProgressCount: number;
+  resolvedLast30Days: number;
 }
 
 export type ExpenseCategory = "worker_pay" | "utility" | "repair" | "other";

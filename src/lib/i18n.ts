@@ -7,6 +7,7 @@ import enLanding from "../locales/en/landing.json";
 import enOwner from "../locales/en/owner.json";
 import enConciergerie from "../locales/en/conciergerie.json";
 import enTenant from "../locales/en/tenant.json";
+import enWorker from "../locales/en/worker.json";
 import enAdmin from "../locales/en/admin.json";
 import enBilling from "../locales/en/billing.json";
 import enTemplates from "../locales/en/templates.json";
@@ -22,6 +23,7 @@ import frLanding from "../locales/fr/landing.json";
 import frOwner from "../locales/fr/owner.json";
 import frConciergerie from "../locales/fr/conciergerie.json";
 import frTenant from "../locales/fr/tenant.json";
+import frWorker from "../locales/fr/worker.json";
 import frAdmin from "../locales/fr/admin.json";
 import frBilling from "../locales/fr/billing.json";
 import frTemplates from "../locales/fr/templates.json";
@@ -37,6 +39,7 @@ import arLanding from "../locales/ar/landing.json";
 import arOwner from "../locales/ar/owner.json";
 import arConciergerie from "../locales/ar/conciergerie.json";
 import arTenant from "../locales/ar/tenant.json";
+import arWorker from "../locales/ar/worker.json";
 import arAdmin from "../locales/ar/admin.json";
 import arBilling from "../locales/ar/billing.json";
 import arTemplates from "../locales/ar/templates.json";
@@ -64,6 +67,7 @@ export const resources = {
     owner: enOwner,
     conciergerie: enConciergerie,
     tenant: enTenant,
+    worker: enWorker,
     admin: enAdmin,
     billing: enBilling,
     templates: enTemplates,
@@ -80,6 +84,7 @@ export const resources = {
     owner: frOwner,
     conciergerie: frConciergerie,
     tenant: frTenant,
+    worker: frWorker,
     admin: frAdmin,
     billing: frBilling,
     templates: frTemplates,
@@ -96,6 +101,7 @@ export const resources = {
     owner: arOwner,
     conciergerie: arConciergerie,
     tenant: arTenant,
+    worker: arWorker,
     admin: arAdmin,
     billing: arBilling,
     templates: arTemplates,
@@ -132,7 +138,7 @@ if (!i18n.isInitialized) {
     lng: initialLang,
     fallbackLng: "en",
     defaultNS,
-    ns: ["common", "auth", "landing", "owner", "conciergerie", "tenant", "admin", "billing", "templates", "admin-overview", "admin-clients", "admin-properties", "admin-invoices", "admin-pricing"],
+    ns: ["common", "auth", "landing", "owner", "conciergerie", "tenant", "worker", "admin", "billing", "templates", "admin-overview", "admin-clients", "admin-properties", "admin-invoices", "admin-pricing"],
     interpolation: {
       escapeValue: false,
     },

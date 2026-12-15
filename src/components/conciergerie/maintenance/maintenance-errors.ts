@@ -14,6 +14,9 @@ const EXPLAINED_CODES = [
   "UPLOAD_NOT_FOUND",
   "R2_NOT_CONFIGURED",
   "UPLOAD_FAILED",
+  "WORKER_EMAIL_REQUIRED",
+  "WORKER_ACCESS_EXISTS",
+  "INVALID_STATUS_CHANGE",
 ] as const;
 
 /** Locale key (conciergerie namespace) explaining a failed maintenance or worker request. */

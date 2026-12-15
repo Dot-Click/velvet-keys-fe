@@ -5,7 +5,11 @@ import {
   Flag,
   ImagePlus,
   Loader2,
+  MessageCircle,
+  Pencil,
   PlusCircle,
+  StickyNote,
+  UserMinus,
   RefreshCw,
   UserCheck,
 } from "lucide-react";
@@ -17,13 +21,6 @@ import { DetailDrawer } from "@/components/detail-drawer";
 import { InitialsAvatar } from "@/components/initials-avatar";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePanelMutation, useTicketDetail } from "@/hooks/use-portfolio-data";
 import { formatDate, formatRelativeTime } from "@/lib/currency";
@@ -33,6 +30,9 @@ import { filesService, ticketsService } from "@/services/ops-service";
 import type { Ticket, TicketDetail, TicketEvent, TicketStatus } from "@/types/ops";
 import { maintenanceErrorKey } from "./maintenance-errors";
 import { useAllWorkers } from "./use-all-workers";
+import { WorkerMultiPicker } from "./worker-picker";
+import { WorkerAccessBadge } from "./workers-drawer";
+import { whatsappUrl } from "@/components/worker/worker-parts";
 import { TicketPhotoImage, UrgencyPill } from "./ticket-parts";
 
 const NEXT: Partial<Record<TicketStatus, TicketStatus>> = {
@@ -40,7 +40,6 @@ const NEXT: Partial<Record<TicketStatus, TicketStatus>> = {
   assigned: "in_progress",
   in_progress: "resolved",
 };
-const UNASSIGNED = "none";
 const STATUSES: readonly string[] = ["reported", "assigned", "in_progress", "resolved"];
 
 /** Ticket details: photo gallery with a lightbox, the activity so far, cost and the next step. */
@@ -60,7 +59,12 @@ export function TicketDrawer({
   const detail = useTicketDetail(ticket?.id ?? null);
   // The board is the source of truth for status (it updates optimistically)
   const current: Ticket | null = ticket
-    ? { ...(detail.data ?? ticket), status: ticket.status, workerName: ticket.workerName }
+    ? {
+        ...(detail.data ?? ticket),
+        status: ticket.status,
+        workers: ticket.workers,
+        workerName: ticket.workerName,
+      }
     : null;
   const next = current ? NEXT[current.status] : undefined;
 
@@ -150,26 +154,12 @@ function TicketBody({
   const { t } = useTranslation(["conciergerie", "common"]);
   const [lightbox, setLightbox] = React.useState<number | null>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const workers = useAllWorkers();
-  const assign = usePanelMutation((workerId: string | null) =>
-    ticketsService.update(ticket.id, {
-      workerId,
-      ...(workerId && ticket.status === "reported" ? { status: "assigned" as const } : {}),
-    }),
-  );
   const addPhotos = usePanelMutation(async (files: File[]) => {
     const fileIds: string[] = [];
     for (const file of files) fileIds.push(await filesService.upload(file, "ticket_photo"));
     return ticketsService.addPhotos(ticket.id, fileIds);
   });
-  const worker = workers.data?.find((item) => item.id === ticket.workerId);
   const shownCost = ticket.actualCostMinor ?? ticket.estCostMinor;
-
-  const onAssign = (value: string) =>
-    assign.mutate(value === UNASSIGNED ? null : value, {
-      onSuccess: () => toast.success(t("maintenance.workerUpdated")),
-      onError: (error) => toast.error(t(maintenanceErrorKey(error))),
-    });
   const onPhotos = (list: FileList) => {
     const files = [...list].filter((file) => file.type.startsWith("image/"));
     if (files.length === 0) return;
@@ -239,56 +229,9 @@ function TicketBody({
         {ticket.description}
       </p>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-xl border border-border/70 bg-[#161616] p-4">
-          <p className="text-[0.7rem] text-muted-foreground">{t("maintenance.fieldWorker")}</p>
-          {canWrite ? (
-            <div className="mt-1.5">
-              <Select
-                value={ticket.workerId ?? UNASSIGNED}
-                onValueChange={onAssign}
-                disabled={assign.isPending || workers.isPending || workers.isError}
-              >
-                <SelectTrigger aria-label={t("maintenance.assignWorker")} className="h-9 text-xs">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="border-border bg-[#141414]">
-                  <SelectItem value={UNASSIGNED} className="text-xs">
-                    {t("maintenance.unassigned")}
-                  </SelectItem>
-                  {(workers.data ?? []).map((item) => (
-                    <SelectItem key={item.id} value={item.id} className="text-xs">
-                      {item.name} · {item.role}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {workers.isError && (
-                <p role="alert" className="mt-1 text-[0.7rem] text-destructive-foreground">
-                  {t("common:states.errorBody")}
-                </p>
-              )}
-            </div>
-          ) : (
-            <p className="mt-1.5 flex items-center gap-2 text-sm text-foreground">
-              {ticket.workerName ? (
-                <>
-                  <InitialsAvatar name={ticket.workerName} size="sm" />
-                  <span className="min-w-0">
-                    <span className="block truncate">{ticket.workerName}</span>
-                    {worker && (
-                      <span className="block truncate text-[0.7rem] text-muted-foreground">
-                        {worker.role}
-                      </span>
-                    )}
-                  </span>
-                </>
-              ) : (
-                t("maintenance.unassigned")
-              )}
-            </p>
-          )}
-        </div>
+      <AssignedWorkers ticket={ticket} canWrite={canWrite} />
+
+      <div className="grid grid-cols-1 gap-3">
         <div className="rounded-xl border border-border/70 bg-[#161616] p-4">
           <p className="text-[0.7rem] text-muted-foreground">
             {ticket.actualCostMinor !== null
@@ -325,6 +268,11 @@ function eventLabel(event: TicketEvent, t: ReturnType<typeof useTranslation>["t"
   }
   if (event.type === "created") return t("maintenance.activityReported");
   if (event.type === "photos_added") return t("maintenance.eventPhotosAdded");
+  if (event.type === "assigned") return t("maintenance.eventAssigned", { names: event.note ?? "" });
+  if (event.type === "unassigned") {
+    return t("maintenance.eventUnassigned", { names: event.note ?? "" });
+  }
+  if (event.type === "note") return t("maintenance.eventNote");
   return t("maintenance.eventUpdated");
 }
 
@@ -337,6 +285,9 @@ function ActivityTimeline({ events }: { events: TicketEvent[] }) {
     created: Flag,
     status_changed: UserCheck,
     photos_added: PlusCircle,
+    assigned: UserCheck,
+    unassigned: UserMinus,
+    note: StickyNote,
   };
   return (
     <ol className="relative space-y-4 ps-8">
@@ -355,7 +306,13 @@ function ActivityTimeline({ events }: { events: TicketEvent[] }) {
               <Icon className="size-3" aria-hidden="true" />
             </span>
             <p className="text-sm text-foreground">{eventLabel(event, t)}</p>
+            {event.type === "note" && event.note && (
+              <p className="mt-0.5 whitespace-pre-line rounded-lg bg-[#121212] px-3 py-2 text-xs text-foreground/90">
+                {event.note}
+              </p>
+            )}
             <p className="text-[0.7rem] text-muted-foreground" dir="auto">
+              {event.byName ? `${event.byName} · ` : ""}
               {formatDate(event.at)} · {formatRelativeTime(event.at)}
             </p>
           </li>
@@ -429,5 +386,133 @@ function Lightbox({
         )}
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** Who is on the repair (with WhatsApp and app-access status), and changing that set. */
+function AssignedWorkers({ ticket, canWrite }: { ticket: Ticket; canWrite: boolean }) {
+  const { t } = useTranslation(["conciergerie", "common"]);
+  const workers = useAllWorkers();
+  const [editing, setEditing] = React.useState(false);
+  const [selected, setSelected] = React.useState<string[]>([]);
+  const assign = usePanelMutation((workerIds: string[]) =>
+    ticketsService.update(ticket.id, { workerIds }),
+  );
+
+  function startEditing() {
+    setSelected(ticket.workers.map((worker) => worker.id));
+    setEditing(true);
+  }
+
+  function save() {
+    assign.mutate(selected, {
+      onSuccess: () => {
+        toast.success(t("maintenance.workerUpdated"));
+        setEditing(false);
+      },
+      onError: (error) => toast.error(t(maintenanceErrorKey(error))),
+    });
+  }
+
+  return (
+    <section className="space-y-3 rounded-xl border border-border/70 bg-[#161616] p-4">
+      <div className="flex items-center justify-between gap-2">
+        <h4 className="text-[0.7rem] text-muted-foreground">{t("maintenance.fieldWorkers")}</h4>
+        {canWrite && !editing && (
+          <ReadOnlyGuard>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 gap-1.5 px-2 text-xs"
+              onClick={startEditing}
+              disabled={workers.isError}
+            >
+              <Pencil className="size-3.5" aria-hidden="true" />
+              {t("maintenance.assignWorker")}
+            </Button>
+          </ReadOnlyGuard>
+        )}
+      </div>
+
+      {editing ? (
+        workers.isError ? (
+          <p role="alert" className="text-[0.7rem] text-destructive-foreground">
+            {t("common:states.errorBody")}
+          </p>
+        ) : workers.isPending ? (
+          <Skeleton className="h-14 w-full rounded-xl" />
+        ) : (
+          <>
+            <WorkerMultiPicker
+              workers={workers.data}
+              value={selected}
+              onChange={setSelected}
+              disabled={assign.isPending}
+            />
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setEditing(false)}
+                disabled={assign.isPending}
+              >
+                {t("maintenance.cancel")}
+              </Button>
+              <Button size="sm" onClick={save} disabled={assign.isPending}>
+                {assign.isPending && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
+                {t("maintenance.workers.save")}
+              </Button>
+            </div>
+          </>
+        )
+      ) : ticket.workers.length === 0 ? (
+        <p className="text-sm text-foreground">{t("maintenance.unassigned")}</p>
+      ) : (
+        <ul className="space-y-2">
+          {ticket.workers.map((worker) => {
+            const whatsapp = whatsappUrl(
+              worker.phone,
+              t("maintenance.whatsappMessage", {
+                name: worker.name,
+                title: ticket.title,
+                place: `${ticket.propertyName} · ${ticket.unitName}`,
+              }),
+            );
+            return (
+              <li key={worker.id} className="flex items-center gap-3">
+                <InitialsAvatar name={worker.name} size="sm" />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-2">
+                    <span className="truncate text-sm text-foreground">{worker.name}</span>
+                    {worker.access !== "none" && <WorkerAccessBadge access={worker.access} />}
+                  </span>
+                  <span className="block truncate text-[0.7rem] text-muted-foreground">
+                    {worker.role}
+                    {worker.phone ? (
+                      <>
+                        {" · "}
+                        <span dir="ltr">{worker.phone}</span>
+                      </>
+                    ) : null}
+                  </span>
+                </span>
+                {whatsapp && (
+                  <Button variant="ghost" size="icon" asChild className="size-8">
+                    <a
+                      href={whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={t("maintenance.workers.whatsapp", { name: worker.name })}
+                    >
+                      <MessageCircle className="size-4" aria-hidden="true" />
+                    </a>
+                  </Button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }

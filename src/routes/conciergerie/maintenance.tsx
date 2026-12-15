@@ -14,12 +14,12 @@ import {
   UrgencyPill,
   ticketCost,
   useTicketAge,
+  WorkerAvatars,
 } from "@/components/conciergerie/maintenance/ticket-parts";
 import { WorkersDrawer } from "@/components/conciergerie/maintenance/workers-drawer";
 import { DataTable, type DataTableColumn } from "@/components/data-table";
 import { EmptyState } from "@/components/empty-state";
 import { FilterChips } from "@/components/filter-chips";
-import { InitialsAvatar } from "@/components/initials-avatar";
 import { ListSearch } from "@/components/list-controls";
 import { PageHeader } from "@/components/page-header";
 import { QueryView } from "@/components/panel-states";
@@ -481,7 +481,7 @@ function ListContent({
       cell: (ticket) =>
         ticket.workerName ? (
           <span className="inline-flex items-center gap-2 text-xs text-foreground">
-            <InitialsAvatar name={ticket.workerName} size="sm" className="size-6 text-[0.55rem]" />
+            <WorkerAvatars workers={ticket.workers} />
             {ticket.workerName}
           </span>
         ) : (

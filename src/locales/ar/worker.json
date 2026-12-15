@@ -1,0 +1,92 @@
+{
+  "home": {
+    "greeting": {
+      "morning": "صباح الخير، {{name}}",
+      "afternoon": "مساء الخير، {{name}}",
+      "evening": "مساء الخير، {{name}}"
+    },
+    "subtitle": "الإصلاحات المسندة إليك، الأكثر استعجالًا أولًا.",
+    "open": "للإنجاز",
+    "inProgress": "قيد التنفيذ",
+    "resolved30": "منجزة (30 يومًا)",
+    "toDo": "إصلاحاتك",
+    "emptyTitle": "لا شيء للقيام به الآن",
+    "emptyBody": "عندما يُسند إليك إصلاح، يظهر هنا وتتلقى بريدًا إلكترونيًا.",
+    "manager": "مديرك",
+    "call": "اتصال",
+    "whatsapp": "واتساب"
+  },
+  "history": {
+    "eyebrow": "عملك",
+    "title": "السجل",
+    "subtitle": "الإصلاحات المنجزة التي عملت عليها.",
+    "emptyTitle": "لا توجد إصلاحات منجزة بعد",
+    "emptyBody": "الإصلاحات التي تؤكد إنجازها تظهر هنا."
+  },
+  "card": {
+    "reportedAgo": "أُبلغ عنه {{time}}",
+    "resolvedAgo": "أُنجز {{time}}",
+    "photos_one": "صورة واحدة",
+    "photos_other": "{{count}} صورة",
+    "with": "مع {{names}}",
+    "photos_zero": "لا صور",
+    "photos_two": "صورتان",
+    "photos_few": "{{count}} صور",
+    "photos_many": "{{count}} صورة"
+  },
+  "status": {
+    "reported": "جديد",
+    "assigned": "مُسند",
+    "in_progress": "قيد التنفيذ",
+    "resolved": "منجز"
+  },
+  "detail": {
+    "eyebrow": "إصلاح",
+    "back": "العودة إلى إصلاحاتي",
+    "notFoundTitle": "الإصلاح غير موجود",
+    "notFoundBody": "هذا الإصلاح غير موجود أو لم يعد مسندًا إليك.",
+    "directions": "الاتجاهات",
+    "problem": "المشكلة",
+    "coWorkers": "يعمل أيضًا على هذا الإصلاح: {{names}}",
+    "start": "بدء العمل",
+    "resolve": "تأكيد الإنجاز",
+    "confirmResolve": "تأكيد",
+    "resolveNoteLabel": "ماذا فعلت؟ (اختياري)",
+    "resolveNotePlaceholder": "مثال: استبدلت الصمام تحت الحوض",
+    "resolvedOn": "أُنجز في {{date}}",
+    "startedToast": "تم وضعه قيد التنفيذ",
+    "resolvedToast": "تم تأكيد الإنجاز. تم إبلاغ مديرك.",
+    "photos": "الصور ({{count}})",
+    "noPhotos": "لا توجد صور بعد.",
+    "addPhotos": "إضافة صور",
+    "uploading": "جارٍ الرفع…",
+    "photosAdded_one": "أُضيفت صورة واحدة",
+    "photosAdded_other": "أُضيفت {{count}} صورة",
+    "photosFailed_one": "تعذّر رفع صورة واحدة",
+    "photosFailed_other": "تعذّر رفع {{count}} صورة",
+    "photoAlt": "الصورة {{index}} من {{title}}",
+    "download": "تنزيل الصورة {{index}}",
+    "addNote": "إضافة ملاحظة",
+    "notePlaceholder": "اكتب تحديثًا لمديرك",
+    "sendNote": "إضافة الملاحظة",
+    "noteAdded": "أُضيفت الملاحظة",
+    "activity": "النشاط",
+    "photosAdded_zero": "لم تُضف صور",
+    "photosAdded_two": "أُضيفت صورتان",
+    "photosAdded_few": "أُضيفت {{count}} صور",
+    "photosAdded_many": "أُضيفت {{count}} صورة",
+    "photosFailed_zero": "",
+    "photosFailed_two": "تعذّر رفع صورتين",
+    "photosFailed_few": "تعذّر رفع {{count}} صور",
+    "photosFailed_many": "تعذّر رفع {{count}} صورة"
+  },
+  "event": {
+    "created": "أُبلغ عن الإصلاح",
+    "assigned": "أُسند",
+    "unassigned": "أُزيل عامل",
+    "status_changed": "تغيّرت الحالة",
+    "note": "ملاحظة",
+    "photos_added": "أُضيفت صور",
+    "updated": "عُدّل"
+  }
+}

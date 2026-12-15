@@ -54,7 +54,9 @@
       "longTerm": "الإيجار الطويل",
       "portfolio": "المحفظة",
       "finance": "المالية"
-    }
+    },
+    "myRepairs": "إصلاحاتي",
+    "repairHistory": "السجل"
   },
   "roles": {
     "owner": "المالك",
@@ -71,7 +73,10 @@
     "tenantPortal": "بوابة المستأجر",
     "adminBadge": "المنصة · الإدارة",
     "tenantBadge": "مستأجر · سكن",
-    "soloOwnerBadge": "مالك · إدارة ذاتية"
+    "soloOwnerBadge": "مالك · إدارة ذاتية",
+    "worker": "عامل",
+    "workerPortal": "بوابة العامل",
+    "workerBadge": "عامل · إصلاحات"
   },
   "portfolio": {
     "filterLabel": "تصفية المحفظة",

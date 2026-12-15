@@ -87,7 +87,7 @@ interface MembershipOut {
   accountName: string;
   accountType: "owner" | "conciergerie";
   accountStatus: AccountStatus;
-  role: "conciergerie" | "owner" | "tenant";
+  role: "conciergerie" | "owner" | "tenant" | "worker";
   isHolder: boolean;
 }
 
@@ -123,7 +123,7 @@ interface MfaChallengeResponse {
 const SESSION_KEY = "velvet-keys.session";
 const ACTIVE_ACCOUNT_KEY = "velvet-keys.active-account";
 
-const ROLES: readonly UserRole[] = ["admin", "conciergerie", "owner", "tenant"];
+const ROLES: readonly UserRole[] = ["admin", "conciergerie", "owner", "tenant", "worker"];
 const STATUSES: readonly AccountStatus[] = ["active", "readonly", "banned"];
 
 function readStorage(key: string): string | null {

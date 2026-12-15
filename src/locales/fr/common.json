@@ -54,7 +54,9 @@
       "longTerm": "Longue durée",
       "portfolio": "Portefeuille",
       "finance": "Finance"
-    }
+    },
+    "myRepairs": "Mes réparations",
+    "repairHistory": "Historique"
   },
   "roles": {
     "owner": "Propriétaire",
@@ -71,7 +73,10 @@
     "tenantPortal": "Portail Locataire",
     "adminBadge": "Plateforme · Admin",
     "tenantBadge": "Locataire · Résidence",
-    "soloOwnerBadge": "Propriétaire · Autonome"
+    "soloOwnerBadge": "Propriétaire · Autonome",
+    "worker": "Intervenant",
+    "workerPortal": "Espace intervenant",
+    "workerBadge": "Intervenant · Réparations"
   },
   "portfolio": {
     "filterLabel": "Filtre du portefeuille",

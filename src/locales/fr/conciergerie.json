@@ -565,7 +565,10 @@
       "FILE_TYPE_NOT_ALLOWED": "Ce type de fichier n’est pas autorisé. Utilisez une image JPG, PNG ou WebP.",
       "UPLOAD_NOT_FOUND": "L’envoi de la photo n’a pas abouti. Réessayez.",
       "R2_NOT_CONFIGURED": "Le stockage de fichiers n’est pas encore configuré : impossible d’envoyer des photos.",
-      "UPLOAD_FAILED": "Impossible d’envoyer la photo. Vérifiez votre connexion et réessayez."
+      "UPLOAD_FAILED": "Impossible d’envoyer la photo. Vérifiez votre connexion et réessayez.",
+      "WORKER_EMAIL_REQUIRED": "Ajoutez l'adresse e-mail de l'intervenant pour l'inviter dans l'application.",
+      "WORKER_ACCESS_EXISTS": "Cette adresse e-mail a déjà accès à votre compte.",
+      "INVALID_STATUS_CHANGE": "Cette réparation ne peut pas passer à ce statut. Actualisez et réessayez."
     },
     "fieldPropertyOnly": "Bien",
     "fieldUnit": "Logement",
@@ -604,8 +607,40 @@
       "saved": "Intervenant enregistré",
       "created": "Intervenant ajouté",
       "nameRequired": "Saisissez un nom.",
-      "roleRequired": "Saisissez une fonction."
-    }
+      "roleRequired": "Saisissez une fonction.",
+      "accessHint": "Les intervenants ayant accès à l'application se connectent pour voir les réparations qui leur sont assignées, consulter et télécharger les photos, ajouter des notes et des photos, et marquer le travail comme terminé. Ils reçoivent un e-mail à chaque réparation que vous leur assignez.",
+      "email": "E-mail (pour l'accès à l'application)",
+      "emailInvalid": "Saisissez une adresse e-mail valide.",
+      "emailRequiredForInvite": "Saisissez une adresse e-mail pour envoyer l'invitation.",
+      "emailLocked": "Cet e-mail est l'identifiant de l'intervenant. Retirez son accès pour le modifier.",
+      "sendInvite": "Inviter dans l'application Velvet Keys",
+      "sendInviteHint": "Il reçoit un e-mail pour créer son mot de passe, puis voit et met à jour ses réparations.",
+      "access": {
+        "none": "Sans accès",
+        "invited": "Invité",
+        "active": "Accès actif"
+      },
+      "inviteToApp": "Inviter dans l'application",
+      "resendInvite": "Renvoyer l'invitation",
+      "copyLink": "Copier le lien d'invitation",
+      "linkCopied": "Lien d'invitation copié",
+      "inviteSent": "Invitation envoyée à {{email}}",
+      "cancelInvite": "Annuler l'invitation",
+      "removeAccess": "Retirer l'accès",
+      "removeAccessTitle": "Retirer l'accès de {{name}} ?",
+      "removeAccessBody": "Il ne pourra plus se connecter ni recevoir les e-mails de réparation. L'intervenant et ses réparations sont conservés, et vous pourrez l'inviter à nouveau.",
+      "accessRemoved": "{{name}} n'a plus accès à l'application",
+      "needsEmail": "Ajoutez un e-mail pour l'inviter dans l'application.",
+      "whatsapp": "Écrire à {{name}} sur WhatsApp"
+    },
+    "fieldWorkers": "Intervenants",
+    "selectedCount_one": "{{count}} intervenant sélectionné",
+    "selectedCount_other": "{{count}} intervenants sélectionnés",
+    "willNotify": "{{names}} recevra un e-mail avec les détails de la réparation.",
+    "whatsappMessage": "Bonjour {{name}}, une réparation vous attend : {{title}} ({{place}}). Les détails et les photos sont dans l'application Velvet Keys.",
+    "eventAssigned": "Assignée à {{names}}",
+    "eventUnassigned": "{{names}} retiré(s)",
+    "eventNote": "Note ajoutée"
   },
   "expenses": {
     "title": "Grand Livre des Dépenses Opérationnelles",

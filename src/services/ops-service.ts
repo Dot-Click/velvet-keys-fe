@@ -18,7 +18,12 @@ import type {
   UploadUrl,
   UtilityRow,
   Worker,
+  WorkerHome,
   WorkerInput,
+  WorkerInviteInput,
+  WorkerTicket,
+  WorkerTicketDetail,
+  WorkerTicketView,
 } from "@/types/ops";
 
 function query(filter: object) {
@@ -67,8 +72,55 @@ export const workersService = {
     return api.post<Worker>("/workers", input);
   },
 
-  update(id: string, patch: Partial<WorkerInput>): Promise<Worker> {
+  update(
+    id: string,
+    patch: Partial<Pick<WorkerInput, "name" | "role" | "phone" | "email">>,
+  ): Promise<Worker> {
     return api.patch<Worker>(`/workers/${id}`, patch);
+  },
+
+  /** Email the worker an invitation to the app (re-sending revokes the previous link). */
+  invite(id: string, input: WorkerInviteInput): Promise<Worker> {
+    return api.post<Worker>(`/workers/${id}/invite`, input);
+  },
+
+  /** Cancel the invitation / remove the worker's login. The worker and their repairs stay. */
+  revokeAccess(id: string): Promise<Worker> {
+    return api.delete<Worker>(`/workers/${id}/access`);
+  },
+};
+
+/** The worker portal: a signed-in worker's own assigned repairs. */
+export const workerPortalService = {
+  home(): Promise<WorkerHome> {
+    return api.get<WorkerHome>("/worker/home");
+  },
+
+  tickets(
+    view: WorkerTicketView,
+    page = 1,
+    pageSize: 10 | 25 | 50 = 25,
+  ): Promise<Page<WorkerTicket>> {
+    return api.get<Page<WorkerTicket>>("/worker/tickets", { view, page, pageSize });
+  },
+
+  ticket(id: string): Promise<WorkerTicketDetail> {
+    return api.get<WorkerTicketDetail>(`/worker/tickets/${id}`);
+  },
+
+  changeStatus(
+    id: string,
+    input: { status: "in_progress" | "resolved"; note?: string },
+  ): Promise<WorkerTicketDetail> {
+    return api.post<WorkerTicketDetail>(`/worker/tickets/${id}/status`, input);
+  },
+
+  addNote(id: string, note: string): Promise<WorkerTicketDetail> {
+    return api.post<WorkerTicketDetail>(`/worker/tickets/${id}/notes`, { note });
+  },
+
+  addPhotos(id: string, fileIds: string[]): Promise<WorkerTicketDetail> {
+    return api.post<WorkerTicketDetail>(`/worker/tickets/${id}/photos`, { fileIds });
   },
 };
 
@@ -101,7 +153,9 @@ export const expensesService = {
     return api.get<UtilityRow[]>("/expenses/utilities");
   },
 
-  ownerKpis(filter: { propertyId?: string; from?: string; to?: string } = {}): Promise<OwnerExpenseKpis> {
+  ownerKpis(
+    filter: { propertyId?: string; from?: string; to?: string } = {},
+  ): Promise<OwnerExpenseKpis> {
     return api.get<OwnerExpenseKpis>("/expenses/owner-kpis", query(filter));
   },
 };

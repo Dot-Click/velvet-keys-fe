@@ -1,0 +1,80 @@
+{
+  "home": {
+    "greeting": {
+      "morning": "Bonjour, {{name}}",
+      "afternoon": "Bon après-midi, {{name}}",
+      "evening": "Bonsoir, {{name}}"
+    },
+    "subtitle": "Les réparations qui vous sont assignées, les plus urgentes d'abord.",
+    "open": "À faire",
+    "inProgress": "En cours",
+    "resolved30": "Terminées (30 j)",
+    "toDo": "Vos réparations",
+    "emptyTitle": "Rien à faire pour le moment",
+    "emptyBody": "Quand une réparation vous est assignée, elle apparaît ici et vous recevez un e-mail.",
+    "manager": "Votre gestionnaire",
+    "call": "Appeler",
+    "whatsapp": "WhatsApp"
+  },
+  "history": {
+    "eyebrow": "Votre travail",
+    "title": "Historique",
+    "subtitle": "Les réparations terminées sur lesquelles vous avez travaillé.",
+    "emptyTitle": "Aucune réparation terminée",
+    "emptyBody": "Les réparations que vous marquez comme terminées apparaissent ici."
+  },
+  "card": {
+    "reportedAgo": "Signalée {{time}}",
+    "resolvedAgo": "Terminée {{time}}",
+    "photos_one": "{{count}} photo",
+    "photos_other": "{{count}} photos",
+    "with": "Avec {{names}}"
+  },
+  "status": {
+    "reported": "Nouvelle",
+    "assigned": "Assignée",
+    "in_progress": "En cours",
+    "resolved": "Terminée"
+  },
+  "detail": {
+    "eyebrow": "Réparation",
+    "back": "Retour à mes réparations",
+    "notFoundTitle": "Réparation introuvable",
+    "notFoundBody": "Cette réparation n'existe pas ou ne vous est plus assignée.",
+    "directions": "Itinéraire",
+    "problem": "Le problème",
+    "coWorkers": "Aussi sur cette réparation : {{names}}",
+    "start": "Commencer",
+    "resolve": "Marquer comme terminée",
+    "confirmResolve": "Confirmer",
+    "resolveNoteLabel": "Qu'avez-vous fait ? (facultatif)",
+    "resolveNotePlaceholder": "ex. Vanne sous l'évier remplacée",
+    "resolvedOn": "Terminée le {{date}}",
+    "startedToast": "Marquée en cours",
+    "resolvedToast": "Marquée comme terminée. Votre gestionnaire a été prévenu.",
+    "photos": "Photos ({{count}})",
+    "noPhotos": "Pas encore de photos.",
+    "addPhotos": "Ajouter des photos",
+    "uploading": "Envoi…",
+    "photosAdded_one": "{{count}} photo ajoutée",
+    "photosAdded_other": "{{count}} photos ajoutées",
+    "photosFailed_one": "{{count}} photo n'a pas pu être envoyée",
+    "photosFailed_other": "{{count}} photos n'ont pas pu être envoyées",
+    "photoAlt": "Photo {{index}} de {{title}}",
+    "download": "Télécharger la photo {{index}}",
+    "addNote": "Ajouter une note",
+    "notePlaceholder": "Écrivez une mise à jour pour votre gestionnaire",
+    "sendNote": "Ajouter la note",
+    "noteAdded": "Note ajoutée",
+    "activity": "Activité"
+  },
+  "event": {
+    "created": "Réparation signalée",
+    "assigned": "Assignée",
+    "unassigned": "Intervenant retiré",
+    "status_changed": "Statut modifié",
+    "note": "Note",
+    "photos_added": "Photos ajoutées",
+    "updated": "Modifiée"
+  }
+}

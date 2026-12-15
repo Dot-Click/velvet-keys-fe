@@ -553,7 +553,10 @@
       "FILE_TYPE_NOT_ALLOWED": "This file type is not allowed. Use a JPG, PNG or WebP image.",
       "UPLOAD_NOT_FOUND": "The photo upload did not finish. Try again.",
       "R2_NOT_CONFIGURED": "File storage is not set up yet, so photos cannot be uploaded.",
-      "UPLOAD_FAILED": "Couldn't upload the photo. Check your connection and try again."
+      "UPLOAD_FAILED": "Couldn't upload the photo. Check your connection and try again.",
+      "WORKER_EMAIL_REQUIRED": "Add the worker's email address to invite them to the app.",
+      "WORKER_ACCESS_EXISTS": "This email already has access to your account.",
+      "INVALID_STATUS_CHANGE": "This repair can't move to that status. Refresh and try again."
     },
     "fieldPropertyOnly": "Property",
     "fieldUnit": "Unit",
@@ -592,8 +595,40 @@
       "saved": "Worker saved",
       "created": "Worker added",
       "nameRequired": "Enter a name.",
-      "roleRequired": "Enter a role."
-    }
+      "roleRequired": "Enter a role.",
+      "accessHint": "Workers with app access sign in to see the repairs assigned to them, view and download the photos, add notes and photos, and mark the work done. They get an email each time you assign them a repair.",
+      "email": "Email (for app access)",
+      "emailInvalid": "Enter a valid email address.",
+      "emailRequiredForInvite": "Enter an email address to send the invitation.",
+      "emailLocked": "This email is the worker's login. Remove their access to change it.",
+      "sendInvite": "Invite to the Velvet Keys app",
+      "sendInviteHint": "They get an email to create their password, then see and update their repairs.",
+      "access": {
+        "none": "No app access",
+        "invited": "Invited",
+        "active": "App access"
+      },
+      "inviteToApp": "Invite to app",
+      "resendInvite": "Resend invitation",
+      "copyLink": "Copy invitation link",
+      "linkCopied": "Invitation link copied",
+      "inviteSent": "Invitation sent to {{email}}",
+      "cancelInvite": "Cancel invitation",
+      "removeAccess": "Remove app access",
+      "removeAccessTitle": "Remove {{name}}'s app access?",
+      "removeAccessBody": "They will no longer be able to sign in or receive repair emails. The worker and their repairs stay, and you can invite them again later.",
+      "accessRemoved": "{{name}} no longer has app access",
+      "needsEmail": "Add an email to invite them to the app.",
+      "whatsapp": "Message {{name}} on WhatsApp"
+    },
+    "fieldWorkers": "Workers",
+    "selectedCount_one": "{{count}} worker selected",
+    "selectedCount_other": "{{count}} workers selected",
+    "willNotify": "{{names}} will get an email with the repair details.",
+    "whatsappMessage": "Hello {{name}}, a repair is waiting for you: {{title}} ({{place}}). Details and photos are in the Velvet Keys app.",
+    "eventAssigned": "Assigned to {{names}}",
+    "eventUnassigned": "Removed {{names}}",
+    "eventNote": "Note added"
   },
   "expenses": {
     "title": "Operational Expenses Ledger",

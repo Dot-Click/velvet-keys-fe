@@ -54,7 +54,9 @@
       "longTerm": "Long-term",
       "portfolio": "Portfolio",
       "finance": "Finance"
-    }
+    },
+    "myRepairs": "My repairs",
+    "repairHistory": "History"
   },
   "roles": {
     "owner": "Owner",
@@ -71,7 +73,10 @@
     "tenantPortal": "Tenant Portal",
     "adminBadge": "Platform · Admin",
     "tenantBadge": "Tenant · Residence",
-    "soloOwnerBadge": "Owner · Self-managed"
+    "soloOwnerBadge": "Owner · Self-managed",
+    "worker": "Worker",
+    "workerPortal": "Worker Portal",
+    "workerBadge": "Worker · Repairs"
   },
   "portfolio": {
     "filterLabel": "Portfolio Filter",

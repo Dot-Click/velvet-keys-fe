@@ -1,0 +1,80 @@
+{
+  "home": {
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "subtitle": "The repairs assigned to you, most urgent first.",
+    "open": "To do",
+    "inProgress": "In progress",
+    "resolved30": "Done (30 days)",
+    "toDo": "Your repairs",
+    "emptyTitle": "Nothing to do right now",
+    "emptyBody": "When a repair is assigned to you, it appears here and you get an email.",
+    "manager": "Your manager",
+    "call": "Call",
+    "whatsapp": "WhatsApp"
+  },
+  "history": {
+    "eyebrow": "Your work",
+    "title": "History",
+    "subtitle": "Repairs you worked on that are done.",
+    "emptyTitle": "No finished repairs yet",
+    "emptyBody": "Repairs you mark as done show up here."
+  },
+  "card": {
+    "reportedAgo": "Reported {{time}}",
+    "resolvedAgo": "Done {{time}}",
+    "photos_one": "{{count}} photo",
+    "photos_other": "{{count}} photos",
+    "with": "With {{names}}"
+  },
+  "status": {
+    "reported": "New",
+    "assigned": "Assigned",
+    "in_progress": "In progress",
+    "resolved": "Done"
+  },
+  "detail": {
+    "eyebrow": "Repair",
+    "back": "Back to my repairs",
+    "notFoundTitle": "Repair not found",
+    "notFoundBody": "This repair doesn't exist or is no longer assigned to you.",
+    "directions": "Directions",
+    "problem": "The problem",
+    "coWorkers": "Also on this repair: {{names}}",
+    "start": "Start work",
+    "resolve": "Mark as done",
+    "confirmResolve": "Confirm done",
+    "resolveNoteLabel": "What did you do? (optional)",
+    "resolveNotePlaceholder": "e.g. Replaced the valve under the sink",
+    "resolvedOn": "Done on {{date}}",
+    "startedToast": "Marked as in progress",
+    "resolvedToast": "Marked as done. Your manager has been told.",
+    "photos": "Photos ({{count}})",
+    "noPhotos": "No photos yet.",
+    "addPhotos": "Add photos",
+    "uploading": "Uploading…",
+    "photosAdded_one": "{{count}} photo added",
+    "photosAdded_other": "{{count}} photos added",
+    "photosFailed_one": "{{count}} photo couldn't be uploaded",
+    "photosFailed_other": "{{count}} photos couldn't be uploaded",
+    "photoAlt": "Photo {{index}} of {{title}}",
+    "download": "Download photo {{index}}",
+    "addNote": "Add a note",
+    "notePlaceholder": "Write an update for your manager",
+    "sendNote": "Add note",
+    "noteAdded": "Note added",
+    "activity": "Activity"
+  },
+  "event": {
+    "created": "Repair reported",
+    "assigned": "Assigned",
+    "unassigned": "Worker removed",
+    "status_changed": "Status changed",
+    "note": "Note",
+    "photos_added": "Photos added",
+    "updated": "Updated"
+  }
+}

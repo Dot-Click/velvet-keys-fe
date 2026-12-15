@@ -1,6 +1,6 @@
 export type AppLanguage = "en" | "fr" | "ar";
 
-export type UserRole = "admin" | "conciergerie" | "owner" | "tenant";
+export type UserRole = "admin" | "conciergerie" | "owner" | "tenant" | "worker";
 
 /** Roles open to public signup. Tenants are invite-only and Admins are Velvet Keys staff. */
 export type SignupRole = Extract<UserRole, "owner" | "conciergerie">;
@@ -23,6 +23,7 @@ export type Capability =
   | "billing"
   | "financials"
   | "tenant_portal"
+  | "worker_portal"
   | "admin";
 
 export interface AuthProfile {

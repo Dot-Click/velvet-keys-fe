@@ -22,6 +22,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TenantRouteRouteImport } from './routes/tenant/route'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as WorkerRouteRouteImport } from './routes/worker/route'
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
 import { Route as AuthenticatedConciergeRouteImport } from './routes/_authenticated/concierge'
 import { Route as AuthenticatedExecutiveRouteImport } from './routes/_authenticated/executive'
@@ -61,6 +62,9 @@ import { Route as TenantIndexRouteImport } from './routes/tenant/index'
 import { Route as TenantInvoicesRouteImport } from './routes/tenant/invoices'
 import { Route as TenantLeaseRouteImport } from './routes/tenant/lease'
 import { Route as TenantProfileRouteImport } from './routes/tenant/profile'
+import { Route as WorkerIndexRouteImport } from './routes/worker/index'
+import { Route as WorkerHistoryRouteImport } from './routes/worker/history'
+import { Route as WorkerProfileRouteImport } from './routes/worker/profile'
 import { Route as AdminClientsIndexRouteImport } from './routes/admin/clients/index'
 import { Route as AdminClientsClientIdRouteImport } from './routes/admin/clients/$clientId'
 import { Route as AdminInvoicesIndexRouteImport } from './routes/admin/invoices/index'
@@ -73,6 +77,7 @@ import { Route as ConciergerieOwnersIndexRouteImport } from './routes/concierger
 import { Route as ConciergerieOwnersOwnerIdRouteImport } from './routes/conciergerie/owners/$ownerId'
 import { Route as ConciergeriePropertiesIndexRouteImport } from './routes/conciergerie/properties/index'
 import { Route as ConciergerieSettingsIssuerRouteImport } from './routes/conciergerie/settings/issuer'
+import { Route as WorkerTicketsTicketIdRouteImport } from './routes/worker/tickets/$ticketId'
 import { Route as ConciergeriePropertiesPropertyIdIndexRouteImport } from './routes/conciergerie/properties/$propertyId/index'
 import { Route as ConciergeriePropertiesPropertyIdUnitsUnitIdRouteImport } from './routes/conciergerie/properties/$propertyId/units/$unitId'
 
@@ -138,6 +143,11 @@ const TenantRouteRoute = TenantRouteRouteImport.update({
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: '/verify-email',
   path: '/verify-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerRouteRoute = WorkerRouteRouteImport.update({
+  id: '/worker',
+  path: '/worker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedCalendarRoute = AuthenticatedCalendarRouteImport.update({
@@ -338,6 +348,21 @@ const TenantProfileRoute = TenantProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => TenantRouteRoute,
 } as any)
+const WorkerIndexRoute = WorkerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => WorkerRouteRoute,
+} as any)
+const WorkerHistoryRoute = WorkerHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => WorkerRouteRoute,
+} as any)
+const WorkerProfileRoute = WorkerProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => WorkerRouteRoute,
+} as any)
 const AdminClientsIndexRoute = AdminClientsIndexRouteImport.update({
   id: '/clients/',
   path: '/clients/',
@@ -403,6 +428,11 @@ const ConciergerieSettingsIssuerRoute =
     path: '/settings/issuer',
     getParentRoute: () => ConciergerieRouteRoute,
   } as any)
+const WorkerTicketsTicketIdRoute = WorkerTicketsTicketIdRouteImport.update({
+  id: '/tickets/$ticketId',
+  path: '/tickets/$ticketId',
+  getParentRoute: () => WorkerRouteRoute,
+} as any)
 const ConciergeriePropertiesPropertyIdIndexRoute =
   ConciergeriePropertiesPropertyIdIndexRouteImport.update({
     id: '/$propertyId/',
@@ -422,6 +452,7 @@ export interface FileRoutesByFullPath {
   '/conciergerie': typeof ConciergerieRouteRouteWithChildren
   '/owner': typeof OwnerRouteRouteWithChildren
   '/tenant': typeof TenantRouteRouteWithChildren
+  '/worker': typeof WorkerRouteRouteWithChildren
   '/create-admin': typeof CreateAdminRoute
   '/design-system': typeof DesignSystemRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -464,16 +495,20 @@ export interface FileRoutesByFullPath {
   '/tenant/invoices': typeof TenantInvoicesRoute
   '/tenant/lease': typeof TenantLeaseRoute
   '/tenant/profile': typeof TenantProfileRoute
+  '/worker/history': typeof WorkerHistoryRoute
+  '/worker/profile': typeof WorkerProfileRoute
   '/admin/': typeof AdminIndexRoute
   '/conciergerie/': typeof ConciergerieIndexRoute
   '/owner/': typeof OwnerIndexRoute
   '/tenant/': typeof TenantIndexRoute
+  '/worker/': typeof WorkerIndexRoute
   '/admin/clients/$clientId': typeof AdminClientsClientIdRoute
   '/admin/invoices/$invoiceId': typeof AdminInvoicesInvoiceIdRoute
   '/admin/properties/$propertyId': typeof AdminPropertiesPropertyIdRoute
   '/conciergerie/leases/$leaseId': typeof ConciergerieLeasesLeaseIdRoute
   '/conciergerie/owners/$ownerId': typeof ConciergerieOwnersOwnerIdRoute
   '/conciergerie/settings/issuer': typeof ConciergerieSettingsIssuerRoute
+  '/worker/tickets/$ticketId': typeof WorkerTicketsTicketIdRoute
   '/admin/clients/': typeof AdminClientsIndexRoute
   '/admin/invoices/': typeof AdminInvoicesIndexRoute
   '/admin/properties/': typeof AdminPropertiesIndexRoute
@@ -524,16 +559,20 @@ export interface FileRoutesByTo {
   '/tenant/invoices': typeof TenantInvoicesRoute
   '/tenant/lease': typeof TenantLeaseRoute
   '/tenant/profile': typeof TenantProfileRoute
+  '/worker/history': typeof WorkerHistoryRoute
+  '/worker/profile': typeof WorkerProfileRoute
   '/admin': typeof AdminIndexRoute
   '/conciergerie': typeof ConciergerieIndexRoute
   '/owner': typeof OwnerIndexRoute
   '/tenant': typeof TenantIndexRoute
+  '/worker': typeof WorkerIndexRoute
   '/admin/clients/$clientId': typeof AdminClientsClientIdRoute
   '/admin/invoices/$invoiceId': typeof AdminInvoicesInvoiceIdRoute
   '/admin/properties/$propertyId': typeof AdminPropertiesPropertyIdRoute
   '/conciergerie/leases/$leaseId': typeof ConciergerieLeasesLeaseIdRoute
   '/conciergerie/owners/$ownerId': typeof ConciergerieOwnersOwnerIdRoute
   '/conciergerie/settings/issuer': typeof ConciergerieSettingsIssuerRoute
+  '/worker/tickets/$ticketId': typeof WorkerTicketsTicketIdRoute
   '/admin/clients': typeof AdminClientsIndexRoute
   '/admin/invoices': typeof AdminInvoicesIndexRoute
   '/admin/properties': typeof AdminPropertiesIndexRoute
@@ -551,6 +590,7 @@ export interface FileRoutesById {
   '/conciergerie': typeof ConciergerieRouteRouteWithChildren
   '/owner': typeof OwnerRouteRouteWithChildren
   '/tenant': typeof TenantRouteRouteWithChildren
+  '/worker': typeof WorkerRouteRouteWithChildren
   '/create-admin': typeof CreateAdminRoute
   '/design-system': typeof DesignSystemRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -593,16 +633,20 @@ export interface FileRoutesById {
   '/tenant/invoices': typeof TenantInvoicesRoute
   '/tenant/lease': typeof TenantLeaseRoute
   '/tenant/profile': typeof TenantProfileRoute
+  '/worker/history': typeof WorkerHistoryRoute
+  '/worker/profile': typeof WorkerProfileRoute
   '/admin/': typeof AdminIndexRoute
   '/conciergerie/': typeof ConciergerieIndexRoute
   '/owner/': typeof OwnerIndexRoute
   '/tenant/': typeof TenantIndexRoute
+  '/worker/': typeof WorkerIndexRoute
   '/admin/clients/$clientId': typeof AdminClientsClientIdRoute
   '/admin/invoices/$invoiceId': typeof AdminInvoicesInvoiceIdRoute
   '/admin/properties/$propertyId': typeof AdminPropertiesPropertyIdRoute
   '/conciergerie/leases/$leaseId': typeof ConciergerieLeasesLeaseIdRoute
   '/conciergerie/owners/$ownerId': typeof ConciergerieOwnersOwnerIdRoute
   '/conciergerie/settings/issuer': typeof ConciergerieSettingsIssuerRoute
+  '/worker/tickets/$ticketId': typeof WorkerTicketsTicketIdRoute
   '/admin/clients/': typeof AdminClientsIndexRoute
   '/admin/invoices/': typeof AdminInvoicesIndexRoute
   '/admin/properties/': typeof AdminPropertiesIndexRoute
@@ -620,6 +664,7 @@ export interface FileRouteTypes {
     | '/conciergerie'
     | '/owner'
     | '/tenant'
+    | '/worker'
     | '/create-admin'
     | '/design-system'
     | '/forgot-password'
@@ -662,16 +707,20 @@ export interface FileRouteTypes {
     | '/tenant/invoices'
     | '/tenant/lease'
     | '/tenant/profile'
+    | '/worker/history'
+    | '/worker/profile'
     | '/admin/'
     | '/conciergerie/'
     | '/owner/'
     | '/tenant/'
+    | '/worker/'
     | '/admin/clients/$clientId'
     | '/admin/invoices/$invoiceId'
     | '/admin/properties/$propertyId'
     | '/conciergerie/leases/$leaseId'
     | '/conciergerie/owners/$ownerId'
     | '/conciergerie/settings/issuer'
+    | '/worker/tickets/$ticketId'
     | '/admin/clients/'
     | '/admin/invoices/'
     | '/admin/properties/'
@@ -722,16 +771,20 @@ export interface FileRouteTypes {
     | '/tenant/invoices'
     | '/tenant/lease'
     | '/tenant/profile'
+    | '/worker/history'
+    | '/worker/profile'
     | '/admin'
     | '/conciergerie'
     | '/owner'
     | '/tenant'
+    | '/worker'
     | '/admin/clients/$clientId'
     | '/admin/invoices/$invoiceId'
     | '/admin/properties/$propertyId'
     | '/conciergerie/leases/$leaseId'
     | '/conciergerie/owners/$ownerId'
     | '/conciergerie/settings/issuer'
+    | '/worker/tickets/$ticketId'
     | '/admin/clients'
     | '/admin/invoices'
     | '/admin/properties'
@@ -748,6 +801,7 @@ export interface FileRouteTypes {
     | '/conciergerie'
     | '/owner'
     | '/tenant'
+    | '/worker'
     | '/create-admin'
     | '/design-system'
     | '/forgot-password'
@@ -790,16 +844,20 @@ export interface FileRouteTypes {
     | '/tenant/invoices'
     | '/tenant/lease'
     | '/tenant/profile'
+    | '/worker/history'
+    | '/worker/profile'
     | '/admin/'
     | '/conciergerie/'
     | '/owner/'
     | '/tenant/'
+    | '/worker/'
     | '/admin/clients/$clientId'
     | '/admin/invoices/$invoiceId'
     | '/admin/properties/$propertyId'
     | '/conciergerie/leases/$leaseId'
     | '/conciergerie/owners/$ownerId'
     | '/conciergerie/settings/issuer'
+    | '/worker/tickets/$ticketId'
     | '/admin/clients/'
     | '/admin/invoices/'
     | '/admin/properties/'
@@ -817,6 +875,7 @@ export interface RootRouteChildren {
   ConciergerieRouteRoute: typeof ConciergerieRouteRouteWithChildren
   OwnerRouteRoute: typeof OwnerRouteRouteWithChildren
   TenantRouteRoute: typeof TenantRouteRouteWithChildren
+  WorkerRouteRoute: typeof WorkerRouteRouteWithChildren
   CreateAdminRoute: typeof CreateAdminRoute
   DesignSystemRoute: typeof DesignSystemRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
@@ -921,6 +980,13 @@ declare module '@tanstack/react-router' {
       path: '/verify-email'
       fullPath: '/verify-email'
       preLoaderRoute: typeof VerifyEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker': {
+      id: '/worker'
+      path: '/worker'
+      fullPath: '/worker'
+      preLoaderRoute: typeof WorkerRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/calendar': {
@@ -1196,6 +1262,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TenantProfileRouteImport
       parentRoute: typeof TenantRouteRoute
     }
+    '/worker/': {
+      id: '/worker/'
+      path: '/'
+      fullPath: '/worker/'
+      preLoaderRoute: typeof WorkerIndexRouteImport
+      parentRoute: typeof WorkerRouteRoute
+    }
+    '/worker/history': {
+      id: '/worker/history'
+      path: '/history'
+      fullPath: '/worker/history'
+      preLoaderRoute: typeof WorkerHistoryRouteImport
+      parentRoute: typeof WorkerRouteRoute
+    }
+    '/worker/profile': {
+      id: '/worker/profile'
+      path: '/profile'
+      fullPath: '/worker/profile'
+      preLoaderRoute: typeof WorkerProfileRouteImport
+      parentRoute: typeof WorkerRouteRoute
+    }
     '/admin/clients/': {
       id: '/admin/clients/'
       path: '/clients'
@@ -1279,6 +1366,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/conciergerie/settings/issuer'
       preLoaderRoute: typeof ConciergerieSettingsIssuerRouteImport
       parentRoute: typeof ConciergerieRouteRoute
+    }
+    '/worker/tickets/$ticketId': {
+      id: '/worker/tickets/$ticketId'
+      path: '/tickets/$ticketId'
+      fullPath: '/worker/tickets/$ticketId'
+      preLoaderRoute: typeof WorkerTicketsTicketIdRouteImport
+      parentRoute: typeof WorkerRouteRoute
     }
     '/conciergerie/properties/$propertyId/': {
       id: '/conciergerie/properties/$propertyId/'
@@ -1482,6 +1576,24 @@ const TenantRouteRouteWithChildren = TenantRouteRoute._addFileChildren(
   TenantRouteRouteChildren,
 )
 
+interface WorkerRouteRouteChildren {
+  WorkerHistoryRoute: typeof WorkerHistoryRoute
+  WorkerProfileRoute: typeof WorkerProfileRoute
+  WorkerIndexRoute: typeof WorkerIndexRoute
+  WorkerTicketsTicketIdRoute: typeof WorkerTicketsTicketIdRoute
+}
+
+const WorkerRouteRouteChildren: WorkerRouteRouteChildren = {
+  WorkerHistoryRoute: WorkerHistoryRoute,
+  WorkerProfileRoute: WorkerProfileRoute,
+  WorkerIndexRoute: WorkerIndexRoute,
+  WorkerTicketsTicketIdRoute: WorkerTicketsTicketIdRoute,
+}
+
+const WorkerRouteRouteWithChildren = WorkerRouteRoute._addFileChildren(
+  WorkerRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -1489,6 +1601,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConciergerieRouteRoute: ConciergerieRouteRouteWithChildren,
   OwnerRouteRoute: OwnerRouteRouteWithChildren,
   TenantRouteRoute: TenantRouteRouteWithChildren,
+  WorkerRouteRoute: WorkerRouteRouteWithChildren,
   CreateAdminRoute: CreateAdminRoute,
   DesignSystemRoute: DesignSystemRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
