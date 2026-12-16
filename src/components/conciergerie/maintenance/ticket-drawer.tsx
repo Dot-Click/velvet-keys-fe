@@ -2,6 +2,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Download,
   Flag,
   ImagePlus,
   Loader2,
@@ -33,6 +34,7 @@ import { useAllWorkers } from "./use-all-workers";
 import { WorkerMultiPicker } from "./worker-picker";
 import { WorkerAccessBadge } from "./workers-drawer";
 import { whatsappUrl } from "@/components/worker/worker-parts";
+import { REPAIR_MEDIA_ACCEPT, isVideoMedia, pickRepairMedia } from "./repair-media";
 import { TicketPhotoImage, UrgencyPill } from "./ticket-parts";
 
 const NEXT: Partial<Record<TicketStatus, TicketStatus>> = {
@@ -48,12 +50,15 @@ export function TicketDrawer({
   canWrite,
   onClose,
   onMove,
+  ownerView = false,
 }: {
   /** The ticket as the board or list shows it; the drawer loads the rest */
   ticket: Ticket | null;
   canWrite: boolean;
   onClose: () => void;
   onMove: (ticket: Ticket, status: TicketStatus) => void;
+  /** A property owner following the repair: read-only, without workers' contact details. */
+  ownerView?: boolean;
 }) {
   const { t } = useTranslation(["conciergerie", "common"]);
   const detail = useTicketDetail(ticket?.id ?? null);
@@ -78,7 +83,8 @@ export function TicketDrawer({
       width="max-w-[560px]"
       footer={
         current &&
-        canWrite && (
+        canWrite &&
+        !ownerView && (
           <div className="flex justify-end gap-2">
             {current.status === "resolved" && (
               <ReadOnlyGuard>
@@ -136,7 +142,12 @@ export function TicketDrawer({
         </div>
       )}
       {current && detail.data && (
-        <TicketBody ticket={current} detail={detail.data} canWrite={canWrite} />
+        <TicketBody
+          ticket={current}
+          detail={detail.data}
+          canWrite={canWrite && !ownerView}
+          ownerView={ownerView}
+        />
       )}
     </DetailDrawer>
   );
@@ -146,10 +157,12 @@ function TicketBody({
   ticket,
   detail,
   canWrite,
+  ownerView,
 }: {
   ticket: Ticket;
   detail: TicketDetail;
   canWrite: boolean;
+  ownerView: boolean;
 }) {
   const { t } = useTranslation(["conciergerie", "common"]);
   const [lightbox, setLightbox] = React.useState<number | null>(null);
@@ -161,7 +174,8 @@ function TicketBody({
   });
   const shownCost = ticket.actualCostMinor ?? ticket.estCostMinor;
   const onPhotos = (list: FileList) => {
-    const files = [...list].filter((file) => file.type.startsWith("image/"));
+    const { files, tooLarge } = pickRepairMedia(list);
+    if (tooLarge > 0) toast.error(t("maintenance.videoTooLarge"));
     if (files.length === 0) return;
     addPhotos.mutate(files, {
       onSuccess: () => toast.success(t("maintenance.photosAdded")),
@@ -214,7 +228,7 @@ function TicketBody({
           <input
             ref={inputRef}
             type="file"
-            accept="image/*"
+            accept={REPAIR_MEDIA_ACCEPT}
             multiple
             className="sr-only"
             onChange={(event) => {
@@ -229,7 +243,7 @@ function TicketBody({
         {ticket.description}
       </p>
 
-      <AssignedWorkers ticket={ticket} canWrite={canWrite} />
+      <AssignedWorkers ticket={ticket} canWrite={canWrite} showContacts={!ownerView} />
 
       <div className="grid grid-cols-1 gap-3">
         <div className="rounded-xl border border-border/70 bg-[#161616] p-4">
@@ -353,9 +367,11 @@ function Lightbox({
         {index !== null && photo && (
           <div className="relative">
             <TicketPhotoImage
+              key={photo.fileId}
               photo={photo}
               alt={t("maintenance.photoOf", { number: index + 1, count })}
               className="aspect-[16/10] w-full rounded-xl"
+              controls
             />
             {count > 1 && (
               <>
@@ -379,9 +395,26 @@ function Lightbox({
                 </Button>
               </>
             )}
-            <p className="absolute bottom-2 start-1/2 -translate-x-1/2 rounded-full bg-black/60 px-2.5 py-0.5 text-xs tabular-nums text-foreground">
+            <p
+              className={cn(
+                "absolute start-1/2 -translate-x-1/2 rounded-full bg-black/60 px-2.5 py-0.5 text-xs tabular-nums text-foreground",
+                isVideoMedia(photo) ? "top-2" : "bottom-2",
+              )}
+            >
               {index + 1} / {count}
             </p>
+            {(photo.downloadUrl ?? photo.url) && (
+              <a
+                href={photo.downloadUrl ?? photo.url ?? undefined}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t("maintenance.downloadMedia", { number: index + 1 })}
+                className="absolute start-2 top-2 grid size-9 place-items-center rounded-full border border-border/80 bg-[#0B0B0B]/85 text-foreground hover:text-primary"
+              >
+                <Download className="size-4" aria-hidden="true" />
+              </a>
+            )}
           </div>
         )}
       </DialogContent>
@@ -390,9 +423,17 @@ function Lightbox({
 }
 
 /** Who is on the repair (with WhatsApp and app-access status), and changing that set. */
-function AssignedWorkers({ ticket, canWrite }: { ticket: Ticket; canWrite: boolean }) {
+function AssignedWorkers({
+  ticket,
+  canWrite,
+  showContacts,
+}: {
+  ticket: Ticket;
+  canWrite: boolean;
+  showContacts: boolean;
+}) {
   const { t } = useTranslation(["conciergerie", "common"]);
-  const workers = useAllWorkers();
+  const workers = useAllWorkers(canWrite);
   const [editing, setEditing] = React.useState(false);
   const [selected, setSelected] = React.useState<string[]>([]);
   const assign = usePanelMutation((workerIds: string[]) =>
@@ -470,25 +511,29 @@ function AssignedWorkers({ ticket, canWrite }: { ticket: Ticket; canWrite: boole
       ) : (
         <ul className="space-y-2">
           {ticket.workers.map((worker) => {
-            const whatsapp = whatsappUrl(
-              worker.phone,
-              t("maintenance.whatsappMessage", {
-                name: worker.name,
-                title: ticket.title,
-                place: `${ticket.propertyName} · ${ticket.unitName}`,
-              }),
-            );
+            const whatsapp =
+              showContacts &&
+              whatsappUrl(
+                worker.phone,
+                t("maintenance.whatsappMessage", {
+                  name: worker.name,
+                  title: ticket.title,
+                  place: `${ticket.propertyName} · ${ticket.unitName}`,
+                }),
+              );
             return (
               <li key={worker.id} className="flex items-center gap-3">
                 <InitialsAvatar name={worker.name} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2">
                     <span className="truncate text-sm text-foreground">{worker.name}</span>
-                    {worker.access !== "none" && <WorkerAccessBadge access={worker.access} />}
+                    {showContacts && worker.access !== "none" && (
+                      <WorkerAccessBadge access={worker.access} />
+                    )}
                   </span>
                   <span className="block truncate text-[0.7rem] text-muted-foreground">
                     {worker.role}
-                    {worker.phone ? (
+                    {showContacts && worker.phone ? (
                       <>
                         {" · "}
                         <span dir="ltr">{worker.phone}</span>

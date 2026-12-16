@@ -25,6 +25,7 @@ import type { TicketUrgency } from "@/types/ops";
 import { maintenanceErrorKey } from "./maintenance-errors";
 import { useAllWorkers } from "./use-all-workers";
 import { WorkerMultiPicker } from "./worker-picker";
+import { REPAIR_MEDIA_ACCEPT, pickRepairMedia } from "./repair-media";
 import { URGENCY_META } from "./ticket-parts";
 
 const URGENCIES: TicketUrgency[] = ["low", "medium", "critical"];
@@ -139,7 +140,8 @@ function RepairForm({ onDone }: { onDone: () => void }) {
   const unitId = units.find((unit) => unit.id === unitChoice)?.id ?? units[0]?.id ?? "";
 
   function addFiles(list: FileList | File[]) {
-    const picked = [...list].filter((file) => file.type.startsWith("image/"));
+    const { files: picked, tooLarge } = pickRepairMedia(list);
+    if (tooLarge > 0) toast.error(t("maintenance.videoTooLarge"));
     setFiles((current) => [...current, ...picked].slice(0, MAX_PHOTOS));
   }
 
@@ -319,7 +321,7 @@ function RepairForm({ onDone }: { onDone: () => void }) {
         <input
           ref={inputRef}
           type="file"
-          accept="image/*"
+          accept={REPAIR_MEDIA_ACCEPT}
           multiple
           className="sr-only"
           onChange={(event) => {
@@ -334,7 +336,17 @@ function RepairForm({ onDone }: { onDone: () => void }) {
                 key={`${file.name}-${file.lastModified}-${index}`}
                 className="group relative aspect-[4/3] overflow-hidden rounded-lg border border-border/70"
               >
-                {previews[index] && (
+                {previews[index] && file.type.startsWith("video/") && (
+                  <video
+                    src={previews[index]}
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label={file.name}
+                    className="size-full bg-black object-cover"
+                  />
+                )}
+                {previews[index] && !file.type.startsWith("video/") && (
                   <img
                     src={previews[index]}
                     alt={t("forms.imagePreview")}

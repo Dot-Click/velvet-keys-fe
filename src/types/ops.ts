@@ -31,6 +31,8 @@ export interface Ticket {
 
 export interface TicketPhoto {
   fileId: string;
+  /** "image/jpeg", "video/mp4", ...; a repair's media can be photos or short videos. */
+  mime?: string | null;
   /** Presigned download URL; null when storage is not configured. */
   url: string | null;
   /** Same photo, served as an attachment so the browser saves it. */
@@ -97,6 +99,12 @@ export interface MaintenanceSummary {
   criticalCount: number;
   avgResolutionHours: number | null;
   monthRepairSpendMinor: number;
+  /** Lifetime record: every repair, how many are resolved, how many reported this year. */
+  totalCount: number;
+  resolvedCount: number;
+  yearCount: number;
+  /** Every repair expense ever recorded (resolved repairs with a cost). */
+  totalRepairSpendMinor: number;
 }
 
 /**

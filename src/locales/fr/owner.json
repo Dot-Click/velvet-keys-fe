@@ -234,7 +234,23 @@
     },
     "deedUnavailable": "Les titres de propriété ne sont pas encore disponibles",
     "topExpenses": "Principales dépenses du mois",
-    "noExpenses": "Aucune dépense enregistrée ce mois-ci."
+    "noExpenses": "Aucune dépense enregistrée ce mois-ci.",
+    "repairs": {
+      "title": "Réparations",
+      "total": "Total des réparations",
+      "open": "En cours",
+      "resolved": "Résolues",
+      "thisYear": "Cette année",
+      "totalCost": "Coût total des réparations",
+      "tab": {
+        "open": "En cours ({{count}})",
+        "history": "Historique ({{count}})"
+      },
+      "noHistory": "Aucune réparation résolue pour le moment.",
+      "reportedOn": "Signalée le {{date}}",
+      "resolvedOn": "Résolue le {{date}}",
+      "media": "Photos/vidéos : {{count}}"
+    }
   },
   "reports": {
     "title": "Rapports & Audits Certifiés",

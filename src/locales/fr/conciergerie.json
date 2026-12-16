@@ -541,11 +541,11 @@
       "avgResolution": "Délai moyen de résolution",
       "spend": "Dépenses de réparation du mois"
     },
-    "fieldPhotos": "Photos",
-    "dropPhotos": "Déposez des photos ici ou choisissez des fichiers",
-    "dropPhotosHint_one": "Jusqu’à {{count}} photo",
-    "dropPhotosHint_many": "Jusqu’à {{count}} photos",
-    "dropPhotosHint_other": "Jusqu’à {{count}} photos",
+    "fieldPhotos": "Photos et vidéos",
+    "dropPhotos": "Déposez des photos ou vidéos ici, ou choisissez des fichiers",
+    "dropPhotosHint_one": "Jusqu’à {{count}} photos ou vidéos (vidéos de 100 Mo max.)",
+    "dropPhotosHint_many": "Jusqu’à {{count}} photos ou vidéos (vidéos de 100 Mo max.)",
+    "dropPhotosHint_other": "Jusqu’à {{count}} photos ou vidéos (vidéos de 100 Mo max.)",
     "activity": "Activité",
     "activityReported": "Signalée",
     "activityAssigned": "Attribuée à {{name}}",
@@ -579,8 +579,8 @@
     "photoCount_other": "{{count}} photos",
     "photoUnavailable": "Photo indisponible",
     "uploading": "Envoi en cours…",
-    "addPhotos": "Ajouter des photos",
-    "photosAdded": "Photos ajoutées",
+    "addPhotos": "Ajouter photos ou vidéos",
+    "photosAdded": "Photos et vidéos ajoutées",
     "workerUpdated": "Intervenant mis à jour",
     "invalidAmount": "Saisissez un montant valide, par exemple 250 ou 250,50.",
     "descriptionRequired": "Décrivez le problème.",
@@ -640,7 +640,9 @@
     "whatsappMessage": "Bonjour {{name}}, une réparation vous attend : {{title}} ({{place}}). Les détails et les photos sont dans l'application Velvet Keys.",
     "eventAssigned": "Assignée à {{names}}",
     "eventUnassigned": "{{names}} retiré(s)",
-    "eventNote": "Note ajoutée"
+    "eventNote": "Note ajoutée",
+    "videoTooLarge": "Les vidéos doivent faire 100 Mo maximum.",
+    "downloadMedia": "Télécharger le fichier {{number}}"
   },
   "expenses": {
     "title": "Grand Livre des Dépenses Opérationnelles",

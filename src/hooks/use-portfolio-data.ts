@@ -145,8 +145,10 @@ export const useTicketDetail = (ticketId: string | null) => {
   });
 };
 
-export const useMaintenanceSummary = () =>
-  useScopedQuery(["maintenance-summary"], () => ticketsService.summary());
+export const useMaintenanceSummary = (propertyId?: string) =>
+  useScopedQuery(["maintenance-summary", propertyId ?? "all"], () =>
+    ticketsService.summary(propertyId),
+  );
 
 /** Every worker, for pickers (the backend list is paged; this loads up to 50). */
 export const useWorkerList = (q?: string) =>
@@ -477,7 +479,7 @@ export const useOwnerAttention = () =>
     return items;
   });
 
-/** Recent bookings, open repair tickets and leases for one property (owner property detail). */
+/** Recent bookings, repair tickets (all, and the open ones) and leases for one property. */
 export const useOwnerPropertyOperations = (propertyId: string | null) => {
   const scope = useDataScope();
   return useQuery({
@@ -494,6 +496,7 @@ export const useOwnerPropertyOperations = (propertyId: string | null) => {
         recentBookings: [...bookings.items]
           .filter((booking) => booking.status !== "cancelled")
           .sort((a, b) => b.checkIn.localeCompare(a.checkIn)),
+        tickets,
         openTickets: tickets.filter((ticket) => ticket.status !== "resolved"),
         leases,
       };

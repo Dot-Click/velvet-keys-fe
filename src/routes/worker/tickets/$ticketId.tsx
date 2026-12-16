@@ -14,6 +14,11 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { maintenanceErrorKey } from "@/components/conciergerie/maintenance/maintenance-errors";
+import {
+  REPAIR_MEDIA_ACCEPT,
+  isVideoMedia,
+  pickRepairMedia,
+} from "@/components/conciergerie/maintenance/repair-media";
 import { TicketPhotoImage, UrgencyPill } from "@/components/conciergerie/maintenance/ticket-parts";
 import { EmptyState } from "@/components/empty-state";
 import { PanelErrorState } from "@/components/panel-states";
@@ -234,10 +239,10 @@ function Photos({ ticket }: { ticket: WorkerTicketDetail }) {
   const inputRef = React.useRef<HTMLInputElement>(null);
 
   function pick(list: FileList | null) {
-    const files = [...(list ?? [])]
-      .filter((file) => file.type.startsWith("image/"))
-      .slice(0, MAX_PHOTOS);
+    const picked = pickRepairMedia(list ?? []);
+    const files = picked.files.slice(0, MAX_PHOTOS);
     if (inputRef.current) inputRef.current.value = "";
+    if (picked.tooLarge > 0) toast.error(t("detail.videoTooLarge"));
     if (files.length === 0) return;
     upload.mutate(files, {
       onSuccess: ({ failed }) => {
@@ -257,7 +262,7 @@ function Photos({ ticket }: { ticket: WorkerTicketDetail }) {
         <input
           ref={inputRef}
           type="file"
-          accept="image/*"
+          accept={REPAIR_MEDIA_ACCEPT}
           multiple
           className="sr-only"
           tabIndex={-1}
@@ -291,7 +296,14 @@ function Photos({ ticket }: { ticket: WorkerTicketDetail }) {
                 key={photo.fileId}
                 className="group relative overflow-hidden rounded-xl border border-border/80 bg-[#111111]"
               >
-                {photo.url ? (
+                {photo.url && isVideoMedia(photo) ? (
+                  <TicketPhotoImage
+                    photo={photo}
+                    alt={alt}
+                    className="aspect-square w-full"
+                    controls
+                  />
+                ) : photo.url ? (
                   <a href={photo.url} target="_blank" rel="noopener noreferrer" aria-label={alt}>
                     <TicketPhotoImage photo={photo} alt={alt} className="aspect-square w-full" />
                   </a>

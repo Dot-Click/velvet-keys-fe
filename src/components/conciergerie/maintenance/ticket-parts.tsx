@@ -1,4 +1,4 @@
-import { AlertTriangle, Camera, Gauge, ImageOff, Leaf } from "lucide-react";
+import { AlertTriangle, Camera, Gauge, ImageOff, Leaf, Play } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { InitialsAvatar } from "@/components/initials-avatar";
@@ -6,6 +6,7 @@ import { formatRelativeTime } from "@/lib/currency";
 import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import type { Ticket, TicketPhoto, TicketUrgency, TicketWorker } from "@/types/ops";
+import { isVideoMedia } from "./repair-media";
 
 export const URGENCY_META: Record<
   TicketUrgency,
@@ -50,18 +51,56 @@ export function ticketCost(ticket: Ticket): string | null {
   return minor === null ? null : formatMoney(minor, ticket.currency);
 }
 
-/** An uploaded ticket photo from its download URL; a placeholder when storage gave none. */
+/**
+ * An uploaded repair photo or video from its download URL; a placeholder when storage gave
+ * none. Videos show their first frame with a play badge, or a player when `controls` is set.
+ */
 export function TicketPhotoImage({
   photo,
   alt,
   className,
+  controls = false,
 }: {
   photo: TicketPhoto;
   alt: string;
   className?: string | undefined;
+  controls?: boolean;
 }) {
   const { t } = useTranslation("conciergerie");
   const [failed, setFailed] = React.useState(false);
+  if (photo.url && !failed && isVideoMedia(photo)) {
+    if (controls) {
+      return (
+        <video
+          src={photo.url}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label={alt}
+          onError={() => setFailed(true)}
+          className={cn("bg-black object-contain", className)}
+        />
+      );
+    }
+    return (
+      <span className={cn("relative block bg-black", className)}>
+        <video
+          src={`${photo.url}#t=0.1`}
+          muted
+          playsInline
+          preload="metadata"
+          aria-label={alt}
+          onError={() => setFailed(true)}
+          className="pointer-events-none size-full object-cover"
+        />
+        <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-black/25">
+          <span className="grid size-10 place-items-center rounded-full bg-black/70 text-foreground">
+            <Play className="size-5 fill-current" />
+          </span>
+        </span>
+      </span>
+    );
+  }
   if (!photo.url || failed) {
     return (
       <span

@@ -234,7 +234,23 @@
     },
     "deedUnavailable": "Asset deeds are not available yet",
     "topExpenses": "Largest expenses this month",
-    "noExpenses": "No expenses recorded this month."
+    "noExpenses": "No expenses recorded this month.",
+    "repairs": {
+      "title": "Repairs",
+      "total": "Total repairs",
+      "open": "Open",
+      "resolved": "Resolved",
+      "thisYear": "This year",
+      "totalCost": "Total repair cost",
+      "tab": {
+        "open": "Open ({{count}})",
+        "history": "History ({{count}})"
+      },
+      "noHistory": "No resolved repairs yet.",
+      "reportedOn": "Reported {{date}}",
+      "resolvedOn": "Resolved {{date}}",
+      "media": "Photos/videos: {{count}}"
+    }
   },
   "reports": {
     "title": "Certified Reports & Audits",

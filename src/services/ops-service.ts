@@ -58,8 +58,9 @@ export const ticketsService = {
     return api.post<TicketDetail>(`/maintenance/tickets/${id}/photos`, { fileIds });
   },
 
-  summary(): Promise<MaintenanceSummary> {
-    return api.get<MaintenanceSummary>("/maintenance/summary");
+  /** Repair counts and spend; narrowed to one property when `propertyId` is given. */
+  summary(propertyId?: string): Promise<MaintenanceSummary> {
+    return api.get<MaintenanceSummary>("/maintenance/summary", query({ propertyId }));
   },
 };
 

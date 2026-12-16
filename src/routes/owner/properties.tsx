@@ -13,6 +13,7 @@ import { MediaImage } from "@/components/media/media-image";
 import { RentStatusPill } from "@/components/conciergerie/lease-badges";
 import { UnitTypeBadge } from "@/components/conciergerie/unit-badges";
 import { PropertyOccupancy } from "@/components/owner/portfolio-figures";
+import { OwnerRepairs } from "@/components/owner/owner-repairs";
 import { ListSearch, SortSelect } from "@/components/list-controls";
 import { matchesQuery } from "@/lib/search";
 import { ListPagination } from "@/components/list-pagination";
@@ -287,7 +288,6 @@ function PropertyDetailContent({
   const annualized =
     trendPoints.length === 0 ? 0 : Math.round((trailingRevenue / trendPoints.length) * 12);
   const recentBookings = operations.data?.recentBookings ?? [];
-  const openRepairs = operations.data?.openTickets ?? [];
 
   return (
     <div className="relative min-h-screen px-4 py-8 sm:px-8 lg:px-12 max-w-[1720px] mx-auto space-y-10">
@@ -589,56 +589,12 @@ function PropertyDetailContent({
               </div>
             </div>
 
-            {/* Open Repairs */}
-            <div className="rounded-xl border border-destructive/25 bg-[#141414] p-6 shadow-xl space-y-4">
-              <div className="flex items-center justify-between border-b border-border/80 pb-3">
-                <h3 className="font-display text-lg uppercase tracking-wider text-foreground">
-                  {t("owner:properties.openEngineering")}
-                </h3>
-                <span className="text-xs text-destructive-foreground font-mono">
-                  {t("owner:properties.pendingTickets", { count: openRepairs.length })}
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                {operations.isPending && <div className="gold-skeleton h-14 w-full" />}
-                {operations.isSuccess && openRepairs.length === 0 && (
-                  <p className="rounded-lg border border-dashed border-border/70 p-4 text-center text-xs text-muted-foreground">
-                    {t("owner:properties.noOpenRepairs")}
-                  </p>
-                )}
-                {openRepairs.map((r) => (
-                  <div
-                    key={r.id}
-                    className="rounded-lg border border-border/60 bg-[#161616] p-3.5 space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between">
-                      <p className="text-xs font-semibold text-foreground">{r.title}</p>
-                      <span
-                        className={`text-[0.62rem] uppercase font-mono px-2 py-0.5 rounded-full border ${
-                          r.urgency === "critical"
-                            ? "border-destructive/40 bg-destructive/15 text-destructive-foreground"
-                            : "border-primary/40 bg-primary/15 text-primary"
-                        }`}
-                      >
-                        {t(`common:urgency.${r.urgency}`)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
-                      <span>
-                        {r.unitName}
-                        {r.workerName
-                          ? ` · ${t("owner:properties.assignedTo", { name: r.workerName })}`
-                          : ""}
-                      </span>
-                      <span className="text-destructive-foreground">
-                        {money(r.actualCostMinor ?? r.estCostMinor)}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            {/* Repairs: record, open repairs and history, with photos and videos */}
+            <OwnerRepairs
+              propertyId={property.id}
+              tickets={operations.data?.tickets ?? []}
+              loading={operations.isPending}
+            />
 
             {/* This month's largest expense lines (real /owner/properties/{id}/detail topExpenses) */}
             <div className="rounded-xl border border-primary/20 bg-[#141414] p-6 shadow-xl space-y-4">

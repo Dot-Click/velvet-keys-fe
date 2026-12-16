@@ -530,10 +530,10 @@
       "avgResolution": "Avg resolution time",
       "spend": "This month's repair spend"
     },
-    "fieldPhotos": "Photos",
-    "dropPhotos": "Drop photos here, or choose files",
-    "dropPhotosHint_one": "Up to {{count}} photo",
-    "dropPhotosHint_other": "Up to {{count}} photos",
+    "fieldPhotos": "Photos & videos",
+    "dropPhotos": "Drop photos or videos here, or choose files",
+    "dropPhotosHint_one": "Up to {{count}} photos or videos (videos up to 100 MB)",
+    "dropPhotosHint_other": "Up to {{count}} photos or videos (videos up to 100 MB)",
     "activity": "Activity",
     "activityReported": "Reported",
     "activityAssigned": "Assigned to {{name}}",
@@ -567,8 +567,8 @@
     "photoCount_other": "{{count}} photos",
     "photoUnavailable": "Photo unavailable",
     "uploading": "Uploading…",
-    "addPhotos": "Add photos",
-    "photosAdded": "Photos added",
+    "addPhotos": "Add photos or videos",
+    "photosAdded": "Photos and videos added",
     "workerUpdated": "Worker updated",
     "invalidAmount": "Enter a valid amount, for example 250 or 250.50.",
     "descriptionRequired": "Describe the problem.",
@@ -628,7 +628,9 @@
     "whatsappMessage": "Hello {{name}}, a repair is waiting for you: {{title}} ({{place}}). Details and photos are in the Velvet Keys app.",
     "eventAssigned": "Assigned to {{names}}",
     "eventUnassigned": "Removed {{names}}",
-    "eventNote": "Note added"
+    "eventNote": "Note added",
+    "videoTooLarge": "Videos must be 100 MB or smaller.",
+    "downloadMedia": "Download file {{number}}"
   },
   "expenses": {
     "title": "Operational Expenses Ledger",
