@@ -39,6 +39,9 @@
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
+  --color-sun: var(--sun);
+  --color-clay: var(--clay);
+  --color-lagoon: var(--lagoon);
   --font-display: "Cormorant Garamond", "Cinzel", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -57,6 +60,7 @@
   --popover-foreground: #f8f9fa;
   --primary: #d4af37;
   --primary-foreground: #0b0b0b;
+  --primary-hover: #e2bd44;
   --secondary: #181818;
   --secondary-foreground: #f8f9fa;
   --muted: #161616;
@@ -81,7 +85,48 @@
   --sidebar-border: rgba(212, 175, 55, 0.12);
   --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 175, 55, 0.1);
   --shadow-glow: 0 0 32px rgba(212, 175, 55, 0.18);
+  --sun: #f0b23e;
+  --clay: #e08a6b;
+  --lagoon: #a2e8dd;
   --ease-luxury: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/*
+ * Public website (homepage, sign-in, sign-up): a riad courtyard in morning light. The class sits on
+ * <html> so menus and dialogs, which open outside the page, follow it too. The signed-in panels keep
+ * the dark theme above, and a `dark` class on any element brings it back for that element.
+ */
+html.theme-light {
+  color-scheme: light;
+  --background: #fdf8ef;
+  --foreground: #2c2119;
+  --card: #ffffff;
+  --card-foreground: #2c2119;
+  --popover: #ffffff;
+  --popover-foreground: #2c2119;
+  --primary: #8a5f0c;
+  --primary-foreground: #ffffff;
+  --primary-hover: #74500a;
+  --secondary: #f8edd9;
+  --secondary-foreground: #2c2119;
+  --muted: #f6ecdb;
+  --muted-foreground: #6b5d4d;
+  --accent: #fbeed2;
+  --accent-foreground: #74500a;
+  --destructive: #b3203f;
+  --destructive-foreground: #8b1136;
+  --success: #1b6f66;
+  --success-foreground: #ffffff;
+  --warning: #8a5f0c;
+  --warning-foreground: #ffffff;
+  --border: rgba(138, 95, 12, 0.2);
+  --input: rgba(138, 95, 12, 0.32);
+  --ring: #8a5f0c;
+  --sun: #f3b63f;
+  --clay: #b8492e;
+  --lagoon: #1b6f66;
+  --shadow-card: 0 14px 36px rgba(120, 80, 20, 0.1);
+  --shadow-glow: 0 0 32px rgba(243, 182, 63, 0.25);
 }
 
 @keyframes reveal-up {
@@ -268,12 +313,11 @@
     border-color: var(--border);
   }
   html {
-    background: #0b0b0b;
-    color-scheme: dark;
+    background: var(--background);
   }
   body {
     min-width: 320px;
-    background: #0b0b0b;
+    background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
     font-size: 15px;
@@ -416,8 +460,8 @@ html.lenis body {
   position: relative !important;
   overflow: hidden !important;
   border: 1px solid rgba(212, 175, 55, 0.25) !important;
-  background: #141414 !important;
-  color: #f8f9fa !important;
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
   box-shadow:
     0 20px 48px rgba(0, 0, 0, 0.8),
     0 0 20px rgba(212, 175, 55, 0.08) !important;
@@ -455,7 +499,12 @@ html[lang="ar"] button,
 html[lang="ar"] input,
 html[lang="ar"] textarea,
 html[lang="ar"] select {
-  font-family: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family:
+    "IBM Plex Sans Arabic",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 }
 
 html[lang="ar"] h1,
@@ -492,7 +541,6 @@ html[lang="ar"] .font-display {
 .lang-fade-transition.is-switching {
   opacity: 0.2;
 }
-
 
 /*
  * Installed app, cold start: a script in the page head sets data-pwa-splash on <html>, and this
@@ -616,7 +664,9 @@ html[data-pwa-splash] body::after {
 .figure-serif {
   font-family: var(--font-serif);
   font-variant-numeric: lining-nums tabular-nums;
-  font-feature-settings: "lnum" 1, "tnum" 1;
+  font-feature-settings:
+    "lnum" 1,
+    "tnum" 1;
 }
 
 /* Cards lift 2px with a gold rim light and a soft shadow */
@@ -673,29 +723,66 @@ html[data-pwa-splash] body::after {
 
 /* Icon micro-animations, played when the enclosing .group is hovered */
 @keyframes icon-wiggle {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-12deg); }
-  50% { transform: rotate(10deg); }
-  75% { transform: rotate(-6deg); }
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-6deg);
+  }
 }
 @keyframes icon-turn {
-  0% { transform: rotate(0); }
-  60% { transform: rotate(-35deg); }
-  100% { transform: rotate(0); }
+  0% {
+    transform: rotate(0);
+  }
+  60% {
+    transform: rotate(-35deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
 }
 @keyframes icon-nudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
 }
-.group:hover .icon-wiggle { animation: icon-wiggle 0.55s var(--ease-luxury); transform-origin: 50% 10%; }
-.group:hover .icon-rotate { transform: rotate(-30deg); }
-.icon-rotate { transition: transform 0.35s var(--ease-luxury); }
-.group:hover .icon-turn { animation: icon-turn 0.6s var(--ease-luxury); }
-.group:hover .icon-nudge { animation: icon-nudge 0.45s var(--ease-luxury); }
+.group:hover .icon-wiggle {
+  animation: icon-wiggle 0.55s var(--ease-luxury);
+  transform-origin: 50% 10%;
+}
+.group:hover .icon-rotate {
+  transform: rotate(-30deg);
+}
+.icon-rotate {
+  transition: transform 0.35s var(--ease-luxury);
+}
+.group:hover .icon-turn {
+  animation: icon-turn 0.6s var(--ease-luxury);
+}
+.group:hover .icon-nudge {
+  animation: icon-nudge 0.45s var(--ease-luxury);
+}
 
 /* Fixed-height panels with internal scroll fade out at their top and bottom edges */
 @utility fade-edges {
-  mask-image: linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 18px,
+    #000 calc(100% - 22px),
+    transparent 100%
+  );
 }
 
 /* Gold shimmer sweeping across loading placeholders */
@@ -764,8 +851,15 @@ html[data-pwa-splash] body::after {
 }
 
 @keyframes conflict-flash {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 133, 161, 0); }
-  30% { box-shadow: 0 0 0 2px rgba(255, 133, 161, 0.9), 0 0 18px rgba(139, 0, 43, 0.7); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 133, 161, 0);
+  }
+  30% {
+    box-shadow:
+      0 0 0 2px rgba(255, 133, 161, 0.9),
+      0 0 18px rgba(139, 0, 43, 0.7);
+  }
 }
 .cal-conflict {
   animation: conflict-flash 0.7s ease-out 2;

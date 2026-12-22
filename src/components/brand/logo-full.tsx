@@ -61,7 +61,7 @@ export function LogoFull({ size = "md", className, align = "center" }: LogoFullP
         {/* Wordmark: VELVET KEYS in Jost 300, uppercase, letter-spacing 0.25em, Diamond White #F8F9FA */}
         <h1
           className={cn(
-            "font-['Jost',sans-serif] font-light uppercase text-[#F8F9FA] leading-none m-0",
+            "font-['Jost',sans-serif] font-light uppercase text-foreground leading-none m-0",
             conf.titleSize,
           )}
           style={{ letterSpacing: "0.25em" }}
@@ -77,7 +77,7 @@ export function LogoFull({ size = "md", className, align = "center" }: LogoFullP
           />
           <span
             className={cn(
-              "font-['Jost',sans-serif] font-normal uppercase text-[#D4AF37] leading-none whitespace-nowrap",
+              "font-['Jost',sans-serif] font-normal uppercase text-primary leading-none whitespace-nowrap",
               conf.taglineSize,
             )}
             // Arabic letters join, so spacing them out would break the words apart

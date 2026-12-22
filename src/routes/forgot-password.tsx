@@ -114,7 +114,7 @@ function ForgotPasswordPage() {
     <AuthLayout>
       <AuthHeading
         icon={
-          <div className="grid size-14 place-items-center rounded-full border border-primary/30 bg-[#141414]">
+          <div className="grid size-14 place-items-center rounded-full border border-primary/30 bg-card">
             <KeyRound className="size-6 text-primary" />
           </div>
         }

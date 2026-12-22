@@ -37,12 +37,12 @@ export function IntroMonogramLoader({ onComplete }: IntroLoaderProps) {
   }, [handleFinish]);
 
   React.useEffect(() => {
-    // 2.2s intro duration as specified, or shorter if reduced motion
+    // 1.4s intro duration as specified, or shorter if reduced motion
     const timer = setTimeout(
       () => {
         handleFinish();
       },
-      prefersReduced ? 300 : 2200,
+      prefersReduced ? 300 : 1400,
     );
 
     return () => clearTimeout(timer);
@@ -56,7 +56,7 @@ export function IntroMonogramLoader({ onComplete }: IntroLoaderProps) {
         initial={{ opacity: 1 }}
         exit={{ opacity: 0, scale: 0.98 }}
         transition={{ duration: 0.5, ease: LUXURY_EASE }}
-        className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0B0B] cursor-pointer selection:bg-transparent"
+        className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background cursor-pointer selection:bg-transparent"
         onClick={handleFinish}
         aria-label={t("brand.name")}
         role="dialog"
@@ -86,7 +86,7 @@ export function IntroMonogramLoader({ onComplete }: IntroLoaderProps) {
               viewBox="0 0 80 120"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="overflow-visible drop-shadow-[0_4px_24px_rgba(212,175,55,0.3)] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+              className="overflow-visible drop-shadow-[0_4px_24px_rgba(212,175,55,0.3)] drop-shadow-[0_2px_8px_rgba(120,80,20,0.25)]"
               aria-hidden="true"
             >
               <defs>
@@ -335,7 +335,7 @@ export function IntroMonogramLoader({ onComplete }: IntroLoaderProps) {
             className="mt-6 flex flex-col items-center select-none text-center"
           >
             <p
-              className="font-['Jost',sans-serif] font-light text-base sm:text-lg tracking-[0.28em] text-[#F8F9FA] uppercase leading-none"
+              className="font-['Jost',sans-serif] font-light text-base sm:text-lg tracking-[0.28em] text-foreground uppercase leading-none"
               style={{ letterSpacing: "0.28em" }}
             >
               VELVET KEYS
@@ -344,10 +344,10 @@ export function IntroMonogramLoader({ onComplete }: IntroLoaderProps) {
             <div className="flex items-center gap-3 mt-2.5">
               <div className="h-[1px] w-6 bg-gradient-to-r from-transparent to-[#D4AF37]/80" />
               <span
-                className="font-['Jost',sans-serif] font-normal text-[0.66rem] tracking-[0.32em] text-[#D4AF37] uppercase leading-none"
+                className="font-['Jost',sans-serif] font-normal text-[0.66rem] tracking-[0.32em] text-primary uppercase leading-none"
                 style={{ letterSpacing: i18n.dir() === "rtl" ? "normal" : "0.32em" }}
               >
-                {t("brand.tagline")}
+                {t("landing:hero.tag")}
               </span>
               <div className="h-[1px] w-6 bg-gradient-to-l from-transparent to-[#D4AF37]/80" />
             </div>

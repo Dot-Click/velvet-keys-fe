@@ -91,10 +91,10 @@ function InvitationSummary({ invitation }: { invitation: Invitation }) {
     .slice(0, 2);
 
   return (
-    <div className="space-y-4 rounded-2xl border border-primary/25 bg-[#121212] p-5">
+    <div className="space-y-4 rounded-2xl border border-primary/25 bg-card p-5">
       <div className="flex items-center gap-3">
         <Avatar className="size-11 border border-primary/40 ring-1 ring-primary/20">
-          <AvatarFallback className="bg-[#1C1A14] text-xs font-semibold text-primary">
+          <AvatarFallback className="bg-accent text-xs font-semibold text-primary">
             {initials}
           </AvatarFallback>
         </Avatar>
@@ -108,7 +108,7 @@ function InvitationSummary({ invitation }: { invitation: Invitation }) {
         {t("auth:invite.invitedYou", { name: invitation.inviterName })}
       </p>
 
-      <dl className="grid gap-3 rounded-xl border border-border/70 bg-[#0E0E0E] p-4 text-xs sm:grid-cols-2">
+      <dl className="grid gap-3 rounded-xl border border-border/70 bg-background p-4 text-xs sm:grid-cols-2">
         <div className="space-y-1">
           <dt className="text-muted-foreground">{t("auth:invite.role")}</dt>
           <dd>
@@ -131,7 +131,7 @@ function InvitationSummary({ invitation }: { invitation: Invitation }) {
               {invitation.properties.map((property) => (
                 <span
                   key={property.id}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-[#161616] px-2 py-1 font-medium text-foreground"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-muted px-2 py-1 font-medium text-foreground"
                 >
                   <MapPin className="size-3.5 shrink-0 text-primary" />
                   {property.name}

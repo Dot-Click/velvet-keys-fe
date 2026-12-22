@@ -7,11 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  setAppLanguage,
-  SUPPORTED_LANGUAGES,
-  type SupportedLanguage,
-} from "@/lib/i18n";
+import { setAppLanguage, SUPPORTED_LANGUAGES, type SupportedLanguage } from "@/lib/i18n";
 import { useAuth } from "@/components/auth-provider";
 
 interface LanguageSwitcherProps {
@@ -19,10 +15,7 @@ interface LanguageSwitcherProps {
   className?: string;
 }
 
-export function LanguageSwitcher({
-  variant = "dropdown",
-  className = "",
-}: LanguageSwitcherProps) {
+export function LanguageSwitcher({ variant = "dropdown", className = "" }: LanguageSwitcherProps) {
   const { t, i18n } = useTranslation("common");
   const currentLang = (i18n.language || "en").substring(0, 2) as SupportedLanguage;
   const { updateLanguage } = useAuth();
@@ -65,7 +58,7 @@ export function LanguageSwitcher({
   if (variant === "segmented") {
     return (
       <div
-        className={`inline-flex items-center rounded-lg border border-[rgba(212,175,55,0.22)] bg-[#121212]/90 p-1 shadow-sm backdrop-blur-md ${className}`}
+        className={`inline-flex items-center rounded-lg border border-input bg-card/90 p-1 shadow-sm backdrop-blur-md ${className}`}
         role="group"
         aria-label={t("language.select")}
       >
@@ -79,7 +72,7 @@ export function LanguageSwitcher({
               className={`rounded-md px-2.5 py-1 text-xs font-semibold tracking-wider uppercase transition-all duration-200 ${
                 isActive
                   ? "bg-primary text-primary-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                  : "text-muted-foreground hover:text-foreground hover:bg-primary/10"
               }`}
               aria-label={nativeName}
               aria-pressed={isActive}
@@ -107,8 +100,8 @@ export function LanguageSwitcher({
           type="button"
           className={
             isPill
-              ? `group flex items-center gap-1.5 rounded-full border border-[rgba(212,175,55,0.22)] bg-[#141414]/90 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-foreground/90 backdrop-blur-md transition-all duration-200 hover:border-primary/50 hover:bg-[#1a1a1a] hover:text-foreground ${className}`
-              : `group flex items-center gap-2 rounded-lg border border-[rgba(212,175,55,0.22)] bg-[#141414]/90 px-3 py-1.5 text-xs font-medium text-foreground/90 backdrop-blur-md transition-all duration-200 hover:border-primary/50 hover:bg-[#1a1a1a] hover:text-foreground ${className}`
+              ? `group flex items-center gap-1.5 rounded-full border border-input bg-card/90 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-foreground/90 backdrop-blur-md transition-all duration-200 hover:border-primary/50 hover:bg-accent hover:text-foreground ${className}`
+              : `group flex items-center gap-2 rounded-lg border border-input bg-card/90 px-3 py-1.5 text-xs font-medium text-foreground/90 backdrop-blur-md transition-all duration-200 hover:border-primary/50 hover:bg-accent hover:text-foreground ${className}`
           }
           aria-label={t("language.switcher")}
         >
@@ -132,7 +125,7 @@ export function LanguageSwitcher({
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="w-44 border border-[rgba(212,175,55,0.22)] bg-[#141414]/95 p-1.5 backdrop-blur-xl"
+        className="w-44 border border-input bg-card/95 p-1.5 backdrop-blur-xl"
       >
         <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
           {t("language.select")}
@@ -146,7 +139,7 @@ export function LanguageSwitcher({
               className={`flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs transition-colors ${
                 isActive
                   ? "bg-primary/15 text-primary font-medium"
-                  : "text-foreground hover:bg-white/5 hover:text-foreground"
+                  : "text-foreground hover:bg-primary/10 hover:text-foreground"
               }`}
             >
               <div className="flex items-center gap-2">

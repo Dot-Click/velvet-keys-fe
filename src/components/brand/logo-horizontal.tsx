@@ -41,7 +41,7 @@ export function LogoHorizontal({ size = "md", className, subtitle }: LogoHorizon
       <div className="flex flex-col min-w-0">
         <span
           className={cn(
-            "font-['Jost',sans-serif] font-light uppercase text-[#F8F9FA] leading-tight truncate",
+            "font-['Jost',sans-serif] font-light uppercase text-foreground leading-tight truncate",
             conf.wordmarkSize,
           )}
           style={{ letterSpacing: "0.25em" }}
@@ -51,7 +51,7 @@ export function LogoHorizontal({ size = "md", className, subtitle }: LogoHorizon
         {subtitle && (
           <span
             className={cn(
-              "font-sans uppercase text-[#D4AF37] font-medium leading-tight truncate mt-0.5",
+              "font-sans uppercase text-primary font-medium leading-tight truncate mt-0.5",
               conf.subSize,
             )}
             style={{ letterSpacing: "0.22em" }}

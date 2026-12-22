@@ -1,106 +1,104 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, useScroll } from "framer-motion";
+import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LogoHorizontal, LogoMark } from "@/components/brand";
-import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
+import { scrollToSection } from "./services";
 
-const LINKS = [
-  { id: "product-reveal", key: "product" },
-  { id: "two-horizons", key: "horizons" },
-  { id: "channels", key: "channels" },
-  { id: "how-it-works", key: "methodology" },
-  { id: "feature-bento", key: "capabilities" },
-  { id: "manifesto", key: "manifesto" },
-] as const;
+const LINKS = ["services", "audiences", "technology", "contact"] as const;
 
-export function LandingNav() {
+export function LandingNav({ onListProperty }: { onListProperty: () => void }) {
   const { t } = useTranslation(["landing", "common"]);
-  const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = React.useState(false);
 
   React.useEffect(() => {
-    return scrollY.on("change", (latest) => {
-      setIsScrolled(latest > 80);
-    });
-  }, [scrollY]);
-
-  const scrollTo = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <motion.header
-      className="fixed top-0 inset-x-0 z-40 transition-all duration-500 ease-out"
-      style={{
-        backgroundColor: isScrolled ? "rgba(11, 11, 11, 0.72)" : "rgba(11, 11, 11, 0)",
-        backdropFilter: isScrolled ? "blur(18px)" : "blur(0px)",
-        borderBottom: isScrolled
-          ? "1px solid rgba(212, 175, 55, 0.16)"
-          : "1px solid rgba(212, 175, 55, 0)",
-        boxShadow: isScrolled ? "0 10px 30px rgba(0, 0, 0, 0.5)" : "none",
-      }}
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-500",
+        isScrolled
+          ? "border-border bg-background/90 shadow-[0_8px_30px_rgba(120,80,20,0.08)] backdrop-blur-lg"
+          : "border-transparent",
+      )}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-10 lg:px-12">
-        <Link
-          to="/"
-          data-keep-tracking
-          className="flex shrink-0 items-center gap-3 group"
-          aria-label={t("common:brand.name")}
-        >
-          {/* Just the key on phones, to leave room for the buttons */}
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
+        <Link to="/" className="flex shrink-0 items-center" aria-label={t("common:brand.name")}>
           <LogoMark size="sm" className="sm:hidden" />
-          <LogoHorizontal
-            size="md"
-            subtitle={t("common:brand.tagline")}
-            className="hidden sm:inline-flex"
-          />
+          <LogoHorizontal size="md" className="hidden sm:inline-flex" />
         </Link>
 
-        {/* Desktop Navigation Links with sliding gold underline on hover */}
-        {/* Six links only fit from 1280px up, in French too */}
-        <nav className="hidden xl:flex items-center gap-6 2xl:gap-9 text-[11px] uppercase tracking-[0.16em] font-medium text-muted-foreground">
-          {LINKS.map((link) => (
+        <nav
+          aria-label={t("landing:nav.label")}
+          className="hidden items-center gap-8 text-sm font-medium text-muted-foreground lg:flex"
+        >
+          {LINKS.map((id) => (
             <button
-              key={link.id}
-              onClick={() => scrollTo(link.id)}
-              className="nav-gold-link hover:text-foreground transition-colors cursor-pointer"
+              key={id}
+              type="button"
+              onClick={() => scrollToSection(id)}
+              className="nav-gold-link cursor-pointer hover:text-foreground"
             >
-              {t(`landing:nav.${link.key}`)}
+              {t(`landing:nav.${id}`)}
             </button>
           ))}
         </nav>
 
-        {/* Language switcher + account actions */}
         <div className="flex items-center gap-1.5 sm:gap-3">
-          {/* Wrapped, because the switcher sets its own display and would ignore `hidden` */}
-          <div className="hidden md:block">
-            <LanguageSwitcher variant="segmented" />
-          </div>
-          <div className="md:hidden">
-            <LanguageSwitcher variant="dropdown" />
-          </div>
-
-          <Button
-            variant="ghost"
-            asChild
-            className="px-2 sm:px-4 text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.16em] text-muted-foreground hover:text-primary transition-colors"
-          >
+          <LanguageSwitcher variant="pill" />
+          <Button variant="ghost" size="sm" asChild className="hidden text-sm sm:inline-flex">
             <Link to="/login">{t("landing:nav.signIn")}</Link>
           </Button>
-
           <Button
-            asChild
-            className="btn-shimmer relative overflow-hidden bg-primary text-[#0B0B0B] hover:bg-primary/95 text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.16em] font-semibold px-3 sm:px-5 py-2.5 rounded-md shadow-[0_0_25px_rgba(212,175,55,0.25)] transition-transform duration-300 hover:scale-[1.02]"
+            size="sm"
+            onClick={onListProperty}
+            className="border-sun bg-sun px-4 text-[13px] font-semibold text-[#2c2119] hover:bg-[#ffc659]"
           >
-            <Link to="/signup">{t("landing:nav.getStarted")}</Link>
+            {t("landing:cta.list")}
           </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                className="size-9 lg:hidden"
+                aria-label={t("landing:nav.menu")}
+              >
+                <Menu />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-52 p-2">
+              {LINKS.map((id) => (
+                <DropdownMenuItem
+                  key={id}
+                  // After the menu has closed and given the page its scrolling back
+                  onSelect={() => setTimeout(() => scrollToSection(id), 50)}
+                  className="cursor-pointer py-2.5 text-sm"
+                >
+                  {t(`landing:nav.${id}`)}
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuItem asChild className="cursor-pointer py-2.5 text-sm sm:hidden">
+                <Link to="/login">{t("landing:nav.signIn")}</Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }

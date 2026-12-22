@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 /** Shared input styling for the auth screens. */
 export const authInputClassName =
-  "h-12 rounded-xl border-border/80 bg-[#141414] px-4 text-sm text-foreground focus:border-primary/80 focus:ring-1 focus:ring-primary/40 aria-[invalid=true]:border-destructive";
+  "h-12 rounded-xl border-border/80 bg-card px-4 text-sm text-foreground focus:border-primary/80 focus:ring-1 focus:ring-primary/40 aria-[invalid=true]:border-destructive";
 
 interface AuthFieldProps {
   id: string;

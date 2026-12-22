@@ -88,7 +88,7 @@ function CodeStep({ onVerified }: { onVerified: (values: CreateAdminCodeValues) 
     <div className="space-y-6">
       <AuthHeading
         icon={
-          <div className="grid size-14 place-items-center rounded-full border border-primary/30 bg-[#141414]">
+          <div className="grid size-14 place-items-center rounded-full border border-primary/30 bg-card">
             <ShieldCheck className="size-6 text-primary" />
           </div>
         }
@@ -188,7 +188,7 @@ function PasswordStep({
     <div className="space-y-6">
       <AuthHeading
         icon={
-          <div className="grid size-14 place-items-center rounded-full border border-primary/30 bg-[#141414]">
+          <div className="grid size-14 place-items-center rounded-full border border-primary/30 bg-card">
             <KeyRound className="size-6 text-primary" />
           </div>
         }
@@ -257,7 +257,7 @@ function SuccessStep() {
       </div>
       <div className="space-y-3">
         <p className="text-label-caps text-primary">{t("createAdmin.eyebrow")}</p>
-        <h2 className="font-display text-3xl uppercase tracking-[0.14em] text-[#F8F9FA]">
+        <h2 className="font-display text-3xl uppercase tracking-[0.14em] text-foreground">
           {t("createAdmin.successTitle")}
         </h2>
         <p className="text-sm text-muted-foreground">{t("createAdmin.successBody")}</p>

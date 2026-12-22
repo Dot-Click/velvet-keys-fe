@@ -3,10 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft, ShieldCheck, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LogoHorizontal, LogoPlaque } from "@/components/brand";
-import { ArchitecturalFacade } from "@/components/illustrations/architectural-illustrations";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { LuxuryImage } from "@/components/motion/luxury-image";
-import { LUXURY_IMAGERY } from "@/lib/luxury-imagery";
 import { cn } from "@/lib/utils";
 
 interface AuthLayoutProps {
@@ -23,9 +20,9 @@ export function AuthLayout({ children, quote, quoteSub, width = "default" }: Aut
   const { t } = useTranslation("auth");
 
   return (
-    <main className="relative min-h-screen bg-[#0B0B0B] text-foreground flex flex-col justify-between overflow-hidden">
+    <main className="relative min-h-screen bg-background text-foreground flex flex-col justify-between overflow-hidden">
       {/* Top Header Navigation */}
-      <header className="relative z-20 flex items-center justify-between gap-4 px-6 py-6 sm:px-12 lg:px-16 border-b border-border/40 bg-[#0B0B0B]/80 backdrop-blur-md">
+      <header className="relative z-20 flex items-center justify-between gap-4 px-6 py-6 sm:px-12 lg:px-16 border-b border-border/40 bg-background/85 backdrop-blur-md">
         <Link to="/" className="inline-flex items-center gap-2 group">
           <LogoHorizontal size="sm" subtitle={t("privateAccess")} />
         </Link>
@@ -44,27 +41,19 @@ export function AuthLayout({ children, quote, quoteSub, width = "default" }: Aut
 
       {/* Main Split Screen Container */}
       <div className="relative z-10 flex-1 grid lg:grid-cols-12 min-h-[calc(100vh-80px)]">
-        {/* Start 55%: interior image, gold facade line-art and one-line brand statement */}
-        <div className="relative hidden lg:flex lg:col-span-7 flex-col justify-between p-12 lg:p-16 overflow-hidden border-e border-border/60 bg-[#0E0E0E]">
+        {/* Start 55%: sunlit riad with one-line brand statement; light text on the photo needs the dark tokens */}
+        <div className="dark relative hidden lg:flex lg:col-span-7 flex-col justify-between p-12 lg:p-16 overflow-hidden border-e border-border/60 bg-[#3a2413] text-foreground">
           <div className="absolute inset-0 pointer-events-none z-0">
-            <LuxuryImage
-              src={LUXURY_IMAGERY.login.url}
-              alt={LUXURY_IMAGERY.login.alt}
-              kenBurns={true}
-              overlayOpacity={0.82}
-              aspectRatio="h-full w-full"
-              className="h-full w-full object-cover border-0 rounded-none"
+            <img
+              src="/images/home/riad-courtyard-dusk.jpg"
+              alt=""
+              className="size-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#0B0B0B]/40 to-[#0B0B0B] pointer-events-none rtl:bg-gradient-to-l" />
-            <div className="absolute inset-0 texture-vein opacity-60 pointer-events-none" />
-          </div>
-
-          <div className="absolute -bottom-28 -start-32 w-[650px] pointer-events-none z-10 opacity-35">
-            <ArchitecturalFacade animate={true} />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#3a2413]/95 via-[#3a2413]/55 to-[#3a2413]/25" />
           </div>
 
           <div className="relative z-20">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-[0.68rem] uppercase tracking-[0.2em] text-primary backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-black/35 px-4 py-1.5 text-[0.68rem] uppercase tracking-[0.2em] text-primary backdrop-blur-md">
               <Sparkles className="size-3" />
               <span>{t("taglinePill")}</span>
             </div>
@@ -75,7 +64,7 @@ export function AuthLayout({ children, quote, quoteSub, width = "default" }: Aut
               <LogoPlaque size="sm" className="shadow-2xl" />
             </div>
             <div className="gold-rule w-24 opacity-80" />
-            <h1 className="font-serif italic text-3xl xl:text-5xl text-[#F8F9FA] leading-[1.2] font-light tracking-normal">
+            <h1 className="font-serif italic text-3xl xl:text-5xl text-foreground leading-[1.2] font-light tracking-normal">
               {quote ?? t("editorialQuote")}
             </h1>
             <p className="text-xs uppercase tracking-[0.24em] text-primary/80 font-medium">
@@ -83,7 +72,7 @@ export function AuthLayout({ children, quote, quoteSub, width = "default" }: Aut
             </p>
           </div>
 
-          <div className="relative z-20 flex items-center gap-6 text-[0.72rem] text-muted-foreground/80 tracking-wider">
+          <div className="relative z-20 flex items-center gap-6 text-[0.72rem] text-foreground/80 tracking-wider">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="size-3.5 text-primary" />
               <span>{t("telemetryLedger")}</span>
@@ -94,7 +83,7 @@ export function AuthLayout({ children, quote, quoteSub, width = "default" }: Aut
         </div>
 
         {/* End 45%: the screen's form */}
-        <div className="relative lg:col-span-5 flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-16 bg-[#0B0B0B] texture-vein">
+        <div className="relative lg:col-span-5 flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-16 bg-background">
           <div
             className={cn(
               "w-full mx-auto space-y-7 reveal-up",
@@ -126,7 +115,7 @@ export function AuthHeading({
       {icon}
       <div className="space-y-1.5">
         <p className="text-label-caps text-primary">{eyebrow}</p>
-        <h2 className="font-display text-3xl uppercase tracking-[0.14em] text-[#F8F9FA]">
+        <h2 className="font-display text-3xl uppercase tracking-[0.14em] text-foreground">
           {title}
         </h2>
         {description && (

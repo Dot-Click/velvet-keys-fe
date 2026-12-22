@@ -7,7 +7,7 @@ const LEVEL_STYLES: Record<PasswordStrengthLevel, { bar: string; text: string }>
   weak: { bar: "bg-destructive", text: "text-destructive-foreground" },
   fair: { bar: "bg-primary/50", text: "text-primary/80" },
   good: { bar: "bg-primary", text: "text-primary" },
-  strong: { bar: "bg-[#A2E8DD]", text: "text-[#A2E8DD]" },
+  strong: { bar: "bg-success", text: "text-success" },
 };
 
 export function PasswordStrengthMeter({ password, id }: { password: string; id?: string }) {

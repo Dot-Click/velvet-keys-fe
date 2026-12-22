@@ -28,7 +28,7 @@ export function LanguageSelect({ id, value, onChange }: LanguageSelectProps) {
       >
         <SelectValue />
       </SelectTrigger>
-      <SelectContent className="border-border bg-[#141414]">
+      <SelectContent className="border-border bg-popover">
         {SUPPORTED_LANGUAGES.map((language) => (
           <SelectItem key={language.code} value={language.code} className="cursor-pointer">
             <span lang={language.code} dir={language.dir}>

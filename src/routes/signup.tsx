@@ -365,7 +365,7 @@ function SuccessStep({ account }: { account: AuthProfile }) {
       </div>
       <div className="space-y-3">
         <p className="text-label-caps text-primary">{t("signup.successEyebrow")}</p>
-        <h2 className="font-display text-3xl uppercase tracking-[0.14em] text-[#F8F9FA]">
+        <h2 className="font-display text-3xl uppercase tracking-[0.14em] text-foreground">
           {t("signup.successTitle", { name: account.displayName.split(" ")[0] })}
         </h2>
         <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">

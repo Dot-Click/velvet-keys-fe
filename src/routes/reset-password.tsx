@@ -74,7 +74,7 @@ function ResetForm({ token, onDone }: { token: string; onDone: () => void }) {
     <>
       <AuthHeading
         icon={
-          <div className="grid size-14 place-items-center rounded-full border border-primary/30 bg-[#141414]">
+          <div className="grid size-14 place-items-center rounded-full border border-primary/30 bg-card">
             <LockKeyhole className="size-6 text-primary" />
           </div>
         }
@@ -170,7 +170,7 @@ function ResetSuccess() {
       </div>
       <div className="space-y-3">
         <p className="text-label-caps text-primary">{t("reset.eyebrow")}</p>
-        <h2 className="font-display text-3xl uppercase tracking-[0.14em] text-[#F8F9FA]">
+        <h2 className="font-display text-3xl uppercase tracking-[0.14em] text-foreground">
           {t("reset.successTitle")}
         </h2>
         <p className="text-sm text-muted-foreground">{t("reset.successBody")}</p>

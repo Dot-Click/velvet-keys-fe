@@ -72,7 +72,7 @@ function VerifyEmailPage() {
           </div>
           <div className="space-y-3">
             <p className="text-label-caps text-primary">{t("verify.eyebrow")}</p>
-            <h2 className="font-display text-3xl uppercase tracking-[0.14em] text-[#F8F9FA]">
+            <h2 className="font-display text-3xl uppercase tracking-[0.14em] text-foreground">
               {t("verify.successTitle")}
             </h2>
             <p className="text-sm text-muted-foreground">{t("verify.successBody")}</p>
