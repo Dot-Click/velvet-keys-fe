@@ -50,7 +50,7 @@ export function TenantShell({
 
 function TenantShellSkeleton() {
   return (
-    <div className="min-h-screen bg-[#0B0B0B] luxury-canvas" aria-busy="true">
+    <div className="min-h-screen bg-background luxury-canvas" aria-busy="true">
       <div className="border-b border-border/80">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:h-20 sm:px-8">
           <Skeleton className="h-9 w-36" />
@@ -81,8 +81,8 @@ function TenantShellFrame({
       : isNavItemActive(item, location.pathname);
 
   return (
-    <div className="min-h-screen bg-[#0B0B0B] text-foreground luxury-canvas">
-      <header className="sticky top-0 z-30 border-b border-border/80 bg-[#0B0B0B]/90 backdrop-blur-xl">
+    <div className="min-h-screen bg-background text-foreground luxury-canvas">
+      <header className="sticky top-0 z-30 border-b border-border/80 bg-background/90 backdrop-blur-xl">
         <OfflineBanner />
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-8">
           <Link to={paths.home} aria-label={t("brand.name")} className="min-w-0 shrink">
@@ -99,14 +99,14 @@ function TenantShellFrame({
                   "relative whitespace-nowrap rounded-full px-4 py-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] transition-colors",
                   isActive(item)
                     ? "text-primary"
-                    : "text-muted-foreground hover:bg-[#141414] hover:text-foreground",
+                    : "text-muted-foreground hover:bg-card hover:text-foreground",
                 )}
               >
                 {t(item.labelKey)}
                 {isActive(item) && (
                   <motion.span
                     layoutId="tenantNavUnderline"
-                    className="absolute inset-x-4 -bottom-0.5 h-px bg-primary shadow-[0_0_10px_rgba(212,175,55,0.8)]"
+                    className="absolute inset-x-4 -bottom-0.5 h-px bg-primary shadow-[0_0_10px_rgba(243,182,63,0.8)]"
                     transition={{ type: "spring", stiffness: 350, damping: 30 }}
                   />
                 )}
@@ -190,7 +190,7 @@ function UserMenu({
           className="group flex h-11 shrink-0 items-center gap-2.5 rounded-full border border-border/80 bg-card/70 p-1 pe-1 transition-colors hover:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/25 sm:pe-3"
         >
           <Avatar className="size-9 border border-primary/40">
-            <AvatarFallback className="bg-[#1C1A14] text-xs font-semibold text-primary">
+            <AvatarFallback className="bg-accent-gold text-xs font-semibold text-primary">
               {initials}
             </AvatarFallback>
           </Avatar>
@@ -200,7 +200,7 @@ function UserMenu({
           <ChevronDown className="hidden size-3.5 text-muted-foreground sm:block" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64 border-border bg-[#141414] p-2 shadow-2xl">
+      <DropdownMenuContent align="end" className="w-64 border-border bg-card p-2 shadow-2xl">
         <div className="px-2.5 py-2">
           <p className="truncate text-sm font-semibold text-foreground">{profile.displayName}</p>
           <p className="truncate text-[0.68rem] text-muted-foreground">{profile.email}</p>

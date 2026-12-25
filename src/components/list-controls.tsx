@@ -37,7 +37,7 @@ export function ListSearch({
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="h-9 border-border/80 bg-[#121212] ps-8 pe-8 text-[13px] [&::-webkit-search-cancel-button]:hidden"
+        className="h-9 border-border/80 bg-muted ps-8 pe-8 text-[13px] [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button
@@ -112,12 +112,12 @@ export function SortSelect<T>({
     >
       <SelectTrigger
         aria-label={t("listControls.sortBy")}
-        className={cn("h-9 w-full border-border/80 bg-[#121212] text-[13px] sm:w-52", className)}
+        className={cn("h-9 w-full border-border/80 bg-muted text-[13px] sm:w-52", className)}
       >
         <span className="me-1 shrink-0 text-muted-foreground">{t("listControls.sortBy")}:</span>
         <SelectValue />
       </SelectTrigger>
-      <SelectContent className="border-border bg-[#141414] text-[13px]">
+      <SelectContent className="border-border bg-card text-[13px]">
         <SelectItem value="default">{t("listControls.default")}</SelectItem>
         {options.flatMap((option) => [
           <SelectItem key={`${option.key}:asc`} value={`${option.key}:asc`}>

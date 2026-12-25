@@ -87,7 +87,7 @@ export function LaunchOfferSettings({
       <form
         onSubmit={submit}
         noValidate
-        className="space-y-4 rounded-lg border border-border/80 bg-[#121212] px-4 py-4 xl:col-span-5"
+        className="space-y-4 rounded-lg border border-border/80 bg-muted px-4 py-4 xl:col-span-5"
       >
         <p className="text-xs leading-relaxed text-muted-foreground">
           {t("pricing.launch.description")}
@@ -96,8 +96,8 @@ export function LaunchOfferSettings({
           className={cn(
             "rounded-md border px-2.5 py-1.5 text-xs",
             open
-              ? "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]"
-              : "border-destructive/40 bg-destructive/10 text-[#FF85A1]",
+              ? "border-lagoon/40 bg-lagoon/10 text-lagoon"
+              : "border-destructive/40 bg-destructive/10 text-rose",
           )}
         >
           {t(open ? "pricing.launch.open" : "pricing.launch.closed", {
@@ -134,7 +134,7 @@ export function LaunchOfferSettings({
                 id="launch-date"
                 value={day}
                 onChange={(date) => date && setDay(toISODate(date))}
-                className="h-9 border-border/80 bg-[#111111] text-[13px]"
+                className="h-9 border-border/80 bg-muted text-[13px]"
               />
             </div>
             <div className="space-y-1">
@@ -146,11 +146,11 @@ export function LaunchOfferSettings({
                 value={time}
                 onChange={setTime}
                 invalid={!valid}
-                className="h-9 border-border/80 bg-[#111111] text-[13px]"
+                className="h-9 border-border/80 bg-muted text-[13px]"
               />
             </div>
           </div>
-          {!valid && <p className="text-xs text-[#FF85A1]">{t("pricing.launch.invalid")}</p>}
+          {!valid && <p className="text-xs text-rose">{t("pricing.launch.invalid")}</p>}
         </fieldset>
 
         <ReadOnlyGuard>

@@ -104,7 +104,7 @@ export function PriceCards({ pricing }: { pricing: AdminPricing }) {
           <div
             key={product}
             className={cn(
-              "space-y-3 rounded-lg border bg-[#121212] px-4 py-4 transition-colors",
+              "space-y-3 rounded-lg border bg-muted px-4 py-4 transition-colors",
               changed ? "border-primary/50" : "border-border/80",
             )}
           >
@@ -141,14 +141,14 @@ export function PriceCards({ pricing }: { pricing: AdminPricing }) {
                   }
                   aria-invalid={!valid}
                   aria-describedby={valid ? undefined : `price-${product}-error`}
-                  className="h-9 border-border/80 bg-[#111111] pe-12 tabular-nums text-[13px] aria-[invalid=true]:border-destructive"
+                  className="h-9 border-border/80 bg-muted pe-12 tabular-nums text-[13px] aria-[invalid=true]:border-destructive"
                 />
                 <span className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">
                   {ACCOUNT_CURRENCY}
                 </span>
               </div>
               {!valid && (
-                <p id={`price-${product}-error`} className="text-xs text-[#FF85A1]">
+                <p id={`price-${product}-error`} className="text-xs text-rose">
                   {error}
                 </p>
               )}
@@ -180,7 +180,7 @@ export function PriceCards({ pricing }: { pricing: AdminPricing }) {
       </div>
 
       <Dialog open={confirming} onOpenChange={setConfirming}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-xl border-border/80 bg-[#141414] text-[13px]">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-xl border-border/80 bg-card text-[13px]">
           <form onSubmit={confirm} noValidate className="space-y-5">
             <DialogHeader className="space-y-2 text-start">
               <DialogTitle className="font-display text-lg uppercase tracking-[0.08em]">
@@ -193,7 +193,7 @@ export function PriceCards({ pricing }: { pricing: AdminPricing }) {
                 {t("pricing.confirm.effective", { month: effective })}
               </DialogDescription>
             </DialogHeader>
-            <ul className="divide-y divide-border/60 rounded-lg border border-border/80 bg-[#111111]">
+            <ul className="divide-y divide-border/60 rounded-lg border border-border/80 bg-muted">
               {changes.map(({ product, currentMinor, parsed }) => (
                 <li key={product} className="flex items-center gap-3 px-3.5 py-2.5">
                   <span className="w-14 text-xs font-semibold uppercase tracking-wider text-muted-foreground">

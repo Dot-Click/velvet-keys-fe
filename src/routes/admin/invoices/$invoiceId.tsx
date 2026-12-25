@@ -144,7 +144,7 @@ function InvoiceContent({ invoice }: { invoice: AdminInvoiceListItem }) {
                 variant="outline"
                 size="sm"
                 onClick={() => setVoiding(true)}
-                className="h-8 text-xs text-[#FF85A1]"
+                className="h-8 text-xs text-rose"
               >
                 {ti("void.action", { defaultValue: "Void" })}
               </Button>
@@ -168,7 +168,7 @@ function InvoiceContent({ invoice }: { invoice: AdminInvoiceListItem }) {
       }
     >
       <AdminSection title={t("invoice.summaryTitle")}>
-        <dl className="max-w-xl divide-y divide-border/50 rounded-lg border border-border/80 bg-[#121212] px-4 py-2">
+        <dl className="max-w-xl divide-y divide-border/50 rounded-lg border border-border/80 bg-muted px-4 py-2">
           <Row label={t("invoice.client")}>
             <Link
               to="/admin/clients/$clientId"
@@ -184,7 +184,7 @@ function InvoiceContent({ invoice }: { invoice: AdminInvoiceListItem }) {
             </span>
           </Row>
           <Row label={t("invoice.due")}>
-            <span className={overdue ? "text-[#FF85A1]" : undefined}>
+            <span className={overdue ? "text-rose" : undefined}>
               {invoice.dueDate ? formatDate(parseDay(invoice.dueDate)) : "—"}
             </span>
           </Row>

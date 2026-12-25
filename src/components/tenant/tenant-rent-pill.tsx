@@ -3,15 +3,15 @@ import { cn } from "@/lib/utils";
 import type { RentInvoiceStatus } from "@/types/ltr";
 
 const STYLES: Record<RentInvoiceStatus, string> = {
-  paid: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+  paid: "border-lagoon/40 bg-lagoon/10 text-lagoon",
   unpaid: "border-primary/40 bg-primary/10 text-primary",
   late: "border-destructive/70 bg-destructive/25 text-destructive-foreground",
 };
 
 const DOTS: Record<RentInvoiceStatus, string> = {
-  paid: "bg-[#A2E8DD]",
+  paid: "bg-lagoon",
   unpaid: "bg-primary",
-  late: "bg-[#FF85A1]",
+  late: "bg-rose",
 };
 
 /** Paid jade, unpaid gold, late ruby. */

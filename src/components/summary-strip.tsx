@@ -22,8 +22,8 @@ export interface SummaryItem {
 
 const TONE = {
   gold: "text-primary",
-  ruby: "text-[#FF85A1]",
-  jade: "text-[#A2E8DD]",
+  ruby: "text-rose",
+  jade: "text-lagoon",
 } as const;
 
 /** A row of mini KPI cards whose figures count up; ruby cards carry a ruby rim. */
@@ -44,15 +44,15 @@ export function SummaryStrip({ items, className }: { items: SummaryItem[]; class
           key={item.id}
           variants={opsItemVariants}
           className={cn(
-            "hover-lift rounded-xl border bg-[#141414] p-4",
-            item.tone === "ruby" ? "border-[#FF85A1]/30" : "border-border/70",
+            "hover-lift rounded-xl border bg-card p-4",
+            item.tone === "ruby" ? "border-rose/30" : "border-border/70",
           )}
         >
           <p className="flex items-center gap-1.5 text-[0.7rem] text-muted-foreground">
             {item.pulse && (
               <span className="relative inline-flex size-2" aria-hidden="true">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#FF85A1] opacity-70" />
-                <span className="relative inline-flex size-2 rounded-full bg-[#FF85A1]" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-rose opacity-70" />
+                <span className="relative inline-flex size-2 rounded-full bg-rose" />
               </span>
             )}
             {item.label}
@@ -61,7 +61,7 @@ export function SummaryStrip({ items, className }: { items: SummaryItem[]; class
             dir="ltr"
             className={cn(
               "figure-serif mt-1 whitespace-nowrap text-[1.7rem] leading-none rtl:text-right",
-              item.tone ? TONE[item.tone] : "text-[#F8F9FA]",
+              item.tone ? TONE[item.tone] : "text-foreground",
             )}
           >
             {item.display ?? <CountUp value={item.value} />}
@@ -74,7 +74,7 @@ export function SummaryStrip({ items, className }: { items: SummaryItem[]; class
           {item.progress !== undefined && (
             <span className="mt-2.5 block h-1 overflow-hidden rounded-full bg-white/[0.06]">
               <motion.span
-                className="block h-full rounded-full bg-[#A2E8DD]"
+                className="block h-full rounded-full bg-lagoon"
                 initial={{ width: 0 }}
                 animate={{ width: `${Math.round(Math.min(1, Math.max(0, item.progress)) * 100)}%` }}
                 transition={{ duration: 1, ease: [0.25, 1, 0.5, 1] }}

@@ -67,7 +67,7 @@ export function FloatingQuickActions({ onAction, className }: FloatingQuickActio
                   onAction("booking");
                 }}
                 size="sm"
-                className="h-10 rounded-full border border-primary/40 bg-[#161616] px-4 text-xs font-medium text-foreground shadow-xl hover:border-primary hover:bg-[#1E1C15] flex items-center gap-2 group"
+                className="h-10 rounded-full border border-primary/40 bg-muted px-4 text-xs font-medium text-foreground shadow-xl hover:border-primary hover:bg-[#1E1C15] flex items-center gap-2 group"
               >
                 <UserCheck className="size-3.5 text-primary group-hover:scale-110 transition-transform" />
                 <span>{t("floatingActions.newBooking")}</span>
@@ -81,7 +81,7 @@ export function FloatingQuickActions({ onAction, className }: FloatingQuickActio
                   onAction("repair");
                 }}
                 size="sm"
-                className="h-10 rounded-full border border-destructive/40 bg-[#161616] px-4 text-xs font-medium text-foreground shadow-xl hover:border-destructive hover:bg-[#201115] flex items-center gap-2 group"
+                className="h-10 rounded-full border border-destructive/40 bg-muted px-4 text-xs font-medium text-foreground shadow-xl hover:border-destructive hover:bg-[#201115] flex items-center gap-2 group"
               >
                 <Wrench className="size-3.5 text-destructive-foreground group-hover:scale-110 transition-transform" />
                 <span>{t("floatingActions.logRepair")}</span>
@@ -95,9 +95,9 @@ export function FloatingQuickActions({ onAction, className }: FloatingQuickActio
                   onAction("expense");
                 }}
                 size="sm"
-                className="h-10 rounded-full border border-[#A2E8DD]/40 bg-[#161616] px-4 text-xs font-medium text-foreground shadow-xl hover:border-[#A2E8DD] hover:bg-[#121A18] flex items-center gap-2 group"
+                className="h-10 rounded-full border border-lagoon/40 bg-muted px-4 text-xs font-medium text-foreground shadow-xl hover:border-lagoon hover:bg-accent-lagoon flex items-center gap-2 group"
               >
-                <Receipt className="size-3.5 text-[#A2E8DD] group-hover:scale-110 transition-transform" />
+                <Receipt className="size-3.5 text-lagoon group-hover:scale-110 transition-transform" />
                 <span>{t("floatingActions.recordExpense")}</span>
               </Button>
             </ReadOnlyGuard>
@@ -109,10 +109,10 @@ export function FloatingQuickActions({ onAction, className }: FloatingQuickActio
       <Button
         onClick={() => setIsOpen(!isOpen)}
         size="icon"
-        className={`size-13 rounded-full border border-primary/50 shadow-[0_12px_36px_rgba(0,0,0,0.85),0_0_20px_rgba(212,175,55,0.25)] transition-all duration-300 ${
+        className={`size-13 rounded-full border border-primary/50 shadow-[0_12px_36px_rgba(120,80,20,0.14),0_0_20px_rgba(243,182,63,0.25)] transition-all duration-300 ${
           isOpen
-            ? "bg-[#181818] text-foreground rotate-45 border-primary/70"
-            : "bg-gradient-to-br from-[#D4AF37] to-[#B89225] text-[#0B0B0B] hover:brightness-110"
+            ? "bg-secondary text-foreground rotate-45 border-primary/70"
+            : "bg-gradient-to-br from-primary to-sun text-background hover:brightness-110"
         }`}
         aria-label={t("floatingActions.menuLabel")}
       >

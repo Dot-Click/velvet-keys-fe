@@ -417,8 +417,8 @@ export function MashrabiyaAmbientLight({
         }}
       />
       {/* Vignette to soften edges */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0B0B0B]" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0B] via-transparent to-[#0B0B0B]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background" />
     </div>
   );
 }

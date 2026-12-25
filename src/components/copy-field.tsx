@@ -39,7 +39,7 @@ export function CopyField({
   return (
     <div
       className={cn(
-        "flex items-center gap-2 rounded-xl border border-primary/30 bg-[#111111] p-2 ps-3",
+        "flex items-center gap-2 rounded-xl border border-primary/30 bg-muted p-2 ps-3",
         className,
       )}
     >
@@ -54,13 +54,13 @@ export function CopyField({
         aria-label={label}
         className={cn(
           "h-9 shrink-0 text-[0.68rem] uppercase tracking-wider transition-colors",
-          animated && copied && "border-[#A2E8DD]/60 text-[#A2E8DD]",
+          animated && copied && "border-lagoon/60 text-lagoon",
         )}
       >
         {copied && animated ? (
-          <SuccessCheck className="size-3.5 text-[#A2E8DD]" />
+          <SuccessCheck className="size-3.5 text-lagoon" />
         ) : copied ? (
-          <Check className="size-3.5 text-[#A2E8DD]" aria-hidden="true" />
+          <Check className="size-3.5 text-lagoon" aria-hidden="true" />
         ) : (
           <Copy className="size-3.5" aria-hidden="true" />
         )}

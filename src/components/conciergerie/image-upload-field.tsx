@@ -117,8 +117,8 @@ function UploadField({
       <label htmlFor={id} className="text-label-caps text-muted-foreground">
         {label}
       </label>
-      <div className="flex items-center gap-4 rounded-xl border border-dashed border-border/80 bg-[#121212] p-3">
-        <div className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-lg border border-border/70 bg-[#161616]">
+      <div className="flex items-center gap-4 rounded-xl border border-dashed border-border/80 bg-muted p-3">
+        <div className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-lg border border-border/70 bg-muted">
           {preview ? (
             <img src={preview} alt={t("forms.imagePreview")} className="size-full object-cover" />
           ) : fallback ? (

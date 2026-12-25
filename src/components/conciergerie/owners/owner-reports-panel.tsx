@@ -95,10 +95,10 @@ export function OwnerReportsPanel({ propertyIds }: { propertyIds: string[] }) {
         return (
           <div
             key={report.id}
-            className="rounded-lg border border-border/60 bg-[#161616] p-3 space-y-1.5"
+            className="rounded-lg border border-border/60 bg-muted p-3 space-y-1.5"
           >
             <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold text-[#F8F9FA]">
+              <p className="text-xs font-semibold text-foreground">
                 {reportPeriodLabel(report.period)}
               </p>
               <span

@@ -92,14 +92,14 @@ export function PayRentCard({
     <section
       aria-labelledby="tenant-how-to-pay"
       className={cn(
-        "space-y-6 rounded-2xl border border-primary/30 bg-gradient-to-br from-[#1A1712] via-[#141414] to-[#121212] p-6 shadow-xl sm:p-8",
+        "space-y-6 rounded-2xl border border-primary/30 bg-gradient-to-br from-accent-gold via-card to-muted p-6 shadow-xl sm:p-8",
         className,
       )}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1.5">
           <p className="text-label-caps text-primary">{t("pay.badge")}</p>
-          <h2 id="tenant-how-to-pay" className="font-serif text-2xl text-[#F8F9FA]">
+          <h2 id="tenant-how-to-pay" className="font-serif text-2xl text-foreground">
             {t("pay.title")}
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">

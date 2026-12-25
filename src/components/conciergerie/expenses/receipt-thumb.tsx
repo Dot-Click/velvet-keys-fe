@@ -30,19 +30,19 @@ export function ReceiptThumb({ expense }: { expense: Expense }) {
   const tile = (
     <>
       <span aria-hidden="true" className="absolute inset-x-1.5 top-1.5 space-y-1">
-        <span className="block h-0.5 w-2/3 rounded-full bg-[#8B7A55]/70" />
+        <span className="block h-0.5 w-2/3 rounded-full bg-muted/70" />
         {[0, 1, 2].map((line) => (
           <span key={line} className="block h-px rounded-full bg-[#6B6252]/40" />
         ))}
       </span>
       <span
         aria-hidden="true"
-        className="absolute inset-x-1.5 bottom-1.5 h-0.5 rounded-full bg-[#8B7A55]/70"
+        className="absolute inset-x-1.5 bottom-1.5 h-0.5 rounded-full bg-muted/70"
       />
     </>
   );
   const tileClass =
-    "relative block h-10 w-8 shrink-0 overflow-hidden rounded-[3px] bg-[#EDE6D6] shadow-[0_3px_8px_rgba(0,0,0,0.4)] transition-transform hover:-translate-y-0.5";
+    "relative block h-10 w-8 shrink-0 overflow-hidden rounded-[3px] bg-[#EDE6D6] shadow-[0_3px_8px_rgba(120,80,20,0.09)] transition-transform hover:-translate-y-0.5";
 
   return (
     <HoverCard openDelay={150} closeDelay={60}>
@@ -70,15 +70,15 @@ export function ReceiptThumb({ expense }: { expense: Expense }) {
         )}
       </HoverCardTrigger>
       <HoverCardContent side="right" className="w-64 border-0 bg-transparent p-0 shadow-none">
-        <div className="relative rounded-md bg-[#F3EDDF] p-4 font-sans text-[#2B2620] shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
-          <p className="text-[0.62rem] uppercase tracking-[0.2em] text-[#8B7A55]">
+        <div className="relative rounded-md bg-[#F3EDDF] p-4 font-sans text-[#2B2620] shadow-[0_20px_40px_rgba(120,80,20,0.14)]">
+          <p className="text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground">
             {t("expenses.receiptTitle")}
           </p>
           <p className="mt-1 font-['Cormorant_Garamond',Georgia,serif] text-xl leading-tight">
             {expense.description}
           </p>
           <p className="text-[0.7rem] text-[#6B6252]">{expense.propertyName}</p>
-          <dl className="mt-3 space-y-1 border-t border-dashed border-[#8B7A55]/40 pt-3 text-xs">
+          <dl className="mt-3 space-y-1 border-t border-dashed border-muted-foreground/40 pt-3 text-xs">
             <div className="flex justify-between gap-3">
               <dt className="text-[#6B6252]">{t("expenses.colDate")}</dt>
               <dd>{formatDate(expense.date)}</dd>
@@ -86,11 +86,11 @@ export function ReceiptThumb({ expense }: { expense: Expense }) {
           </dl>
           <p
             dir="ltr"
-            className="mt-3 border-t border-dashed border-[#8B7A55]/40 pt-3 text-end text-lg font-semibold tabular-nums rtl:text-left"
+            className="mt-3 border-t border-dashed border-muted-foreground/40 pt-3 text-end text-lg font-semibold tabular-nums rtl:text-left"
           >
             {formatMoney(expense.amountMinor, expense.currency)}
           </p>
-          <p className="mt-2 text-[0.65rem] text-[#8B7A55]">
+          <p className="mt-2 text-[0.65rem] text-muted-foreground">
             {file.isError ? t("expenses.receiptUnavailable") : t("expenses.openReceipt")}
           </p>
         </div>

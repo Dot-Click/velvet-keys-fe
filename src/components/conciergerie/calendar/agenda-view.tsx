@@ -29,11 +29,11 @@ interface AgendaItem {
 
 const KIND_META: Record<AgendaKind, { icon: LucideIcon; chip: string }> = {
   arrival: { icon: LogIn, chip: "border-primary/40 bg-primary/10 text-primary" },
-  departure: { icon: LogOut, chip: "border-[#E8C9A8]/30 bg-[#E8C9A8]/8 text-[#E8C9A8]" },
-  turnover: { icon: BrushCleaning, chip: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]" },
-  works: { icon: Wrench, chip: "border-[#FF85A1]/40 bg-destructive/20 text-[#FF85A1]" },
-  leaseStart: { icon: KeyRound, chip: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]" },
-  leaseEnd: { icon: Flag, chip: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]" },
+  departure: { icon: LogOut, chip: "border-primary/30 bg-accent-gold/8 text-primary" },
+  turnover: { icon: BrushCleaning, chip: "border-lagoon/40 bg-lagoon/10 text-lagoon" },
+  works: { icon: Wrench, chip: "border-rose/40 bg-destructive/20 text-rose" },
+  leaseStart: { icon: KeyRound, chip: "border-lagoon/40 bg-lagoon/10 text-lagoon" },
+  leaseEnd: { icon: Flag, chip: "border-lagoon/40 bg-lagoon/10 text-lagoon" },
 };
 
 /** One week, day by day: arrivals, departures, turnovers, blocks and lease events. */
@@ -103,7 +103,7 @@ export function AgendaView({
   };
 
   return (
-    <div className="fade-edges h-full min-h-0 overflow-y-auto rounded-2xl border border-border/70 bg-[#101010]">
+    <div className="fade-edges h-full min-h-0 overflow-y-auto rounded-2xl border border-border/70 bg-muted">
       {days.map((day) => {
         const iso = toISODate(day);
         const dayItems = itemsOf(iso);
@@ -115,8 +115,8 @@ export function AgendaView({
           >
             <h3
               className={cn(
-                "sticky top-0 z-10 flex items-baseline gap-2 tracking-normal border-b border-border/60 bg-[#121212]/95 px-4 py-2 backdrop-blur",
-                isToday && "text-[#A2E8DD]",
+                "sticky top-0 z-10 flex items-baseline gap-2 tracking-normal border-b border-border/60 bg-muted/95 px-4 py-2 backdrop-blur",
+                isToday && "text-lagoon",
               )}
             >
               <span className="font-serif text-base">

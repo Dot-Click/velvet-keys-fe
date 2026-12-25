@@ -38,13 +38,13 @@ export function LaunchOfferCard({
   return (
     <section
       aria-labelledby="launch-offer"
-      className="relative space-y-6 overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-[#1A1712] via-[#141414] to-[#121212] p-6 shadow-xl"
+      className="relative space-y-6 overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-accent-gold via-card to-muted p-6 shadow-xl"
     >
       <div className="pointer-events-none absolute -top-24 -end-24 size-64 rounded-full bg-primary/10 blur-[80px]" />
       <div className="relative flex items-start justify-between gap-4">
         <div className="space-y-1">
           <p className="text-label-caps text-primary">{t("offer.badge")}</p>
-          <h2 id="launch-offer" className="font-serif text-2xl text-[#F8F9FA]">
+          <h2 id="launch-offer" className="font-serif text-2xl text-foreground">
             {hasRunning
               ? t("offer.active")
               : offers.length > 0
@@ -79,14 +79,14 @@ export function LaunchOfferCard({
         className={cn(
           "relative flex items-start gap-3 rounded-xl border p-4",
           freeSyncStatus === "slots_available"
-            ? "border-[#A2E8DD]/40 bg-[#A2E8DD]/5"
-            : "border-border/70 bg-[#161616]",
+            ? "border-lagoon/40 bg-lagoon/5"
+            : "border-border/70 bg-muted",
         )}
       >
         <Cable
           className={cn(
             "mt-0.5 size-4 shrink-0",
-            freeSyncStatus === "slots_available" ? "text-[#A2E8DD]" : "text-muted-foreground",
+            freeSyncStatus === "slots_available" ? "text-lagoon" : "text-muted-foreground",
           )}
           aria-hidden="true"
         />
@@ -106,9 +106,9 @@ export function LaunchOfferCard({
 const RADIUS = 26;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const PRODUCT_COLOR: Record<ActiveOffer["product"], string> = {
-  str: "#D4AF37",
-  ltr: "#A2E8DD",
-  sync: "#F8F9FA",
+  str: "var(--primary)",
+  ltr: "var(--lagoon)",
+  sync: "var(--foreground)",
 };
 
 /** Ring showing a free product's remaining time, with the last free day. */
@@ -131,7 +131,7 @@ function FreeOfferRing({
     : t("offer.freeSimple", { type: label });
 
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-border/70 bg-[#161616]/80 p-4">
+    <div className="flex items-center gap-4 rounded-xl border border-border/70 bg-muted/80 p-4">
       <div className="relative size-16 shrink-0" role="img" aria-label={caption}>
         <svg viewBox="0 0 64 64" className="size-full -rotate-90">
           <circle cx="32" cy="32" r={RADIUS} fill="none" stroke="#222" strokeWidth="5" />

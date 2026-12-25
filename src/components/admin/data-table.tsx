@@ -230,7 +230,7 @@ export function DataTable<T>({
             type="button"
             variant="outline"
             size="icon"
-            className="size-9 border-border/80 bg-[#121212]"
+            className="size-9 border-border/80 bg-muted"
             aria-label={t(compact ? "dataTable.comfortable" : "dataTable.compact")}
             title={t(compact ? "dataTable.comfortable" : "dataTable.compact")}
             onClick={() => setCompact((value) => !value)}
@@ -243,14 +243,14 @@ export function DataTable<T>({
                 type="button"
                 variant="outline"
                 size="icon"
-                className="size-9 border-border/80 bg-[#121212]"
+                className="size-9 border-border/80 bg-muted"
                 aria-label={t("dataTable.columns")}
                 title={t("dataTable.columns")}
               >
                 <Columns3 className="size-4" aria-hidden />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="border-border bg-[#141414] text-[13px]">
+            <DropdownMenuContent align="end" className="border-border bg-card text-[13px]">
               <DropdownMenuLabel>{t("dataTable.columns")}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               {columns
@@ -279,7 +279,7 @@ export function DataTable<T>({
               type="button"
               variant="outline"
               size="sm"
-              className="h-9 border-border/80 bg-[#121212] text-xs"
+              className="h-9 border-border/80 bg-muted text-xs"
               onClick={exportCsv}
               disabled={sorting.items.length === 0}
             >
@@ -292,7 +292,7 @@ export function DataTable<T>({
 
       {error ? (
         <div className="space-y-3 rounded-lg border border-destructive/40 bg-destructive/10 p-8 text-center">
-          <p className="text-sm text-[#FF85A1]">{t("dataTable.loadError")}</p>
+          <p className="text-sm text-rose">{t("dataTable.loadError")}</p>
           {onRetry && (
             <Button type="button" variant="outline" size="sm" onClick={onRetry}>
               {t("dataTable.retry")}
@@ -300,7 +300,7 @@ export function DataTable<T>({
           )}
         </div>
       ) : isLoading ? (
-        <div className="space-y-1.5 rounded-lg border border-border/80 bg-[#121212] p-3">
+        <div className="space-y-1.5 rounded-lg border border-border/80 bg-muted p-3">
           {Array.from({ length: 8 }, (_, index) => (
             <Skeleton key={index} className="h-9 w-full" />
           ))}
@@ -315,7 +315,7 @@ export function DataTable<T>({
         <>
           <div
             ref={frameRef}
-            className="table-cards-frame relative max-h-[70vh] overflow-auto rounded-lg border border-border/80 bg-[#121212]"
+            className="table-cards-frame relative max-h-[70vh] overflow-auto rounded-lg border border-border/80 bg-muted"
           >
             <table className="w-full whitespace-nowrap text-[13px]">
               <thead className="sticky top-0 z-10">
@@ -323,7 +323,7 @@ export function DataTable<T>({
                   {selectable && (
                     <th
                       scope="col"
-                      className="w-9 border-b border-border/80 bg-[#0F0F0F] ps-2.5 text-start"
+                      className="w-9 border-b border-border/80 bg-muted ps-2.5 text-start"
                     >
                       <Checkbox
                         checked={allOnPage}
@@ -338,7 +338,7 @@ export function DataTable<T>({
                       scope="col"
                       aria-sort={column.sort ? sorting.ariaSort(column.id) : undefined}
                       className={cn(
-                        "border-b border-border/80 bg-[#0F0F0F] px-2.5 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground",
+                        "border-b border-border/80 bg-muted px-2.5 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground",
                         column.align === "end" ? "text-end" : "text-start",
                       )}
                     >
@@ -361,7 +361,7 @@ export function DataTable<T>({
                           </TooltipTrigger>
                           <TooltipContent
                             side="top"
-                            className="border border-border/80 bg-[#161616] px-2.5 py-1 text-xs font-normal normal-case tracking-normal text-foreground"
+                            className="border border-border/80 bg-muted px-2.5 py-1 text-xs font-normal normal-case tracking-normal text-foreground"
                           >
                             {column.header}
                           </TooltipContent>
@@ -370,12 +370,12 @@ export function DataTable<T>({
                     </th>
                   ))}
                   {hasActions && (
-                    <th scope="col" className="w-9 border-b border-border/80 bg-[#0F0F0F]">
+                    <th scope="col" className="w-9 border-b border-border/80 bg-muted">
                       <span className="sr-only">{t("dataTable.actions")}</span>
                     </th>
                   )}
                   {onRowClick && (
-                    <th scope="col" className="w-7 border-b border-border/80 bg-[#0F0F0F]">
+                    <th scope="col" className="w-7 border-b border-border/80 bg-muted">
                       <span className="sr-only">{t("dataTable.open")}</span>
                     </th>
                   )}
@@ -401,7 +401,7 @@ export function DataTable<T>({
                           : undefined
                       }
                       className={cn(
-                        "group transition-colors hover:bg-[#1A1814] focus-visible:bg-[#1A1814] focus-visible:outline-none",
+                        "group transition-colors hover:bg-accent-gold focus-visible:bg-accent-gold focus-visible:outline-none",
                         onRowClick && "cursor-pointer",
                         rowClassName?.(row),
                       )}
@@ -447,14 +447,14 @@ export function DataTable<T>({
                               </DropdownMenuTrigger>
                               <DropdownMenuContent
                                 align="end"
-                                className="border-border bg-[#141414] text-[13px]"
+                                className="border-border bg-card text-[13px]"
                               >
                                 {actions.map((action, index) => (
                                   <React.Fragment key={action.id}>
                                     {action.destructive && index > 0 && <DropdownMenuSeparator />}
                                     <DropdownMenuItem
                                       onSelect={() => action.onSelect(row)}
-                                      className={cn(action.destructive && "text-[#FF85A1]")}
+                                      className={cn(action.destructive && "text-rose")}
                                     >
                                       {action.label}
                                     </DropdownMenuItem>
@@ -475,7 +475,7 @@ export function DataTable<T>({
                 })}
               </tbody>
               {footer && (
-                <tfoot className="border-t-2 border-border/80 bg-[#0F0F0F] font-semibold sticky bottom-0 z-10">
+                <tfoot className="border-t-2 border-border/80 bg-muted font-semibold sticky bottom-0 z-10">
                   {typeof footer === "function" ? footer({ visibleColumns, colCount }) : footer}
                 </tfoot>
               )}

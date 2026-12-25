@@ -25,7 +25,7 @@ export function UnitPhotoCard({
 }) {
   const { t } = useTranslation("conciergerie");
   return (
-    <article className="group hover-lift flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-[#141414]">
+    <article className="group hover-lift flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card">
       <Link
         to="/conciergerie/properties/$propertyId/units/$unitId"
         params={{ propertyId, unitId: unit.id }}
@@ -39,12 +39,12 @@ export function UnitPhotoCard({
           variant="card"
           className="hover-zoom size-full"
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent" />
+        <span className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
         <span className="absolute start-3 top-3 flex gap-1.5">
           <UnitTypeBadge type={unit.type} />
         </span>
         <span className="absolute inset-x-3 bottom-2 flex items-end justify-between gap-2">
-          <span className="truncate font-serif text-lg leading-tight text-[#F8F9FA] group-hover:text-primary">
+          <span className="truncate font-serif text-lg leading-tight text-foreground group-hover:text-primary">
             {unit.name}
           </span>
           <span className="inline-flex shrink-0 items-center gap-1 text-[0.7rem] text-muted-foreground">

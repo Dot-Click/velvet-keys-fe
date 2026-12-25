@@ -10,8 +10,8 @@ export interface FilterChip<T extends string> {
 
 const ACTIVE = {
   gold: "border-primary/60 bg-primary/12 text-primary",
-  ruby: "border-[#FF85A1]/60 bg-destructive/20 text-[#FF85A1]",
-  jade: "border-[#A2E8DD]/60 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+  ruby: "border-rose/60 bg-destructive/20 text-rose",
+  jade: "border-lagoon/60 bg-lagoon/10 text-lagoon",
 } as const;
 
 /** Single-choice filter chips with counts. */

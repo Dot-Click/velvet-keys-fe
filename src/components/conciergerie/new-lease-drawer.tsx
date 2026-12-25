@@ -417,7 +417,7 @@ function NewLeaseForm({
       {step === "review" && (
         <section className="space-y-4">
           <StepHeading title={t("leaseForm.reviewTitle")} hint={t("leaseForm.reviewHint")} />
-          <dl className="divide-y divide-border/60 rounded-xl border border-border/80 bg-[#161616] text-sm">
+          <dl className="divide-y divide-border/60 rounded-xl border border-border/80 bg-muted text-sm">
             <ReviewRow label={t("leaseForm.steps.unit")} onEdit={() => goTo("unit")}>
               {selectedUnit ? `${selectedUnit.property.name} · ${selectedUnit.unit.name}` : ""}
             </ReviewRow>
@@ -527,7 +527,7 @@ function ChoiceCard({
         "flex w-full items-center gap-3 rounded-xl border p-3 text-start transition-colors",
         checked
           ? "border-primary bg-primary/10"
-          : "border-border/70 bg-[#161616] hover:border-primary/40",
+          : "border-border/70 bg-muted hover:border-primary/40",
       )}
     >
       {children}

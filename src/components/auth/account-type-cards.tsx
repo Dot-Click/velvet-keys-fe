@@ -39,7 +39,7 @@ export function AccountTypeCards({ value, onChange }: AccountTypeCardsProps) {
         <RadioGroupPrimitive.Item
           key={option.role}
           value={option.role}
-          className="group relative flex w-full items-center gap-5 rounded-2xl border border-border/80 bg-card p-5 text-start transition-all duration-300 hover:border-primary/40 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 data-[state=checked]:border-primary data-[state=checked]:bg-primary/[0.06] data-[state=checked]:shadow-[0_0_24px_rgba(212,175,55,0.12)] sm:p-6"
+          className="group relative flex w-full items-center gap-5 rounded-2xl border border-border/80 bg-card p-5 text-start transition-all duration-300 hover:border-primary/40 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 data-[state=checked]:border-primary data-[state=checked]:bg-primary/[0.06] data-[state=checked]:shadow-[0_0_24px_rgba(243,182,63,0.12)] sm:p-6"
         >
           <span className="grid size-20 shrink-0 place-items-center rounded-xl border border-primary/20 bg-background sm:size-24">
             {option.role === "owner" ? (

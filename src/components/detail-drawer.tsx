@@ -115,15 +115,15 @@ export function DetailDrawer({
               animate={{ x: 0 }}
               exit={{ x: slideInitial }}
               transition={{ duration: 0.4, ease: LUXURY_EASE }}
-              className={`w-screen ${width} flex flex-col border-s border-primary/25 bg-[#141414] shadow-[-20px_0_60px_rgba(0,0,0,0.85)] z-10 pointer-events-auto focus:outline-none`}
+              className={`w-screen ${width} flex flex-col border-s border-primary/25 bg-card shadow-[-20px_0_60px_rgba(120,80,20,0.14)] z-10 pointer-events-auto focus:outline-none`}
             >
               {/* Header */}
-              <div className="flex items-start justify-between border-b border-border/80 px-6 py-5 bg-[#111111]/90">
+              <div className="flex items-start justify-between border-b border-border/80 px-6 py-5 bg-muted/90">
                 <div className="space-y-1 pe-4">
                   <div className="flex items-center gap-2.5">
                     <h3
                       id={titleId}
-                      className="font-display text-xl uppercase tracking-[0.12em] text-[#F8F9FA]"
+                      className="font-display text-xl uppercase tracking-[0.12em] text-foreground"
                     >
                       {title}
                     </h3>
@@ -160,7 +160,7 @@ export function DetailDrawer({
               {/* Footer */}
               {footer && (
                 <div
-                  className="border-t border-border/80 px-6 pt-4 bg-[#111111]/95"
+                  className="border-t border-border/80 px-6 pt-4 bg-muted/95"
                   style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
                 >
                   {footer}

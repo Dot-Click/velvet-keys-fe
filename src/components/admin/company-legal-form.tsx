@@ -12,7 +12,7 @@ import { ReadOnlyGuard } from "@/components/account/read-only-guard";
 
 const LABEL = "text-label-caps text-muted-foreground";
 const INPUT =
-  "h-9 border-border/80 bg-[#111111] text-[13px] aria-[invalid=true]:border-destructive";
+  "h-9 border-border/80 bg-muted text-[13px] aria-[invalid=true]:border-destructive";
 
 type Field = keyof CompanyLegal;
 
@@ -129,7 +129,7 @@ export function CompanyLegalForm({
             onChange={(event) => set(name, event.target.value)}
             rows={2}
             dir="auto"
-            className="resize-none border-border/80 bg-[#111111] text-[13px] aria-[invalid=true]:border-destructive"
+            className="resize-none border-border/80 bg-muted text-[13px] aria-[invalid=true]:border-destructive"
           />
         ) : (
           <Input
@@ -142,7 +142,7 @@ export function CompanyLegalForm({
           />
         )}
         {error && (
-          <p id={`${id}-error`} className="text-xs text-[#FF85A1]">
+          <p id={`${id}-error`} className="text-xs text-rose">
             {error}
           </p>
         )}
@@ -161,7 +161,7 @@ export function CompanyLegalForm({
         id="company-legal-form"
         onSubmit={submit}
         noValidate
-        className="space-y-4 rounded-lg border border-border/80 bg-[#121212] px-4 py-4"
+        className="space-y-4 rounded-lg border border-border/80 bg-muted px-4 py-4"
       >
         {field("name")}
         {field("address", { multiline: true })}
@@ -201,7 +201,7 @@ export function CompanyLegalForm({
         <div
           role="region"
           aria-label={tp("settings.unsaved.title")}
-          className="fixed inset-x-0 bottom-24 lg:bottom-4 z-40 mx-auto flex w-[calc(100%-2rem)] max-w-xl items-center gap-3 rounded-lg border border-primary/50 bg-[#141414]/95 px-4 py-2.5 text-[13px] shadow-lg backdrop-blur"
+          className="fixed inset-x-0 bottom-24 lg:bottom-4 z-40 mx-auto flex w-[calc(100%-2rem)] max-w-xl items-center gap-3 rounded-lg border border-primary/50 bg-card/95 px-4 py-2.5 text-[13px] shadow-lg backdrop-blur"
         >
           <span className="flex-1 font-medium text-primary">{tp("settings.unsaved.title")}</span>
           <Button

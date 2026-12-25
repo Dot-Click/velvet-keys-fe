@@ -43,12 +43,12 @@ function OwnerProfile({ owner }: { owner: OwnerDetail }) {
         </Link>
       </Button>
 
-      <section className="flex flex-col gap-6 rounded-2xl border border-primary/20 bg-[#141414] p-6 shadow-xl sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-6 rounded-2xl border border-primary/20 bg-card p-6 shadow-xl sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-5">
           <OwnerAvatar name={owner.name} size="lg" />
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-serif text-2xl text-[#F8F9FA] sm:text-3xl">{owner.name}</h1>
+              <h1 className="font-serif text-2xl text-foreground sm:text-3xl">{owner.name}</h1>
               <OwnerStatusBadge status={owner.inviteStatus} />
             </div>
             <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -69,7 +69,7 @@ function OwnerProfile({ owner }: { owner: OwnerDetail }) {
       <section className="space-y-5">
         <div>
           <p className="text-label-caps text-primary">{t("owners.propertiesBadge")}</p>
-          <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+          <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-foreground">
             {t("owners.propertyCount", { count: owner.properties.length })}
           </h2>
         </div>
@@ -91,11 +91,11 @@ function OwnerProfile({ owner }: { owner: OwnerDetail }) {
       <section className="space-y-5">
         <div>
           <p className="text-label-caps text-primary">{t("owners.reports.badge")}</p>
-          <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+          <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-foreground">
             {t("owners.reports.title")}
           </h2>
         </div>
-        <div className="rounded-xl border border-primary/20 bg-[#141414] p-6 shadow-xl">
+        <div className="rounded-xl border border-primary/20 bg-card p-6 shadow-xl">
           <OwnerReportsPanel propertyIds={owner.properties.map((property) => property.id)} />
         </div>
       </section>

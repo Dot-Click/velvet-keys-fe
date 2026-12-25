@@ -64,7 +64,7 @@ export function TenantCard({
 
   return (
     <section
-      className={cn("space-y-4 rounded-2xl border border-border/80 bg-[#141414] p-5", className)}
+      className={cn("space-y-4 rounded-2xl border border-border/80 bg-card p-5", className)}
     >
       <div className="flex items-center gap-3">
         <InitialsAvatar name={tenant.name} size="md" tone="jade" />

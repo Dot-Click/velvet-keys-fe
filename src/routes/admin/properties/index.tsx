@@ -168,11 +168,11 @@ function AdminPropertiesPage() {
       <Select value={selectedClient} onValueChange={setSelectedClient}>
         <SelectTrigger
           aria-label={t("filterClient")}
-          className="h-9 w-40 border-border/80 bg-[#121212] text-xs"
+          className="h-9 w-40 border-border/80 bg-muted text-xs"
         >
           <SelectValue placeholder={t("filterClient")} />
         </SelectTrigger>
-        <SelectContent className="border-border bg-[#141414] text-xs">
+        <SelectContent className="border-border bg-card text-xs">
           <SelectItem value="all">{t("allClients")}</SelectItem>
           {clientsList.map((client) => (
             <SelectItem key={client} value={client}>
@@ -184,11 +184,11 @@ function AdminPropertiesPage() {
       <Select value={selectedCity} onValueChange={setSelectedCity}>
         <SelectTrigger
           aria-label={t("filterCity")}
-          className="h-9 w-36 border-border/80 bg-[#121212] text-xs"
+          className="h-9 w-36 border-border/80 bg-muted text-xs"
         >
           <SelectValue placeholder={t("filterCity")} />
         </SelectTrigger>
-        <SelectContent className="border-border bg-[#141414] text-xs">
+        <SelectContent className="border-border bg-card text-xs">
           <SelectItem value="all">{t("allCities")}</SelectItem>
           {citiesList.map((city) => (
             <SelectItem key={city} value={city}>

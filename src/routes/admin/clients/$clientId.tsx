@@ -120,10 +120,10 @@ function ClientContent({ client }: { client: ClientDetail }) {
                 <MoreHorizontal className="size-4" aria-hidden="true" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="border-border bg-[#141414] text-[13px]">
+            <DropdownMenuContent align="end" className="border-border bg-card text-[13px]">
               <DropdownMenuItem
                 onSelect={() => setDialog("ban")}
-                className={cn(banned ? "text-[#A2E8DD]" : "text-[#FF85A1]")}
+                className={cn(banned ? "text-lagoon" : "text-rose")}
               >
                 {banned ? (
                   <ShieldCheck className="size-3.5" aria-hidden="true" />
@@ -161,7 +161,7 @@ function ClientContent({ client }: { client: ClientDetail }) {
       </div>
 
       <Tabs defaultValue="overview" className="space-y-3">
-        <TabsList className="h-8 max-w-full justify-start overflow-x-auto bg-[#121212]">
+        <TabsList className="h-8 max-w-full justify-start overflow-x-auto bg-muted">
           <TabsTrigger value="overview" className="h-6 text-xs">
             {tc("tabs.overview")}
           </TabsTrigger>
@@ -176,7 +176,7 @@ function ClientContent({ client }: { client: ClientDetail }) {
           </TabsTrigger>
         </TabsList>
         <TabsContent value="overview" className="space-y-4">
-          <div className="rounded-lg border border-border/80 bg-[#121212] px-4 py-4">
+          <div className="rounded-lg border border-border/80 bg-muted px-4 py-4">
             <h2 className="text-label-caps mb-3 text-muted-foreground">{t("timeline.title")}</h2>
             <ClientTimeline events={client.timeline} />
           </div>
@@ -231,7 +231,7 @@ function ProfileCard({ client }: { client: ClientDetail }) {
   const { t } = useTranslation("admin");
   const { holder } = client;
   return (
-    <dl className="divide-y divide-border/50 rounded-lg border border-border/80 bg-[#121212] px-4 py-2">
+    <dl className="divide-y divide-border/50 rounded-lg border border-border/80 bg-muted px-4 py-2">
       <Field stacked label={t("client.holder")}>
         {holder.name}
       </Field>
@@ -261,11 +261,11 @@ function UnitsCard({ client }: { client: ClientDetail }) {
     { label: t("clients.colSynced"), value: units.synced },
   ];
   return (
-    <div className="space-y-3 rounded-lg border border-border/80 bg-[#121212] px-4 py-3">
+    <div className="space-y-3 rounded-lg border border-border/80 bg-muted px-4 py-3">
       <div className="grid grid-cols-3 divide-x divide-border/60 rtl:divide-x-reverse">
         {figures.map((figure) => (
           <div key={figure.label} className="px-2 text-center first:ps-0 last:pe-0">
-            <p className="tabular-nums text-xl font-semibold tabular-nums text-[#F8F9FA]">
+            <p className="tabular-nums text-xl font-semibold tabular-nums text-foreground">
               {figure.value}
             </p>
             <p className="text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground">
@@ -285,7 +285,7 @@ function UnitsCard({ client }: { client: ClientDetail }) {
           <span className="text-xs text-muted-foreground">{t("client.exclVat")}</span>
         </Field>
         <Field label={t("client.overdue")}>
-          <span className={client.overdueCount > 0 ? "font-semibold text-[#FF85A1]" : undefined}>
+          <span className={client.overdueCount > 0 ? "font-semibold text-rose" : undefined}>
             {client.overdueCount}
           </span>
         </Field>
@@ -319,7 +319,7 @@ function InvoicesTab({ client }: { client: ClientDetail }) {
               void navigate({ to: "/admin/invoices/$invoiceId", params: { invoiceId: invoice.id } })
             }
             className={cn(
-              "cursor-pointer transition-colors hover:bg-[#1A1814]",
+              "cursor-pointer transition-colors hover:bg-accent-gold",
               invoice.status === "overdue" &&
                 "bg-destructive/10 shadow-[inset_3px_0_0_var(--destructive)] rtl:shadow-[inset_-3px_0_0_var(--destructive)]",
             )}
@@ -401,7 +401,7 @@ function PropertiesTab({ client }: { client: ClientDetail }) {
 }
 
 const ACCESS_STYLES: Record<string, string> = {
-  active: "text-[#A2E8DD]",
+  active: "text-lagoon",
   invited: "text-primary",
   not_invited: "text-muted-foreground",
 };

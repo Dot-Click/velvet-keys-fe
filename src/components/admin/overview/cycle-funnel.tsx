@@ -8,10 +8,10 @@ import type { BillingCycle } from "@/types/admin-overview";
 export function CycleFunnel({ cycle }: { cycle: BillingCycle }) {
   const { t } = useTranslation("admin-overview");
   const steps = [
-    { key: "issued", step: cycle.issued, bar: "#D4AF37", text: "text-primary" },
-    { key: "paid", step: cycle.paid, bar: "#A2E8DD", text: "text-[#A2E8DD]" },
-    { key: "dueThisWeek", step: cycle.dueThisWeek, bar: "#8F8F8F", text: "text-[#F8F9FA]" },
-    { key: "overdue", step: cycle.overdue, bar: "#8B002B", text: "text-[#FF85A1]" },
+    { key: "issued", step: cycle.issued, bar: "var(--primary)", text: "text-primary" },
+    { key: "paid", step: cycle.paid, bar: "var(--lagoon)", text: "text-lagoon" },
+    { key: "dueThisWeek", step: cycle.dueThisWeek, bar: "var(--muted-foreground)", text: "text-foreground" },
+    { key: "overdue", step: cycle.overdue, bar: "var(--destructive)", text: "text-rose" },
   ] as const;
   const max = Math.max(1, cycle.issued.count);
   return (
@@ -34,7 +34,7 @@ export function CycleFunnel({ cycle }: { cycle: BillingCycle }) {
                 </span>
               </span>
             </div>
-            <div dir="ltr" className="h-2 rounded-full bg-[#1C1C1C]">
+            <div dir="ltr" className="h-2 rounded-full bg-secondary">
               <div
                 className="h-full rounded-full"
                 style={{

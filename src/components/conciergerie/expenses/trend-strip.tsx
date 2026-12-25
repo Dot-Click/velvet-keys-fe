@@ -16,10 +16,10 @@ export function TrendStrip({ summary, label }: { summary: ExpenseSummary; label:
   const change = summary.changePercent;
   const up = (change ?? 0) > 0;
   return (
-    <section className="grid grid-cols-1 gap-4 rounded-2xl border border-border/70 bg-[#141414] p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-end">
+    <section className="grid grid-cols-1 gap-4 rounded-2xl border border-border/70 bg-card p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-end">
       <div className="space-y-2">
         <p className="text-[0.7rem] text-muted-foreground">{label}</p>
-        <p dir="ltr" className="figure-serif text-4xl leading-none text-[#F8F9FA] rtl:text-right">
+        <p dir="ltr" className="figure-serif text-4xl leading-none text-foreground rtl:text-right">
           {formatMoney(summary.monthTotalMinor, LEDGER_CURRENCY)}
         </p>
         {change !== null ? (
@@ -27,7 +27,7 @@ export function TrendStrip({ summary, label }: { summary: ExpenseSummary; label:
             className={cn(
               "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs",
               // More spending is the warning colour; less is jade
-              up ? "border-[#FF85A1]/40 text-[#FF85A1]" : "border-[#A2E8DD]/40 text-[#A2E8DD]",
+              up ? "border-rose/40 text-rose" : "border-lagoon/40 text-lagoon",
             )}
           >
             {up ? (
@@ -66,7 +66,7 @@ export function TrendStrip({ summary, label }: { summary: ExpenseSummary; label:
                 style={{ height: `${Math.max(4, (month.totalMinor / peak) * 100)}%`, originY: 1 }}
                 className={cn(
                   "w-full max-w-10 rounded-t-md",
-                  last ? "bg-gradient-to-t from-[#B89225] to-[#E8C65A]" : "bg-primary/25",
+                  last ? "bg-gradient-to-t from-sun to-sun" : "bg-primary/25",
                 )}
               />
               <span

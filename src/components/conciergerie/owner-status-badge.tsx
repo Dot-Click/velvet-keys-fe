@@ -12,13 +12,13 @@ export function OwnerStatusBadge({ status }: { status: InviteStatus }) {
         "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider",
         invited
           ? "border-primary/40 bg-primary/10 text-primary"
-          : "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+          : "border-lagoon/40 bg-lagoon/10 text-lagoon",
       )}
     >
       <span
         className={cn(
           "size-1.5 rounded-full",
-          invited ? "bg-primary animate-pulse" : "bg-[#A2E8DD]",
+          invited ? "bg-primary animate-pulse" : "bg-lagoon",
         )}
       />
       {t(`owners.status.${status}`)}

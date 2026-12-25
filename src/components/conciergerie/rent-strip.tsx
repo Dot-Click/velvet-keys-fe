@@ -18,10 +18,10 @@ const MONTHS = 12;
 
 /** Paid jade, due gold, late ruby, not yet invoiced muted. */
 const TILE: Record<RentScheduleStatus, string> = {
-  paid: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+  paid: "border-lagoon/40 bg-lagoon/10 text-lagoon",
   unpaid: "border-primary/50 bg-primary/10 text-primary",
-  late: "border-[#FF85A1]/55 bg-destructive/20 text-[#FF85A1]",
-  not_yet_generated: "border-border/60 bg-[#151515] text-muted-foreground",
+  late: "border-rose/55 bg-destructive/20 text-rose",
+  not_yet_generated: "border-border/60 bg-muted text-muted-foreground",
 };
 
 /** Paid invoices do not carry their paid-at day in the schedule row, so only the due date shows. */
@@ -99,9 +99,9 @@ export function RentStrip({
                 "flex w-full flex-col items-start gap-1 rounded-xl border px-2.5 py-2 text-start transition-[transform,box-shadow] hover:-translate-y-0.5",
                 TILE[item.status],
                 selected === item.period &&
-                  "ring-2 ring-primary/60 ring-offset-2 ring-offset-[#0B0B0B]",
+                  "ring-2 ring-primary/60 ring-offset-2 ring-offset-background",
                 item.period === current &&
-                  "outline outline-1 outline-offset-2 outline-[#A2E8DD]/40",
+                  "outline outline-1 outline-offset-2 outline-lagoon/40",
               )}
             >
               <span className="text-[0.62rem] uppercase tracking-wider opacity-80">
@@ -116,9 +116,9 @@ export function RentStrip({
       </ol>
 
       {row && (
-        <div className="flex flex-col gap-3 rounded-xl border border-border/70 bg-[#141414] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-xl border border-border/70 bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0 space-y-1">
-            <p className="font-serif text-lg text-[#F8F9FA]">
+            <p className="font-serif text-lg text-foreground">
               {formatMonth(row.period, { style: "long", withYear: true })}
             </p>
             <p className="text-xs text-muted-foreground">

@@ -71,7 +71,7 @@ export function SwitchUnitTypeButton({
       </ReadOnlyGuard>
 
       <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogContent className="border-primary/30 bg-[#141414]">
+        <AlertDialogContent className="border-primary/30 bg-card">
           <AlertDialogHeader className="text-start sm:text-start">
             <AlertDialogTitle className="font-display uppercase tracking-[0.12em]">
               {t("units.switchTitle", { name: unit.name, type: target })}
@@ -100,7 +100,7 @@ export function SwitchUnitTypeButton({
       </AlertDialog>
 
       <AlertDialog open={result !== null} onOpenChange={(next) => !next && setResult(null)}>
-        <AlertDialogContent className="border-primary/30 bg-[#141414]">
+        <AlertDialogContent className="border-primary/30 bg-card">
           <AlertDialogHeader className="text-start sm:text-start">
             <AlertDialogTitle className="font-display uppercase tracking-[0.12em]">
               {t("units.history.title")}

@@ -75,7 +75,7 @@ export function PriceHistory({ pricing }: { pricing: AdminPricing }) {
                     </span>
                   )}
                   {inForce.has(change.id) && (
-                    <span className={cn(TAG, "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]")}>
+                    <span className={cn(TAG, "border-lagoon/40 bg-lagoon/10 text-lagoon")}>
                       {t("pricing.history.current")}
                     </span>
                   )}

@@ -42,16 +42,75 @@
   --color-sun: var(--sun);
   --color-clay: var(--clay);
   --color-lagoon: var(--lagoon);
+  --color-rose: var(--rose);
+  --color-accent-gold: var(--accent);
+  --color-accent-lagoon: var(--accent-lagoon);
+  --color-accent-rose: var(--accent-rose);
   --font-display: "Cormorant Garamond", "Cinzel", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
-:root,
+/*
+ * The whole product — public website and every signed-in panel — uses one light theme: the riad
+ * courtyard palette of the homepage. A `dark` class on any element brings the dark palette back
+ * for that element and its children (see the footer and the sign-in artwork panel).
+ */
+:root {
+  color-scheme: light;
+  --radius: 12px;
+  --background: #fdf8ef;
+  --foreground: #2c2119;
+  --card: #ffffff;
+  --card-foreground: #2c2119;
+  --popover: #ffffff;
+  --popover-foreground: #2c2119;
+  --primary: #8a5f0c;
+  --primary-foreground: #ffffff;
+  --primary-hover: #74500a;
+  --secondary: #f8edd9;
+  --secondary-foreground: #2c2119;
+  --muted: #f6ecdb;
+  --muted-foreground: #6b5d4d;
+  --accent: #fbeed2;
+  --accent-foreground: #74500a;
+  --accent-lagoon: #e3f0ea;
+  --accent-rose: #fae1d3;
+  --destructive: #b3203f;
+  --destructive-foreground: #ffffff;
+  --success: #1b6f66;
+  --success-foreground: #ffffff;
+  --warning: #8a5f0c;
+  --warning-foreground: #ffffff;
+  --border: rgba(138, 95, 12, 0.2);
+  --input: rgba(138, 95, 12, 0.32);
+  --ring: #8a5f0c;
+  --sidebar: #f8f1e3;
+  --sidebar-foreground: #2c2119;
+  --sidebar-primary: #8a5f0c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fbeed2;
+  --sidebar-accent-foreground: #74500a;
+  --sidebar-border: rgba(138, 95, 12, 0.16);
+  --shadow-card: 0 14px 36px rgba(120, 80, 20, 0.1);
+  --shadow-glow: 0 0 32px rgba(243, 182, 63, 0.25);
+  --shadow-lift: 0 14px 36px rgba(120, 80, 20, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 1px rgba(138, 95, 12, 0.12);
+  --sun: #f3b63f;
+  --clay: #b8492e;
+  --lagoon: #1b6f66;
+  --rose: #b3203f;
+  --tint-gold: rgba(138, 95, 12, 0.06);
+  --tint-ruby: rgba(179, 32, 63, 0.05);
+  --tint-lagoon: rgba(27, 111, 102, 0.05);
+  --rule-gold: rgba(138, 95, 12, 0.45);
+  --gold-gradient: linear-gradient(135deg, #b8860b 0%, #8a5f0c 50%, #74500a 100%);
+  --ease-luxury: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
 .dark {
   color-scheme: dark;
-  --radius: 12px;
   --background: #0b0b0b;
   --foreground: #f8f9fa;
   --card: #141414;
@@ -67,6 +126,8 @@
   --muted-foreground: #989898;
   --accent: #1c1a14;
   --accent-foreground: #d4af37;
+  --accent-lagoon: #121a18;
+  --accent-rose: #191214;
   --destructive: #8b002b;
   --destructive-foreground: #f8f9fa;
   --success: #a2e8dd;
@@ -85,48 +146,17 @@
   --sidebar-border: rgba(212, 175, 55, 0.12);
   --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 175, 55, 0.1);
   --shadow-glow: 0 0 32px rgba(212, 175, 55, 0.18);
+  --shadow-lift: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(212, 175, 55, 0.18),
+    0 0 0 1px rgba(212, 175, 55, 0.12);
   --sun: #f0b23e;
   --clay: #e08a6b;
   --lagoon: #a2e8dd;
-  --ease-luxury: cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/*
- * Public website (homepage, sign-in, sign-up): a riad courtyard in morning light. The class sits on
- * <html> so menus and dialogs, which open outside the page, follow it too. The signed-in panels keep
- * the dark theme above, and a `dark` class on any element brings it back for that element.
- */
-html.theme-light {
-  color-scheme: light;
-  --background: #fdf8ef;
-  --foreground: #2c2119;
-  --card: #ffffff;
-  --card-foreground: #2c2119;
-  --popover: #ffffff;
-  --popover-foreground: #2c2119;
-  --primary: #8a5f0c;
-  --primary-foreground: #ffffff;
-  --primary-hover: #74500a;
-  --secondary: #f8edd9;
-  --secondary-foreground: #2c2119;
-  --muted: #f6ecdb;
-  --muted-foreground: #6b5d4d;
-  --accent: #fbeed2;
-  --accent-foreground: #74500a;
-  --destructive: #b3203f;
-  --destructive-foreground: #8b1136;
-  --success: #1b6f66;
-  --success-foreground: #ffffff;
-  --warning: #8a5f0c;
-  --warning-foreground: #ffffff;
-  --border: rgba(138, 95, 12, 0.2);
-  --input: rgba(138, 95, 12, 0.32);
-  --ring: #8a5f0c;
-  --sun: #f3b63f;
-  --clay: #b8492e;
-  --lagoon: #1b6f66;
-  --shadow-card: 0 14px 36px rgba(120, 80, 20, 0.1);
-  --shadow-glow: 0 0 32px rgba(243, 182, 63, 0.25);
+  --rose: #ff85a1;
+  --tint-gold: rgba(212, 175, 55, 0.06);
+  --tint-ruby: rgba(139, 0, 43, 0.035);
+  --tint-lagoon: rgba(162, 232, 221, 0.025);
+  --rule-gold: rgba(212, 175, 55, 0.75);
+  --gold-gradient: linear-gradient(135deg, #fff1be 0%, #d4af37 50%, #b89225 100%);
 }
 
 @keyframes reveal-up {
@@ -158,10 +188,10 @@ html.theme-light {
 @keyframes gold-skeleton-pulse {
   0%,
   100% {
-    background-color: rgba(20, 20, 20, 0.9);
+    background-color: var(--muted);
   }
   50% {
-    background-color: rgba(212, 175, 55, 0.08);
+    background-color: var(--accent);
   }
 }
 
@@ -198,8 +228,8 @@ html.theme-light {
 }
 
 @utility premium-card {
-  border: 1px solid rgba(212, 175, 55, 0.16);
-  background: #141414;
+  border: 1px solid var(--border);
+  background: var(--card);
   border-radius: 12px;
   box-shadow: var(--shadow-card);
   transition:
@@ -207,7 +237,7 @@ html.theme-light {
     border-color 0.4s var(--ease-luxury),
     box-shadow 0.4s var(--ease-luxury);
   &:hover {
-    border-color: rgba(212, 175, 55, 0.38);
+    border-color: color-mix(in srgb, var(--primary) 38%, transparent);
     box-shadow: var(--shadow-card), var(--shadow-glow);
     transform: translateY(-2px);
   }
@@ -215,18 +245,18 @@ html.theme-light {
 
 @utility luxury-canvas {
   position: relative;
-  background-color: #0b0b0b;
+  background-color: var(--background);
   background-image:
-    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(212, 175, 55, 0.08), transparent 75%),
-    radial-gradient(circle 800px at 100% 90%, rgba(139, 0, 43, 0.035), transparent 70%),
-    radial-gradient(circle 600px at 0% 40%, rgba(162, 232, 221, 0.025), transparent 70%);
+    radial-gradient(ellipse 90% 50% at 50% -10%, var(--tint-gold), transparent 75%),
+    radial-gradient(circle 800px at 100% 90%, var(--tint-ruby), transparent 70%),
+    radial-gradient(circle 600px at 0% 40%, var(--tint-lagoon), transparent 70%);
 }
 
 @utility texture-vein {
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 65%),
-    linear-gradient(to right, rgba(212, 175, 55, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 175, 55, 0.025) 1px, transparent 1px);
+    radial-gradient(circle at 50% 0%, var(--tint-gold) 0%, transparent 65%),
+    linear-gradient(to right, var(--tint-gold) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--tint-gold) 1px, transparent 1px);
   background-size:
     100% 100%,
     72px 72px,
@@ -238,22 +268,22 @@ html.theme-light {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(212, 175, 55, 0.35) 30%,
-    rgba(212, 175, 55, 0.75) 50%,
-    rgba(212, 175, 55, 0.35) 70%,
+    color-mix(in srgb, var(--rule-gold) 45%, transparent) 30%,
+    var(--rule-gold) 50%,
+    color-mix(in srgb, var(--rule-gold) 45%, transparent) 70%,
     transparent 100%
   );
 }
 
 @utility gold-gradient-text {
-  background: linear-gradient(135deg, #fff1be 0%, #d4af37 50%, #b89225 100%);
+  background: var(--gold-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 @utility gold-skeleton {
   animation: gold-skeleton-pulse 2s infinite ease-in-out;
-  border: 1px solid rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--border);
   border-radius: 8px;
 }
 
@@ -323,11 +353,7 @@ html.theme-light {
     font-size: 15px;
     font-weight: 400;
     line-height: 1.6;
-    background-image: radial-gradient(
-      ellipse 80% 50% at 50% -20%,
-      rgba(212, 175, 55, 0.06),
-      transparent 70%
-    );
+    background-image: radial-gradient(ellipse 80% 50% at 50% -20%, var(--tint-gold), transparent 70%);
   }
   body::before {
     content: "";
@@ -358,7 +384,7 @@ html.theme-light {
   }
   ::selection {
     background: var(--primary);
-    color: #0b0b0b;
+    color: var(--primary-foreground);
   }
 
   /* Tabular numbers for all stat figures */
@@ -404,16 +430,16 @@ html.lenis body {
 /* Wordmark outlined serif text */
 .text-outline-gold {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(212, 175, 55, 0.4);
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--primary) 40%, transparent);
   transition:
     color 0.6s var(--ease-luxury),
     -webkit-text-stroke 0.6s var(--ease-luxury),
     text-shadow 0.6s var(--ease-luxury);
 }
 .text-outline-gold:hover {
-  color: #d4af37;
-  -webkit-text-stroke: 1.5px #d4af37;
-  text-shadow: 0 0 50px rgba(212, 175, 55, 0.4);
+  color: var(--primary);
+  -webkit-text-stroke: 1.5px var(--primary);
+  text-shadow: 0 0 50px color-mix(in srgb, var(--primary) 40%, transparent);
 }
 
 /* Nav link hover underline */
@@ -428,7 +454,7 @@ html.lenis body {
   left: 0;
   width: 100%;
   height: 1px;
-  background-color: #d4af37;
+  background-color: var(--primary);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s var(--ease-luxury);
@@ -459,12 +485,10 @@ html.lenis body {
 [data-sonner-toast] {
   position: relative !important;
   overflow: hidden !important;
-  border: 1px solid rgba(212, 175, 55, 0.25) !important;
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent) !important;
   background: var(--card) !important;
   color: var(--card-foreground) !important;
-  box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.8),
-    0 0 20px rgba(212, 175, 55, 0.08) !important;
+  box-shadow: var(--shadow-card) !important;
   backdrop-filter: blur(16px) !important;
 }
 
@@ -474,7 +498,7 @@ html.lenis body {
   bottom: 0;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, #d4af37, #fff1be);
+  background: var(--gold-gradient);
   animation: toast-progress-anim 4s linear forwards;
 }
 
@@ -552,7 +576,7 @@ html[data-pwa-splash] body::after {
   position: fixed;
   inset: 0;
   z-index: 49;
-  background: #0b0b0b;
+  background: var(--background);
   animation: pwa-splash-cover-lift 0.01s linear 6s forwards;
 }
 
@@ -677,11 +701,8 @@ html[data-pwa-splash] body::after {
     box-shadow 0.3s var(--ease-luxury);
   &:hover {
     transform: translateY(-2px);
-    border-color: rgba(212, 175, 55, 0.45);
-    box-shadow:
-      0 14px 36px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(212, 175, 55, 0.18),
-      0 0 0 1px rgba(212, 175, 55, 0.12);
+    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    box-shadow: var(--shadow-lift);
   }
 }
 
@@ -689,7 +710,7 @@ html[data-pwa-splash] body::after {
 @utility hover-row {
   transition: background-color 0.2s var(--ease-luxury);
   &:hover {
-    background-color: rgba(212, 175, 55, 0.045);
+    background-color: var(--tint-gold);
   }
   & .row-chevron {
     opacity: 0;
@@ -789,12 +810,17 @@ html[data-pwa-splash] body::after {
 @utility shimmer-gold {
   position: relative;
   overflow: hidden;
-  background-color: rgba(20, 20, 20, 0.9);
+  background-color: var(--muted);
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--primary) 12%, transparent),
+      transparent
+    );
     transform: translateX(-150%);
     animation: shimmer-sweep 1.6s ease-in-out infinite;
   }
@@ -802,10 +828,10 @@ html[data-pwa-splash] body::after {
 
 /* Muted ruby hatch for maintenance blocks */
 @utility hatch-ruby {
-  background-color: rgba(139, 0, 43, 0.12);
+  background-color: color-mix(in srgb, var(--destructive) 12%, transparent);
   background-image: repeating-linear-gradient(
     135deg,
-    rgba(255, 133, 161, 0.18) 0 2px,
+    color-mix(in srgb, var(--rose) 22%, transparent) 0 2px,
     transparent 2px 8px
   );
 }
@@ -857,8 +883,8 @@ html[data-pwa-splash] body::after {
   }
   30% {
     box-shadow:
-      0 0 0 2px rgba(255, 133, 161, 0.9),
-      0 0 18px rgba(139, 0, 43, 0.7);
+      0 0 0 2px color-mix(in srgb, var(--rose) 90%, transparent),
+      0 0 18px color-mix(in srgb, var(--destructive) 70%, transparent);
   }
 }
 .cal-conflict {
@@ -887,14 +913,14 @@ html[data-pwa-splash] body::after {
   height: 6px;
   margin-top: -3px;
   border-radius: 9999px;
-  background: #d4af37;
-  box-shadow: 0 0 8px rgba(212, 175, 55, 0.9);
+  background: var(--primary);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 90%, transparent);
   animation: sync-travel 2.4s linear infinite;
 }
 .sync-dot-back {
   animation-direction: reverse;
-  background: #a2e8dd;
-  box-shadow: 0 0 8px rgba(162, 232, 221, 0.8);
+  background: var(--lagoon);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--lagoon) 80%, transparent);
 }
 
 /* Photo drop zone: a dashed gold border that marches while files are dragged over (and on hover) */
@@ -909,10 +935,10 @@ html[data-pwa-splash] body::after {
 }
 .dash-march {
   background:
-    linear-gradient(90deg, rgba(212, 175, 55, 0.55) 50%, transparent 0) 0 0 / 16px 1px repeat-x,
-    linear-gradient(90deg, rgba(212, 175, 55, 0.55) 50%, transparent 0) 0 100% / 16px 1px repeat-x,
-    linear-gradient(0deg, rgba(212, 175, 55, 0.55) 50%, transparent 0) 0 0 / 1px 16px repeat-y,
-    linear-gradient(0deg, rgba(212, 175, 55, 0.55) 50%, transparent 0) 100% 0 / 1px 16px repeat-y;
+    linear-gradient(90deg, color-mix(in srgb, var(--primary) 55%, transparent) 50%, transparent 0) 0 0 / 16px 1px repeat-x,
+    linear-gradient(90deg, color-mix(in srgb, var(--primary) 55%, transparent) 50%, transparent 0) 0 100% / 16px 1px repeat-x,
+    linear-gradient(0deg, color-mix(in srgb, var(--primary) 55%, transparent) 50%, transparent 0) 0 0 / 1px 16px repeat-y,
+    linear-gradient(0deg, color-mix(in srgb, var(--primary) 55%, transparent) 50%, transparent 0) 100% 0 / 1px 16px repeat-y;
 }
 .dash-march:hover,
 .dash-march[data-over="true"] {

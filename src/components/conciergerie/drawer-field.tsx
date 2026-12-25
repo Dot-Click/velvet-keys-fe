@@ -3,7 +3,7 @@ import { AlertCircle } from "lucide-react";
 
 /** Input styling used by the Conciergerie drawers. */
 export const drawerInputClassName =
-  "h-11 border-border/80 bg-[#161616] text-xs aria-[invalid=true]:border-destructive";
+  "h-11 border-border/80 bg-muted text-xs aria-[invalid=true]:border-destructive";
 
 /** Hides the browser's number stepper, which crowds narrow % fields with a trailing unit. */
 export const noSpinnerClassName =

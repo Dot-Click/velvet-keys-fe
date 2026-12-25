@@ -17,9 +17,9 @@ export const UTILITY_ICON: Record<UtilityType, LucideIcon> = {
 };
 
 const STATUS_STYLE: Record<ExpenseStatus, string> = {
-  paid: "border-[#A2E8DD]/40 text-[#A2E8DD]",
+  paid: "border-lagoon/40 text-lagoon",
   due: "border-primary/40 text-primary",
-  overdue: "border-[#FF85A1]/40 text-[#FF85A1]",
+  overdue: "border-rose/40 text-rose",
 };
 
 /** Paid, due or overdue as a small pill. */
@@ -45,8 +45,8 @@ export function UtilityCard({ row }: { row: UtilityRow }) {
   return (
     <article
       className={cn(
-        "hover-lift relative flex h-full flex-col gap-3 rounded-2xl border bg-[#141414] p-4",
-        overdue ? "border-[#FF85A1]/35 border-s-[3px] border-s-[#FF85A1]" : "border-border/70",
+        "hover-lift relative flex h-full flex-col gap-3 rounded-2xl border bg-card p-4",
+        overdue ? "border-rose/35 border-s-[3px] border-s-rose" : "border-border/70",
       )}
     >
       <div className="flex items-center gap-3">
@@ -58,7 +58,7 @@ export function UtilityCard({ row }: { row: UtilityRow }) {
             variant="thumb"
             className="size-11 rounded-lg"
           />
-          <span className="absolute -bottom-1.5 -end-1.5 grid size-6 place-items-center rounded-full border border-primary/40 bg-[#17150F] text-primary">
+          <span className="absolute -bottom-1.5 -end-1.5 grid size-6 place-items-center rounded-full border border-primary/40 bg-accent-gold text-primary">
             <Icon className="size-3.5" aria-hidden="true" />
           </span>
         </span>
@@ -71,10 +71,10 @@ export function UtilityCard({ row }: { row: UtilityRow }) {
       </div>
       <div className="mt-auto flex items-end justify-between gap-3 border-t border-border/50 pt-3">
         <div>
-          <p dir="ltr" className="figure-serif text-xl leading-tight text-[#F8F9FA] rtl:text-right">
+          <p dir="ltr" className="figure-serif text-xl leading-tight text-foreground rtl:text-right">
             {formatMoney(row.lastBillAmountMinor, LEDGER_CURRENCY)}
           </p>
-          <p className={cn("text-[0.7rem]", overdue ? "text-[#FF85A1]" : "text-muted-foreground")}>
+          <p className={cn("text-[0.7rem]", overdue ? "text-rose" : "text-muted-foreground")}>
             {row.status === "paid"
               ? t("expenses.paidOnDate", { date: formatDate(row.lastBillDate) })
               : row.dueDate
@@ -102,7 +102,7 @@ export function CategoryBreakdown({ kpis }: { kpis: OwnerExpenseKpis }) {
   const { t } = useTranslation("conciergerie");
   return (
     <section aria-label={t("expenses.breakdownTitle")} className="space-y-3">
-      <h2 className="font-serif text-xl tracking-normal text-[#F8F9FA]">
+      <h2 className="font-serif text-xl tracking-normal text-foreground">
         {t("expenses.breakdownTitle")}
       </h2>
       <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -111,12 +111,12 @@ export function CategoryBreakdown({ kpis }: { kpis: OwnerExpenseKpis }) {
           return (
             <li
               key={key}
-              className="space-y-2 rounded-2xl border border-border/70 bg-[#141414] p-4"
+              className="space-y-2 rounded-2xl border border-border/70 bg-card p-4"
             >
               <p className="text-[0.7rem] text-muted-foreground">{t(label)}</p>
               <p
                 dir="ltr"
-                className="figure-serif text-xl leading-tight text-[#F8F9FA] rtl:text-right"
+                className="figure-serif text-xl leading-tight text-foreground rtl:text-right"
               >
                 {formatMoney(kpis[key], LEDGER_CURRENCY)}
               </p>

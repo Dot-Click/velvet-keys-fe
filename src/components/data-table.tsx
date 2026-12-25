@@ -76,12 +76,12 @@ export function DataTable<T>({
       {/* Desktop and tablet */}
       <div
         className={cn(
-          "relative hidden overflow-x-auto rounded-xl border border-border/70 bg-[#121212] md:block",
+          "relative hidden overflow-x-auto rounded-xl border border-border/70 bg-muted md:block",
           scrollClassName && cn("overflow-y-auto", scrollClassName),
         )}
       >
         <table className="w-full text-sm" aria-label={label}>
-          <thead className={cn(scrollClassName && "sticky top-0 z-20 bg-[#121212]")}>
+          <thead className={cn(scrollClassName && "sticky top-0 z-20 bg-muted")}>
             <tr className="border-b border-border/70 text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">
               {columns.map((column) => (
                 <th
@@ -200,7 +200,7 @@ export function DataTable<T>({
                 tabIndex={clickable ? 0 : undefined}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
                 className={cn(
-                  "hover-row rounded-xl border border-border/70 bg-[#121212] p-3.5",
+                  "hover-row rounded-xl border border-border/70 bg-muted p-3.5",
                   rowClassName?.(row),
                 )}
               >

@@ -92,7 +92,7 @@ function TicketView({ ticket }: { ticket: WorkerTicketDetail }) {
 
       <StatusActions ticket={ticket} />
 
-      <section className="space-y-4 rounded-2xl border border-border/80 bg-[#141414] p-5">
+      <section className="space-y-4 rounded-2xl border border-border/80 bg-card p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <p className="flex items-start gap-2 text-sm text-foreground">
             <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
@@ -172,7 +172,7 @@ function StatusActions({ ticket }: { ticket: WorkerTicketDetail }) {
 
   if (resolving) {
     return (
-      <section className="space-y-3 rounded-2xl border border-primary/40 bg-[#141414] p-5">
+      <section className="space-y-3 rounded-2xl border border-primary/40 bg-card p-5">
         <label htmlFor="resolve-note" className="text-label-caps text-primary">
           {t("detail.resolveNoteLabel")}
         </label>
@@ -294,7 +294,7 @@ function Photos({ ticket }: { ticket: WorkerTicketDetail }) {
             return (
               <li
                 key={photo.fileId}
-                className="group relative overflow-hidden rounded-xl border border-border/80 bg-[#111111]"
+                className="group relative overflow-hidden rounded-xl border border-border/80 bg-muted"
               >
                 {photo.url && isVideoMedia(photo) ? (
                   <TicketPhotoImage
@@ -317,7 +317,7 @@ function Photos({ ticket }: { ticket: WorkerTicketDetail }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t("detail.download", { index: index + 1 })}
-                    className="absolute bottom-2 end-2 grid size-9 place-items-center rounded-full border border-border/80 bg-[#0B0B0B]/85 text-foreground hover:text-primary"
+                    className="absolute bottom-2 end-2 grid size-9 place-items-center rounded-full border border-border/80 bg-background/85 text-foreground hover:text-primary"
                   >
                     <Download className="size-4" aria-hidden="true" />
                   </a>

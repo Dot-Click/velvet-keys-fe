@@ -56,7 +56,7 @@ function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className="flex items-center gap-0.5 rounded-lg border border-border/70 bg-[#121212] p-0.5"
+      className="flex items-center gap-0.5 rounded-lg border border-border/70 bg-muted p-0.5"
     >
       {options.map((option) => (
         <button
@@ -123,7 +123,7 @@ export function CalendarToolbar({
           <ChevronRight className="size-4 rtl-flip" />
         </Button>
       </div>
-      <p className="min-w-0 font-serif text-lg text-[#F8F9FA]" aria-live="polite">
+      <p className="min-w-0 font-serif text-lg text-foreground" aria-live="polite">
         {label}
       </p>
 
@@ -163,7 +163,7 @@ export function CalendarToolbar({
                 "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs transition-colors",
                 type === option
                   ? option === "LTR"
-                    ? "border-[#A2E8DD]/60 bg-[#A2E8DD]/10 text-[#A2E8DD]"
+                    ? "border-lagoon/60 bg-lagoon/10 text-lagoon"
                     : "border-primary/60 bg-primary/12 text-primary"
                   : "border-border/70 text-muted-foreground hover:text-foreground",
               )}
@@ -176,11 +176,11 @@ export function CalendarToolbar({
         <Select value={property} onValueChange={onPropertyChange}>
           <SelectTrigger
             aria-label={t("calendar.propertyFilter")}
-            className="h-8 min-w-0 flex-1 border-border/70 bg-[#121212] text-xs sm:w-48 sm:flex-none"
+            className="h-8 min-w-0 flex-1 border-border/70 bg-muted text-xs sm:w-48 sm:flex-none"
           >
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="border-border bg-[#141414] text-xs">
+          <SelectContent className="border-border bg-card text-xs">
             <SelectItem value="all">{t("calendar.allProperties")}</SelectItem>
             {properties.map((item) => (
               <SelectItem key={item.id} value={item.id}>
@@ -209,7 +209,7 @@ export function CalendarToolbar({
               <span className="hidden sm:inline">{t("calendar.legendButton")}</span>
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-72 border-border bg-[#141414] p-3 text-xs">
+          <PopoverContent align="end" className="w-72 border-border bg-card p-3 text-xs">
             <CalendarLegend />
           </PopoverContent>
         </Popover>
@@ -228,7 +228,7 @@ function CalendarLegend() {
   );
   return (
     <div className="space-y-2.5">
-      <p className="font-serif text-base text-[#F8F9FA]">{t("calendar.legendButton")}</p>
+      <p className="font-serif text-base text-foreground">{t("calendar.legendButton")}</p>
       <ul className="space-y-2">
         {item(
           <span className="h-3.5 w-9 rounded border border-primary/25 border-s-[3px] border-s-primary bg-primary/12" />,
@@ -242,32 +242,32 @@ function CalendarLegend() {
           </span>,
           t("calendar.legend.sources"),
         )}
-        {item(<span className="size-1.5 rounded-full bg-[#FF85A1]" />, t("calendar.unpaid"))}
+        {item(<span className="size-1.5 rounded-full bg-rose" />, t("calendar.unpaid"))}
         {item(
-          <span className="grid size-5 place-items-center rounded-full border border-[#A2E8DD]/60 text-[#A2E8DD]">
+          <span className="grid size-5 place-items-center rounded-full border border-lagoon/60 text-lagoon">
             <BrushCleaning className="size-3" />
           </span>,
           t("calendar.legend.housekeeping"),
         )}
         {item(
-          <span className="h-3.5 w-9 rounded border border-[#A2E8DD]/45 bg-[#A2E8DD]/10" />,
+          <span className="h-3.5 w-9 rounded border border-lagoon/45 bg-lagoon/10" />,
           t("calendar.legend.lease"),
         )}
         {item(
-          <span className="hatch-ruby grid h-3.5 w-9 place-items-center rounded border border-[#FF85A1]/25 text-[#FFB8C8]">
+          <span className="hatch-ruby grid h-3.5 w-9 place-items-center rounded border border-rose/25 text-rose">
             <Wrench className="size-2.5" />
           </span>,
           t("calendar.legend.block"),
         )}
         {item(
-          <span className="h-3.5 w-9 rounded border border-dashed border-[#A2E8DD]/40" />,
+          <span className="h-3.5 w-9 rounded border border-dashed border-lagoon/40" />,
           t("calendar.legend.available"),
         )}
         {item(
-          <span className="h-3.5 w-4 border-x border-[#A2E8DD]/60 bg-[#A2E8DD]/10" />,
+          <span className="h-3.5 w-4 border-x border-lagoon/60 bg-lagoon/10" />,
           t("calendar.legend.today"),
         )}
-        {item(<span className="h-3.5 w-4 bg-[#C8964A]/15" />, t("calendar.legend.weekend"))}
+        {item(<span className="h-3.5 w-4 bg-accent-gold/15" />, t("calendar.legend.weekend"))}
       </ul>
       <p className="border-t border-border/60 pt-2 text-[0.68rem] leading-relaxed text-muted-foreground">
         {t("calendar.legend.dragHint")}

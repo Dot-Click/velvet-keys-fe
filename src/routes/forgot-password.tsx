@@ -71,7 +71,7 @@ function ForgotPasswordPage() {
         <div className="space-y-8">
           <AuthHeading
             icon={
-              <div className="grid size-16 place-items-center rounded-full border border-primary/40 bg-primary/10 shadow-[0_0_32px_rgba(212,175,55,0.18)]">
+              <div className="grid size-16 place-items-center rounded-full border border-primary/40 bg-primary/10 shadow-[0_0_32px_rgba(243,182,63,0.18)]">
                 <MailCheck className="size-7 text-primary" />
               </div>
             }
@@ -79,7 +79,7 @@ function ForgotPasswordPage() {
             title={t("forgot.sentTitle")}
             description={t("forgot.sentBody", { email: receipt.email })}
           />
-          <p className="rounded-xl border border-border/60 bg-[#121212] p-4 text-xs leading-relaxed text-muted-foreground">
+          <p className="rounded-xl border border-border/60 bg-muted p-4 text-xs leading-relaxed text-muted-foreground">
             {t("forgot.spamHint")}
           </p>
 

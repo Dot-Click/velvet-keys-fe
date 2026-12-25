@@ -22,7 +22,7 @@ export function ChannelMark({
       aria-label={name}
       title={name}
       className={cn(
-        "inline-grid size-4 shrink-0 place-items-center rounded-[4px] bg-[#F8F9FA] font-sans text-[0.6rem] font-bold leading-none text-[#0B0B0B]",
+        "inline-grid size-4 shrink-0 place-items-center rounded-[4px] bg-foreground font-sans text-[0.6rem] font-bold leading-none text-background",
         platform === "airbnb" && "lowercase",
         className,
       )}
@@ -49,7 +49,7 @@ export function SyncedBadge({
           : undefined
       }
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-[#A2E8DD]/40 bg-[#A2E8DD]/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-[#A2E8DD]",
+        "inline-flex items-center gap-1.5 rounded-full border border-lagoon/40 bg-lagoon/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-lagoon",
         className,
       )}
     >
@@ -65,23 +65,23 @@ export function LiveSyncDot({ large = false, className }: { large?: boolean; cla
   const size = large ? "size-4" : "size-2.5";
   return (
     <span className={cn("relative inline-flex shrink-0", size, className)} aria-hidden="true">
-      <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#A2E8DD] opacity-60" />
-      <span className={cn("relative inline-flex rounded-full bg-[#A2E8DD]", size)} />
+      <span className="absolute inline-flex size-full animate-ping rounded-full bg-lagoon opacity-60" />
+      <span className={cn("relative inline-flex rounded-full bg-lagoon", size)} />
     </span>
   );
 }
 
 const STATUS_STYLES: Record<ChannelStatus, string> = {
-  connected: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+  connected: "border-lagoon/40 bg-lagoon/10 text-lagoon",
   pending: "border-primary/40 bg-primary/10 text-primary",
   error: "border-destructive/60 bg-destructive/20 text-destructive-foreground",
-  disconnected: "border-border/80 bg-[#161616] text-muted-foreground",
+  disconnected: "border-border/80 bg-muted text-muted-foreground",
 };
 
 const STATUS_DOTS: Record<ChannelStatus, string> = {
-  connected: "bg-[#A2E8DD]",
+  connected: "bg-lagoon",
   pending: "bg-primary",
-  error: "bg-[#FF85A1]",
+  error: "bg-rose",
   disconnected: "bg-muted-foreground/50",
 };
 

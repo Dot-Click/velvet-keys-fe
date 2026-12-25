@@ -41,7 +41,7 @@ export function TenantInvoiceDialog({
   const { t } = useTranslation("tenant");
   return (
     <Dialog open={Boolean(invoice)} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[92vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border-primary/30 bg-[#141414] sm:rounded-2xl">
+      <DialogContent className="max-h-[92vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border-primary/30 bg-card sm:rounded-2xl">
         {invoice && (
           <>
             <DialogHeader className="flex flex-col gap-3 pe-8 text-start rtl:ps-8 sm:flex-row sm:items-center sm:justify-between sm:text-start">

@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 import type { TicketStatus, WorkerTicket } from "@/types/ops";
 
 const STATUS_STYLE: Record<TicketStatus, string> = {
-  reported: "border-border bg-[#181818] text-muted-foreground",
+  reported: "border-border bg-secondary text-muted-foreground",
   assigned: "border-primary/40 bg-primary/10 text-primary",
-  in_progress: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+  in_progress: "border-lagoon/40 bg-lagoon/10 text-lagoon",
   resolved: "border-emerald-400/40 bg-emerald-400/10 text-emerald-300",
 };
 
@@ -57,8 +57,8 @@ export function WorkerTicketCard({ ticket }: { ticket: WorkerTicket }) {
       to="/worker/tickets/$ticketId"
       params={{ ticketId: ticket.id }}
       className={cn(
-        "group flex items-center gap-4 rounded-2xl border bg-[#141414] p-4 transition-colors hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:p-5",
-        critical ? "border-[#FF85A1]/35 border-s-[3px] border-s-[#FF85A1]" : "border-border/80",
+        "group flex items-center gap-4 rounded-2xl border bg-card p-4 transition-colors hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:p-5",
+        critical ? "border-rose/35 border-s-[3px] border-s-rose" : "border-border/80",
       )}
     >
       <div className="min-w-0 flex-1 space-y-2">

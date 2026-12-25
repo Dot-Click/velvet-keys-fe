@@ -319,7 +319,7 @@ export function TimelineGrid({
     <div
       ref={scrollRef}
       onScroll={onScroll}
-      className="cal-grid relative h-full overflow-auto overscroll-contain rounded-2xl border border-border/70 bg-[#101010] [--unit-col:168px] md:[--unit-col:260px]"
+      className="cal-grid relative h-full overflow-auto overscroll-contain rounded-2xl border border-border/70 bg-muted [--unit-col:168px] md:[--unit-col:260px]"
       style={{ "--cal-col": `${columnPx}px` } as React.CSSProperties}
     >
       <div
@@ -327,8 +327,8 @@ export function TimelineGrid({
         style={{ width: `calc(var(--unit-col) + ${count} * var(--cal-col))` }}
       >
         {/* Date header */}
-        <div className="sticky top-0 z-40 flex h-14 border-b border-border/70 bg-[#121212]/95 backdrop-blur">
-          <div className="sticky start-0 z-10 flex w-[var(--unit-col)] shrink-0 items-end border-e border-border/70 bg-[#121212] px-3 pb-2 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="sticky top-0 z-40 flex h-14 border-b border-border/70 bg-muted/95 backdrop-blur">
+          <div className="sticky start-0 z-10 flex w-[var(--unit-col)] shrink-0 items-end border-e border-border/70 bg-muted px-3 pb-2 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             {t("calendar.unitCount", { count: unitCount })}
           </div>
           {days.map((day, index) => {
@@ -342,12 +342,12 @@ export function TimelineGrid({
                 className={cn(
                   "relative flex w-[var(--cal-col)] shrink-0 scroll-ms-[calc(var(--unit-col)+var(--cal-col))] flex-col items-center justify-center gap-0.5 border-e border-border/40 text-center",
                   weekend && "bg-[#1A1612]",
-                  isToday && "bg-[#A2E8DD]/[0.06]",
+                  isToday && "bg-lagoon/[0.06]",
                 )}
               >
                 {isToday && (
                   <span
-                    className="absolute -top-px inset-x-1 h-[2px] rounded-b bg-[#A2E8DD]"
+                    className="absolute -top-px inset-x-1 h-[2px] rounded-b bg-lagoon"
                     aria-hidden="true"
                   />
                 )}
@@ -359,7 +359,7 @@ export function TimelineGrid({
                 <span
                   className={cn(
                     "text-sm font-medium tabular-nums",
-                    isToday ? "text-[#A2E8DD]" : "text-foreground",
+                    isToday ? "text-lagoon" : "text-foreground",
                   )}
                 >
                   {formatDateFields(day, { day: "numeric" })}
@@ -382,8 +382,8 @@ export function TimelineGrid({
                 aria-hidden="true"
                 className={cn(
                   "pointer-events-none absolute inset-y-0",
-                  weekend && "bg-[#C8964A]/[0.035]",
-                  isToday && "border-x border-[#A2E8DD]/45 bg-[#A2E8DD]/[0.03]",
+                  weekend && "bg-accent-gold/[0.035]",
+                  isToday && "border-x border-lagoon/45 bg-lagoon/[0.03]",
                 )}
                 style={{
                   insetInlineStart: `calc(var(--unit-col) + ${index} * var(--cal-col))`,
@@ -460,14 +460,14 @@ function GroupRow({
   const { t } = useTranslation("conciergerie");
   return (
     <div
-      className="absolute inset-x-0 flex items-center border-b border-border/60 bg-[#151515]"
+      className="absolute inset-x-0 flex items-center border-b border-border/60 bg-muted"
       style={{ top, height: GROUP_HEIGHT }}
     >
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={!collapsed}
-        className="group sticky start-0 flex h-full w-[min(100%,calc(var(--unit-col)+18rem))] items-center gap-2 bg-[#151515] px-3 text-start"
+        className="group sticky start-0 flex h-full w-[min(100%,calc(var(--unit-col)+18rem))] items-center gap-2 bg-muted px-3 text-start"
       >
         <ChevronDown
           className={cn(
@@ -476,7 +476,7 @@ function GroupRow({
           )}
           aria-hidden="true"
         />
-        <span className="truncate font-serif text-[0.95rem] text-[#F8F9FA] group-hover:text-primary">
+        <span className="truncate font-serif text-[0.95rem] text-foreground group-hover:text-primary">
           {group.propertyName}
         </span>
         <span className="shrink-0 text-[0.68rem] text-muted-foreground">
@@ -495,9 +495,9 @@ function GroupRow({
 function UnitCell({ row, propertyName }: { row: CalendarUnit; propertyName: string }) {
   const { t } = useTranslation("conciergerie");
   return (
-    <div className="group sticky start-0 z-[35] flex w-[var(--unit-col)] shrink-0 items-center gap-2.5 border-e border-border/70 bg-[#111111] px-3">
+    <div className="group sticky start-0 z-[35] flex w-[var(--unit-col)] shrink-0 items-center gap-2.5 border-e border-border/70 bg-muted px-3">
       <div className="min-w-0 flex-1">
-        <p className="truncate font-serif text-[0.92rem] leading-tight text-[#F8F9FA]">
+        <p className="truncate font-serif text-[0.92rem] leading-tight text-foreground">
           {row.unitName}
         </p>
         <p className="truncate text-[0.65rem] text-muted-foreground">{propertyName}</p>

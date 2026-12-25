@@ -30,7 +30,7 @@ export function TenantPage({
     >
       <header className="space-y-2">
         <p className="text-label-caps text-primary">{eyebrow}</p>
-        <h1 className="font-display text-3xl uppercase tracking-[0.08em] text-[#F8F9FA] sm:text-4xl">
+        <h1 className="font-display text-3xl uppercase tracking-[0.08em] text-foreground sm:text-4xl">
           {title}
         </h1>
         {subtitle && (

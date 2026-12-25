@@ -47,8 +47,8 @@ const pwaPlugins = VitePWA({
     start_url: "/login",
     scope: "/",
     display: "standalone",
-    theme_color: "#0B0B0B",
-    background_color: "#0B0B0B",
+    theme_color: "#FDF8EF",
+    background_color: "#FDF8EF",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

@@ -155,7 +155,7 @@ export function UnitFormDrawer({ open, onClose, propertyId, unit }: UnitFormDraw
             id="unit-type"
             role="radiogroup"
             aria-label={t("forms.rentalType")}
-            className="grid grid-cols-2 gap-1 rounded-lg border border-border/70 bg-[#141414] p-1"
+            className="grid grid-cols-2 gap-1 rounded-lg border border-border/70 bg-card p-1"
           >
             {(["STR", "LTR"] as const).map((type) => {
               const active = draft.type === type;
@@ -172,7 +172,7 @@ export function UnitFormDrawer({ open, onClose, propertyId, unit }: UnitFormDraw
                     active
                       ? type === "STR"
                         ? "bg-primary/20 text-primary"
-                        : "bg-[#A2E8DD]/20 text-[#A2E8DD]"
+                        : "bg-lagoon/20 text-lagoon"
                       : "text-muted-foreground hover:text-foreground disabled:opacity-50",
                   )}
                 >

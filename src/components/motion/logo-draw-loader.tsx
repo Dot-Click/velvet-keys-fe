@@ -65,7 +65,7 @@ export function LogoDrawLoader({ onComplete, forceShow = false }: LogoDrawLoader
         initial={{ opacity: 1 }}
         exit={{ opacity: 0, scale: 0.98 }}
         transition={{ duration: 0.6, ease: LUXURY_EASE }}
-        className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0B0B] cursor-pointer selection:bg-transparent"
+        className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background cursor-pointer selection:bg-transparent"
         onClick={handleFinish}
         aria-label={t("brand.name")}
         role="dialog"
@@ -76,7 +76,7 @@ export function LogoDrawLoader({ onComplete, forceShow = false }: LogoDrawLoader
           initial={{ scale: 0.7, opacity: 0 }}
           animate={{ scale: [0.7, 1.3, 1.15], opacity: [0, 0.28, 0.2] }}
           transition={{ duration: 1.8, ease: LUXURY_EASE }}
-          className="absolute size-72 rounded-full bg-[#D4AF37] blur-3xl -z-10 pointer-events-none"
+          className="absolute size-72 rounded-full bg-primary blur-3xl -z-10 pointer-events-none"
         />
 
         <div className="relative flex flex-col items-center">
@@ -84,7 +84,7 @@ export function LogoDrawLoader({ onComplete, forceShow = false }: LogoDrawLoader
           <div className="relative flex items-center justify-center">
             {/* Ambient warm gold underglow directly behind the key */}
             <div
-              className="absolute inset-0 rounded-full bg-gradient-to-b from-[#D4AF37]/35 to-transparent blur-[14px] -z-10 pointer-events-none"
+              className="absolute inset-0 rounded-full bg-gradient-to-b from-primary/35 to-transparent blur-[14px] -z-10 pointer-events-none"
               aria-hidden="true"
             />
 
@@ -342,21 +342,21 @@ export function LogoDrawLoader({ onComplete, forceShow = false }: LogoDrawLoader
             className="mt-6 flex flex-col items-center select-none text-center"
           >
             <p
-              className="font-['Jost',sans-serif] font-light text-base sm:text-lg tracking-[0.28em] text-[#F8F9FA] uppercase leading-none"
+              className="font-['Jost',sans-serif] font-light text-base sm:text-lg tracking-[0.28em] text-foreground uppercase leading-none"
               style={{ letterSpacing: "0.28em" }}
             >
               VELVET KEYS
             </p>
 
             <div className="flex items-center gap-3 mt-2.5">
-              <div className="h-[1px] w-6 bg-gradient-to-r from-transparent to-[#D4AF37]/80" />
+              <div className="h-[1px] w-6 bg-gradient-to-r from-transparent to-primary/80" />
               <span
-                className="font-['Jost',sans-serif] font-normal text-[0.66rem] tracking-[0.32em] text-[#D4AF37] uppercase leading-none"
+                className="font-['Jost',sans-serif] font-normal text-[0.66rem] tracking-[0.32em] text-primary uppercase leading-none"
                 style={{ letterSpacing: i18n.dir() === "rtl" ? "normal" : "0.32em" }}
               >
                 {t("brand.tagline")}
               </span>
-              <div className="h-[1px] w-6 bg-gradient-to-l from-transparent to-[#D4AF37]/80" />
+              <div className="h-[1px] w-6 bg-gradient-to-l from-transparent to-primary/80" />
             </div>
           </motion.div>
 
@@ -368,7 +368,7 @@ export function LogoDrawLoader({ onComplete, forceShow = false }: LogoDrawLoader
             className="mt-7 w-28 h-[1.5px] bg-white/10 rounded-full overflow-hidden relative"
           >
             <motion.div
-              className="h-full bg-gradient-to-r from-[#D4AF37] via-[#FFF2B2] to-[#D4AF37] shadow-[0_0_10px_rgba(212,175,55,0.7)]"
+              className="h-full bg-gradient-to-r from-primary via-[#FFF2B2] to-primary shadow-[0_0_10px_rgba(212,175,55,0.7)]"
               initial={{ width: "0%" }}
               animate={{ width: "100%" }}
               transition={{ duration: 1.8, ease: "easeInOut" }}

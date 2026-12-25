@@ -117,10 +117,10 @@ function IssuerSettings({ profile }: { profile: IssuerProfile }) {
 
       <div className="space-y-1 border-b border-border/80 pb-6">
         <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-[#A2E8DD]" />
-          <p className="text-label-caps text-[#A2E8DD]">{t("issuer.badge")}</p>
+          <span className="size-2 rounded-full bg-lagoon" />
+          <p className="text-label-caps text-lagoon">{t("issuer.badge")}</p>
         </div>
-        <h1 className="font-display text-3xl uppercase tracking-[0.1em] text-[#F8F9FA] sm:text-4xl">
+        <h1 className="font-display text-3xl uppercase tracking-[0.1em] text-foreground sm:text-4xl">
           {t("issuer.title")}
         </h1>
         <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
@@ -132,7 +132,7 @@ function IssuerSettings({ profile }: { profile: IssuerProfile }) {
         <form
           onSubmit={submit}
           noValidate
-          className="space-y-5 rounded-2xl border border-primary/20 bg-[#141414] p-5 sm:p-6 lg:col-span-6"
+          className="space-y-5 rounded-2xl border border-primary/20 bg-card p-5 sm:p-6 lg:col-span-6"
         >
           <DrawerField
             id="issuer-name"
@@ -156,7 +156,7 @@ function IssuerSettings({ profile }: { profile: IssuerProfile }) {
               rows={3}
               placeholder={t("issuer.addressPlaceholder")}
               aria-invalid={Boolean(errors.address)}
-              className="border-border/80 bg-[#161616] text-xs aria-[invalid=true]:border-destructive"
+              className="border-border/80 bg-muted text-xs aria-[invalid=true]:border-destructive"
             />
           </DrawerField>
           <DrawerField
@@ -194,7 +194,7 @@ function IssuerSettings({ profile }: { profile: IssuerProfile }) {
             />
           </DrawerField>
 
-          <p className="flex items-start gap-2 rounded-lg border border-border/70 bg-[#161616] p-3 text-[0.7rem] leading-relaxed text-muted-foreground">
+          <p className="flex items-start gap-2 rounded-lg border border-border/70 bg-muted p-3 text-[0.7rem] leading-relaxed text-muted-foreground">
             <Info className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
             {t("issuer.appliesNote")}
           </p>
@@ -229,23 +229,23 @@ function IssuerSettings({ profile }: { profile: IssuerProfile }) {
           aria-label={t("issuer.previewLabel")}
         >
           <p className="text-label-caps text-primary">{t("issuer.previewLabel")}</p>
-          <div className="space-y-6 rounded-lg bg-[#F8F9FA] p-6 text-[#0B0B0B] shadow-2xl sm:p-8">
-            <div className="flex flex-col gap-6 border-b-2 border-[#D4AF37] pb-6 sm:flex-row sm:items-start sm:justify-between">
+          <div className="space-y-6 rounded-lg bg-foreground p-6 text-background shadow-2xl sm:p-8">
+            <div className="flex flex-col gap-6 border-b-2 border-primary pb-6 sm:flex-row sm:items-start sm:justify-between">
               <IssuerHeader issuer={preview} />
               <div className="shrink-0 space-y-1 sm:text-end">
                 <p className="text-label-caps text-[#8C6B14]">{t("invoiceDoc.title")}</p>
                 <p className="font-mono text-sm font-semibold">R-000000-001</p>
               </div>
             </div>
-            <div className="space-y-2 rounded-lg border border-[#D4AF37]/60 bg-[#D4AF37]/10 p-4 text-xs">
+            <div className="space-y-2 rounded-lg border border-primary/60 bg-primary/10 p-4 text-xs">
               <p className="font-semibold">{t("invoiceDoc.payBy")}</p>
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-                <dt className="text-[#0B0B0B]/60">{t("invoiceDoc.beneficiary")}</dt>
-                <dd className={preview.name ? "" : "text-[#0B0B0B]/30"}>
+                <dt className="text-background/60">{t("invoiceDoc.beneficiary")}</dt>
+                <dd className={preview.name ? "" : "text-background/30"}>
                   {preview.name || t("issuer.namePlaceholder")}
                 </dd>
-                <dt className="text-[#0B0B0B]/60">{t("invoiceDoc.rib")}</dt>
-                <dd className={preview.rib ? "font-mono" : "font-mono text-[#0B0B0B]/30"} dir="ltr">
+                <dt className="text-background/60">{t("invoiceDoc.rib")}</dt>
+                <dd className={preview.rib ? "font-mono" : "font-mono text-background/30"} dir="ltr">
                   {preview.rib ? formatRib(preview.rib) : "000 000 0000000000000000 00"}
                 </dd>
               </dl>

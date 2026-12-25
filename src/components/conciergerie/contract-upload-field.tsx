@@ -91,8 +91,8 @@ export function ContractUploadField({
   return (
     <div className="space-y-3">
       {value ? (
-        <div className="flex items-center gap-3 rounded-xl border border-[#A2E8DD]/40 bg-[#A2E8DD]/5 p-3">
-          <FileText className="size-8 shrink-0 text-[#A2E8DD]" aria-hidden="true" />
+        <div className="flex items-center gap-3 rounded-xl border border-lagoon/40 bg-lagoon/5 p-3">
+          <FileText className="size-8 shrink-0 text-lagoon" aria-hidden="true" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-foreground">{value.name}</p>
             <p className="text-[0.68rem] text-muted-foreground">
@@ -140,7 +140,7 @@ export function ContractUploadField({
               ? "border-primary bg-primary/10"
               : message
                 ? "border-destructive/60 bg-destructive/5"
-                : "border-border/80 bg-[#121212] hover:border-primary/50",
+                : "border-border/80 bg-muted hover:border-primary/50",
           )}
         >
           {uploading ? (

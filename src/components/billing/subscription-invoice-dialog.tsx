@@ -55,7 +55,7 @@ export function SubscriptionInvoiceDialog({
 
   return (
     <Dialog open={Boolean(invoiceId)} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[92vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border-primary/30 bg-[#141414] sm:rounded-2xl">
+      <DialogContent className="max-h-[92vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border-primary/30 bg-card sm:rounded-2xl">
         {invoiceId && (
           <>
             <DialogHeader className="flex flex-col gap-3 pe-8 text-start rtl:ps-8 sm:flex-row sm:items-center sm:justify-between sm:text-start">
@@ -138,7 +138,7 @@ function StatusTimeline({
       <ol className="relative space-y-3 border-s border-border/70 ps-5">
         {invoice.statusTimeline.map((step, index) => (
           <li key={`${step.step}-${index}`} className="relative space-y-0.5">
-            <span className="absolute -start-[1.4rem] top-1 size-2.5 rounded-full border-2 border-primary bg-[#141414]" />
+            <span className="absolute -start-[1.4rem] top-1 size-2.5 rounded-full border-2 border-primary bg-card" />
             <p className="text-sm text-foreground">{t(`invoiceTimelineStep.${step.step}`)}</p>
             <p className="text-[0.7rem] text-muted-foreground">{formatDate(step.at)}</p>
           </li>

@@ -93,7 +93,7 @@ function WorkersBody({ canWrite }: { canWrite: boolean }) {
 
   return (
     <div className="space-y-4">
-      <p className="rounded-xl border border-border/60 bg-[#121212] p-3 text-xs leading-relaxed text-muted-foreground">
+      <p className="rounded-xl border border-border/60 bg-muted p-3 text-xs leading-relaxed text-muted-foreground">
         {t("maintenance.workers.accessHint")}
       </p>
       {canWrite && !editing && (
@@ -196,7 +196,7 @@ function WorkerRow({
   }
 
   return (
-    <li className="space-y-2.5 rounded-xl border border-border/60 bg-[#121212] p-3">
+    <li className="space-y-2.5 rounded-xl border border-border/60 bg-muted p-3">
       <div className="flex items-center gap-3">
         <InitialsAvatar name={worker.name} size="sm" />
         <span className="min-w-0 flex-1">
@@ -415,7 +415,7 @@ function WorkerForm({ worker, onDone }: { worker: Worker | null; onDone: () => v
     <form
       onSubmit={submit}
       noValidate
-      className="space-y-4 rounded-xl border border-primary/30 bg-[#141414] p-4"
+      className="space-y-4 rounded-xl border border-primary/30 bg-card p-4"
     >
       <DrawerField
         id="worker-name"
@@ -486,7 +486,7 @@ function WorkerForm({ worker, onDone }: { worker: Worker | null; onDone: () => v
         </p>
       )}
       {canInvite && (
-        <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border/60 bg-[#121212] p-3">
+        <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border/60 bg-muted p-3">
           <Checkbox
             checked={sendInvite}
             onCheckedChange={(checked) => {

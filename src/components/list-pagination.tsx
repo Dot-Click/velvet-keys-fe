@@ -89,11 +89,11 @@ export function ListPagination<T>({
           <Select value={String(pageSize)} onValueChange={(value) => setPageSize(Number(value))}>
             <SelectTrigger
               aria-label={t("pagination.perPage")}
-              className="h-8 w-[4.5rem] border-border/80 bg-[#121212] text-xs"
+              className="h-8 w-[4.5rem] border-border/80 bg-muted text-xs"
             >
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="border-border bg-[#141414] text-xs">
+            <SelectContent className="border-border bg-card text-xs">
               {PAGE_SIZES.map((size) => (
                 <SelectItem key={size} value={String(size)}>
                   {size}

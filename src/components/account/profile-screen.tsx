@@ -80,8 +80,8 @@ function ProfileSection({
   children: ReactNode;
 }) {
   return (
-    <section className="space-y-5 rounded-2xl border border-border/80 bg-[#141414] p-6 shadow-xl sm:p-8">
-      <h2 className="flex items-center gap-2.5 font-serif text-xl text-[#F8F9FA]">
+    <section className="space-y-5 rounded-2xl border border-border/80 bg-card p-6 shadow-xl sm:p-8">
+      <h2 className="flex items-center gap-2.5 font-serif text-xl text-foreground">
         <span className="grid size-9 place-items-center rounded-full border border-primary/30 bg-primary/5 text-primary">
           {icon}
         </span>
@@ -156,7 +156,7 @@ function DetailsForm({ profile }: { profile: AuthProfile }) {
         <div className="space-y-2">
           <p className="text-label-caps text-muted-foreground">{t("auth:fields.email")}</p>
           <p
-            className="rounded-xl border border-border/60 bg-[#111111] px-4 py-3 text-sm text-muted-foreground"
+            className="rounded-xl border border-border/60 bg-muted px-4 py-3 text-sm text-muted-foreground"
             dir="ltr"
           >
             {profile.email}

@@ -104,7 +104,7 @@ function PropertyDetail({ property }: { property: PropertyDetailData }) {
           loading="eager"
           className="hover-zoom absolute inset-0 size-full"
         />
-        <span className="absolute inset-0 bg-[linear-gradient(to_top,#0E0E0E_0%,rgba(14,14,14,0.55)_45%,rgba(14,14,14,0.05)_100%)]" />
+        <span className="absolute inset-0 bg-[linear-gradient(to_top,#0E0E0E_0%,rgba(120,80,20,0.55)_45%,rgba(120,80,20,0.05)_100%)]" />
         <div className="absolute end-4 top-4 flex gap-2">
           <ReadOnlyGuard>
             <Button
@@ -130,7 +130,7 @@ function PropertyDetail({ property }: { property: PropertyDetailData }) {
         </div>
         <div className="absolute inset-x-5 bottom-5 flex flex-col gap-3 sm:inset-x-8 sm:bottom-7 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0 space-y-1.5">
-            <h1 className="truncate font-serif text-[2.25rem] leading-[1.05] tracking-[0.01em] text-[#F8F9FA] sm:text-[3.25rem]">
+            <h1 className="truncate font-serif text-[2.25rem] leading-[1.05] tracking-[0.01em] text-foreground sm:text-[3.25rem]">
               {property.name}
             </h1>
             <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -143,7 +143,7 @@ function PropertyDetail({ property }: { property: PropertyDetailData }) {
               <Link
                 to="/conciergerie/owners/$ownerId"
                 params={{ ownerId: property.ownerUserId }}
-                className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-border/70 bg-black/50 py-1 pe-4 ps-1 text-sm text-foreground backdrop-blur transition-colors hover:border-primary/50"
+                className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-border/70 bg-black/50 py-1 pe-4 ps-1 text-sm text-white backdrop-blur transition-colors hover:border-primary/50"
               >
                 <InitialsAvatar name={property.ownerName} size="sm" />
                 <span>
@@ -186,7 +186,7 @@ function PropertyDetail({ property }: { property: PropertyDetailData }) {
 
       <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-12">
         <section className="space-y-3 xl:col-span-8">
-          <h2 className="font-serif text-2xl tracking-normal text-[#F8F9FA]">
+          <h2 className="font-serif text-2xl tracking-normal text-foreground">
             {t("units.title", { count: units.length })}
           </h2>
           {units.length === 0 ? (
@@ -217,8 +217,8 @@ function PropertyDetail({ property }: { property: PropertyDetailData }) {
 
         {!solo && property.commissionPct !== null && (
           <aside className="space-y-4 xl:col-span-4">
-            <section className="space-y-3 rounded-2xl border border-primary/25 bg-[linear-gradient(160deg,rgba(212,175,55,0.08),transparent_60%),#141414] p-5">
-              <h2 className="font-serif text-lg tracking-normal text-[#F8F9FA]">
+            <section className="space-y-3 rounded-2xl border border-primary/25 bg-[linear-gradient(160deg,rgba(243,182,63,0.08),transparent_60%),var(--card)] p-5">
+              <h2 className="font-serif text-lg tracking-normal text-foreground">
                 {t("properties.commission")}
               </h2>
               <p className="figure-serif text-3xl text-primary" dir="ltr">

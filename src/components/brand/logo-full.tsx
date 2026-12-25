@@ -72,7 +72,7 @@ export function LogoFull({ size = "md", className, align = "center" }: LogoFullP
         {/* Tagline: ABSOLUTE CONTROL in Jost 400, small uppercase, gold, letter-spacing 0.3em, flanked by thin gold lines */}
         <div className="flex items-center gap-2.5 mt-2">
           <div
-            className={cn("h-[1px] bg-gradient-to-r from-transparent to-[#D4AF37]/80", conf.lineW)}
+            className={cn("h-[1px] bg-gradient-to-r from-transparent to-primary/80", conf.lineW)}
             aria-hidden="true"
           />
           <span
@@ -86,7 +86,7 @@ export function LogoFull({ size = "md", className, align = "center" }: LogoFullP
             {t("brand.tagline")}
           </span>
           <div
-            className={cn("h-[1px] bg-gradient-to-l from-transparent to-[#D4AF37]/80", conf.lineW)}
+            className={cn("h-[1px] bg-gradient-to-l from-transparent to-primary/80", conf.lineW)}
             aria-hidden="true"
           />
         </div>

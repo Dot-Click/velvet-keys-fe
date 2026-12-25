@@ -214,7 +214,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
           <span className="size-2 rounded-full bg-primary" />
           <p className="text-label-caps text-primary">{t("owner:reports.certifiedTelemetry")}</p>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+        <h1 className="font-display text-3xl sm:text-4xl uppercase tracking-[0.1em] text-foreground">
           {t("owner:reports.title")}
         </h1>
         <p className="text-xs text-muted-foreground">{t("owner:reports.subtitle")}</p>
@@ -224,7 +224,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
         {/* Left Column: Report Builder & Past Reports - 4 cols */}
         <div className="lg:col-span-4 space-y-8">
           {/* Builder Card */}
-          <div className="rounded-xl border border-primary/25 bg-[#141414] p-6 shadow-2xl space-y-5">
+          <div className="rounded-xl border border-primary/25 bg-card p-6 shadow-2xl space-y-5">
             <div className="border-b border-border/80 pb-3">
               <h2 className="font-display text-lg uppercase tracking-wider text-foreground">
                 {t("owner:reports.configTitle")}
@@ -251,10 +251,10 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
                 {t("owner:reports.selectUnits")}
               </label>
               <Select value={selectedProperty} onValueChange={setSelectedProperty}>
-                <SelectTrigger className="h-10 border-border/80 bg-[#161616] text-xs">
+                <SelectTrigger className="h-10 border-border/80 bg-muted text-xs">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="border-border bg-[#141414]">
+                <SelectContent className="border-border bg-card">
                   <SelectItem value="all" className="text-xs py-2 font-medium text-primary">
                     {t("owner:reports.fullPortfolio")}
                   </SelectItem>
@@ -279,7 +279,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
                   className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-all ${
                     reportType === "summary"
                       ? "border-primary bg-primary/15 text-primary"
-                      : "border-border/60 bg-[#161616] text-muted-foreground hover:text-foreground"
+                      : "border-border/60 bg-muted text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {t("owner:reports.executiveSummary")}
@@ -290,7 +290,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
                   className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-all ${
                     reportType === "detailed"
                       ? "border-primary bg-primary/15 text-primary"
-                      : "border-border/60 bg-[#161616] text-muted-foreground hover:text-foreground"
+                      : "border-border/60 bg-muted text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {t("owner:reports.detailedStatement")}
@@ -328,7 +328,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
             </div>
 
             {activeReportId && (
-              <div className="rounded-lg border border-primary/20 bg-[#161616] p-3 text-xs">
+              <div className="rounded-lg border border-primary/20 bg-muted p-3 text-xs">
                 {statusQuery.isPending ||
                 !statusQuery.data ||
                 statusQuery.data.status === "queued" ? (
@@ -365,7 +365,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
           </div>
 
           {/* Past Reports List */}
-          <div className="rounded-xl border border-primary/20 bg-[#141414] p-6 shadow-xl space-y-4">
+          <div className="rounded-xl border border-primary/20 bg-card p-6 shadow-xl space-y-4">
             <div className="border-b border-border/80 pb-3">
               <h3 className="font-display text-base uppercase tracking-wider text-foreground">
                 {t("owner:reports.pastTitle")}
@@ -398,12 +398,12 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
                 <div
                   key={report.id}
                   onClick={() => setActiveReportId(report.id)}
-                  className={`cursor-pointer rounded-lg border bg-[#161616] p-3 space-y-1.5 hover:border-primary/40 transition-colors ${
+                  className={`cursor-pointer rounded-lg border bg-muted p-3 space-y-1.5 hover:border-primary/40 transition-colors ${
                     activeReportId === report.id ? "border-primary/40" : "border-border/60"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-semibold text-[#F8F9FA] truncate">
+                    <p className="text-xs font-semibold text-foreground truncate">
                       {reportTitle(report)}
                     </p>
                     <span
@@ -438,7 +438,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
         </div>
 
         {/* Right Column: Live Branded Preview - 8 cols */}
-        <div className="lg:col-span-8 rounded-2xl border border-primary/30 bg-[#121212] p-8 sm:p-12 shadow-[0_24px_70px_rgba(0,0,0,0.85)] space-y-8">
+        <div className="lg:col-span-8 rounded-2xl border border-primary/30 bg-muted p-8 sm:p-12 shadow-[0_24px_70px_rgba(120,80,20,0.14)] space-y-8">
           {/* Statement Header with Velvet Keys Logo and Serif Headings */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-border/80 pb-6">
             <LogoHorizontal size="lg" subtitle={t("owner:reports.logoSubtitle")} />
@@ -459,7 +459,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
             <span className="text-label-caps text-primary">
               {t("owner:reports.statementBadge")}
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#F8F9FA] tracking-wide font-light">
+            <h2 className="font-serif text-3xl sm:text-4xl text-foreground tracking-wide font-light">
               {detailed ? t("owner:reports.detailedHeading") : t("owner:reports.summaryHeading")}
             </h2>
             <p className="text-xs text-muted-foreground leading-relaxed">
@@ -472,7 +472,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
 
           {/* Key figures: gross with its STR / LTR split, commission, operating costs, net */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 font-tabular">
-            <div className="rounded-xl border border-primary/20 bg-[#161616] p-4 space-y-2">
+            <div className="rounded-xl border border-primary/20 bg-muted p-4 space-y-2">
               <p className="text-label-caps text-muted-foreground">
                 {t("owner:overview.kpiGrossRevenue")}
               </p>
@@ -495,11 +495,11 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
             </div>
 
             {!solo && (
-              <div className="rounded-xl border border-border/80 bg-[#161616] p-4 space-y-1">
+              <div className="rounded-xl border border-border/80 bg-muted p-4 space-y-1">
                 <p className="text-label-caps text-muted-foreground">
                   {t("owner:overview.kpiCommission")}
                 </p>
-                <p className="font-serif text-2xl text-[#F8F9FA] font-semibold">
+                <p className="font-serif text-2xl text-foreground font-semibold">
                   {statement ? (
                     money(commissionMinor)
                   ) : (
@@ -515,11 +515,11 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
               </div>
             )}
 
-            <div className="rounded-xl border border-destructive/25 bg-[#161616] p-4 space-y-1">
+            <div className="rounded-xl border border-destructive/25 bg-muted p-4 space-y-1">
               <p className="text-label-caps text-destructive-foreground">
                 {t("owner:reports.operatingCosts")}
               </p>
-              <p className="font-serif text-2xl text-[#F8F9FA] font-semibold">
+              <p className="font-serif text-2xl text-foreground font-semibold">
                 {statement ? (
                   money(operatingCosts)
                 ) : (
@@ -531,9 +531,9 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
               </p>
             </div>
 
-            <div className="rounded-xl border border-primary/40 bg-[#161616] p-4 space-y-1">
+            <div className="rounded-xl border border-primary/40 bg-muted p-4 space-y-1">
               <p className="text-label-caps text-primary">{t("owner:overview.kpiNetProfit")}</p>
-              <p className="font-serif text-2xl text-[#A2E8DD] font-semibold">
+              <p className="font-serif text-2xl text-lagoon font-semibold">
                 {statement ? (
                   money(statement.netProfitMinor)
                 ) : (
@@ -548,13 +548,13 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
 
           {/* Property breakdown with the commission line per property and totals */}
           <div className="space-y-4">
-            <h3 className="font-serif text-xl text-[#F8F9FA] tracking-wide">
+            <h3 className="font-serif text-xl text-foreground tracking-wide">
               {t("owner:reports.breakdownTitle")}
             </h3>
 
-            <TableCards className="relative rounded-xl border border-border/80 overflow-x-auto bg-[#161616]">
+            <TableCards className="relative rounded-xl border border-border/80 overflow-x-auto bg-muted">
               <table className="w-full text-start text-xs font-mono">
-                <thead className="border-b border-border/80 bg-[#111111] text-[0.65rem] uppercase tracking-wider text-muted-foreground">
+                <thead className="border-b border-border/80 bg-muted text-[0.65rem] uppercase tracking-wider text-muted-foreground">
                   <tr>
                     <th className="py-3 px-4 font-sans font-medium text-start">
                       {t("owner:reports.colProperty")}
@@ -641,7 +641,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
                           </td>
                         )}
                         {detailed && (
-                          <td className="py-3 px-4 text-end text-[#A2E8DD] font-semibold whitespace-nowrap">
+                          <td className="py-3 px-4 text-end text-lagoon font-semibold whitespace-nowrap">
                             {property && property.unitCounts.str > 0
                               ? occupancy === null
                                 ? "…"
@@ -657,7 +657,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
                   })}
                 </tbody>
                 {statement && rowsInScope.length > 0 && (
-                  <tfoot className="border-t border-primary/30 bg-[#111111] font-semibold">
+                  <tfoot className="border-t border-primary/30 bg-muted font-semibold">
                     <tr>
                       <th scope="row" className="py-3 px-4 font-sans text-start text-foreground">
                         {t("owner:reports.total")}
@@ -681,7 +681,7 @@ function OwnerReportsContent({ properties }: { properties: Property[] }) {
                         </td>
                       )}
                       {detailed && (
-                        <td className="py-3 px-4 text-end text-[#A2E8DD] whitespace-nowrap">
+                        <td className="py-3 px-4 text-end text-lagoon whitespace-nowrap">
                           {totalStrOccupancy === null ? "…" : formatPercent(totalStrOccupancy)}
                         </td>
                       )}

@@ -13,7 +13,7 @@ export function AdminTable({ children, className }: { children: ReactNode; class
     <div
       ref={ref}
       className={cn(
-        "table-cards-frame relative overflow-x-auto rounded-lg border border-border/80 bg-[#121212]",
+        "table-cards-frame relative overflow-x-auto rounded-lg border border-border/80 bg-muted",
         className,
       )}
     >
@@ -27,7 +27,7 @@ export function Th({ className, ...props }: ThHTMLAttributes<HTMLTableCellElemen
     <th
       scope="col"
       className={cn(
-        "border-b border-border/80 bg-[#0F0F0F] px-2.5 py-2 text-start text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground",
+        "border-b border-border/80 bg-muted px-2.5 py-2 text-start text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground",
         className,
       )}
       {...props}

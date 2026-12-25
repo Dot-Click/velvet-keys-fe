@@ -14,14 +14,14 @@ export const TASK_META: Record<
   },
   check_out: {
     icon: LogOut,
-    chip: "border-[#E8C9A8]/30 bg-[#E8C9A8]/8 text-[#E8C9A8]",
-    text: "text-[#E8C9A8]",
+    chip: "border-primary/30 bg-accent-gold/8 text-primary",
+    text: "text-primary",
     motion: "icon-nudge",
   },
   housekeeping: {
     icon: BrushCleaning,
-    chip: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
-    text: "text-[#A2E8DD]",
+    chip: "border-lagoon/40 bg-lagoon/10 text-lagoon",
+    text: "text-lagoon",
     motion: "icon-wiggle",
   },
 };

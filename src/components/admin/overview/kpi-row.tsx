@@ -4,9 +4,9 @@ import { formatNumber } from "@/lib/currency";
 import type { CommandCenter } from "@/types/admin-overview";
 import { money, signedMoney, signedNumber } from "./format";
 
-const STR = "#D4AF37";
-const LTR = "#8F8F8F";
-const SYNC = "#A2E8DD";
+const STR = "var(--primary)";
+const LTR = "var(--muted-foreground)";
+const SYNC = "var(--lagoon)";
 
 /** STR / LTR / synced as a mini stacked bar with its own legend. */
 function UnitsBar({ str, ltr, synced }: { str: number; ltr: number; synced: number }) {
@@ -24,7 +24,7 @@ function UnitsBar({ str, ltr, synced }: { str: number; ltr: number; synced: numb
         dir="ltr"
         role="img"
         aria-label={t("kpi.unitsLabel", { str, ltr, synced })}
-        className="flex h-2 overflow-hidden rounded-full bg-[#1C1C1C]"
+        className="flex h-2 overflow-hidden rounded-full bg-secondary"
       >
         {parts.map((part) =>
           part.value > 0 ? (
@@ -77,7 +77,7 @@ function SlotsGauge({ used, total }: { used: number; total: number }) {
           cy="20"
           r={r}
           fill="none"
-          stroke="#D4AF37"
+          stroke="var(--primary)"
           strokeWidth="4"
           strokeLinecap="round"
           strokeDasharray={`${share * c} ${c}`}
@@ -148,7 +148,7 @@ export function KpiRow({ data }: { data: CommandCenter }) {
         }
         detail={
           data.outstanding.overdueCount > 0 ? (
-            <span className="text-[#FF85A1]">
+            <span className="text-rose">
               {t("kpi.overdueCount", {
                 count: data.outstanding.overdueCount,
                 amount: money(data.outstanding.overdueAmountMinor),

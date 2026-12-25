@@ -31,7 +31,7 @@ export function LuxuryImage({
   return (
     <div
       className={cn(
-        "relative overflow-hidden bg-[#0D0D0D] border border-border/60",
+        "relative overflow-hidden bg-sidebar border border-border/60",
         aspectRatio,
         rounded,
         className,
@@ -59,12 +59,12 @@ export function LuxuryImage({
 
       {/* Dark gradient overlay (Ebon Black 40–80%) so text stays legible and on-brand */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/70 to-[#0B0B0B]/40 transition-opacity duration-500"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/40 transition-opacity duration-500"
         style={{ opacity: overlayOpacity }}
       />
 
       {/* Subtle gold hairline frame on inner perimeter */}
-      <div className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-[#D4AF37]/15" />
+      <div className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-primary/15" />
     </div>
   );
 }

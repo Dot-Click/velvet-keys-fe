@@ -518,7 +518,7 @@ function ListContent({
         mobileTitle={(ticket) => <TicketTitleCell ticket={ticket} />}
         rowClassName={(ticket) =>
           ticket.urgency === "critical" && ticket.status !== "resolved"
-            ? "[&>td:first-child]:shadow-[inset_3px_0_0_#FF85A1] rtl:[&>td:first-child]:shadow-[inset_-3px_0_0_#FF85A1] border-s-[3px] border-s-[#FF85A1] md:border-s-0"
+            ? "[&>td:first-child]:shadow-[inset_3px_0_0_#FF85A1] rtl:[&>td:first-child]:shadow-[inset_-3px_0_0_#FF85A1] border-s-[3px] border-s-rose md:border-s-0"
             : undefined
         }
         empty={

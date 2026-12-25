@@ -63,7 +63,7 @@ export function PageHeader({
             })}
           </ol>
         </nav>
-        <h1 className="truncate font-serif tracking-[0.01em] text-[1.75rem] font-medium leading-[1.15] text-[#F8F9FA] sm:text-[2.5rem]">
+        <h1 className="truncate font-serif tracking-[0.01em] text-[1.75rem] font-medium leading-[1.15] text-foreground sm:text-[2.5rem]">
           {title}
         </h1>
         {description && <div className="truncate text-sm text-muted-foreground">{description}</div>}

@@ -79,7 +79,7 @@ export function OperationsSidebar({
       <aside
         data-collapsed={rail}
         className={cn(
-          "fixed inset-y-0 start-0 z-40 hidden flex-col border-e border-sidebar-border bg-[#0D0D0D]/95 backdrop-blur-xl transition-[width] duration-300 ease-out md:flex",
+          "fixed inset-y-0 start-0 z-40 hidden flex-col border-e border-sidebar-border bg-sidebar/95 backdrop-blur-xl transition-[width] duration-300 ease-out md:flex",
           rail ? "w-16" : "w-64",
         )}
       >
@@ -91,7 +91,7 @@ export function OperationsSidebar({
                 onClick={onToggle}
                 aria-label={t(collapsed ? "nav.expandSidebar" : "nav.collapseSidebar")}
                 aria-expanded={!collapsed}
-                className="absolute -end-3 top-[1.35rem] z-50 grid size-6 place-items-center rounded-full border border-sidebar-border bg-[#141414] text-muted-foreground shadow-lg transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                className="absolute -end-3 top-[1.35rem] z-50 grid size-6 place-items-center rounded-full border border-sidebar-border bg-card text-muted-foreground shadow-lg transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
               >
                 {collapsed ? (
                   <PanelLeftOpen className="size-3.5 rtl:rotate-180" aria-hidden />
@@ -124,8 +124,8 @@ export function OperationsSidebar({
           aria-label={t("nav.mainNavigation")}
         >
           {!rail && (
-            <p className="flex items-center gap-2 px-3 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-[#A2E8DD]/90">
-              <span className="size-1.5 rounded-full bg-[#A2E8DD]" aria-hidden="true" />
+            <p className="flex items-center gap-2 px-3 text-[0.62rem] font-medium uppercase tracking-[0.16em] text-lagoon/90">
+              <span className="size-1.5 rounded-full bg-lagoon" aria-hidden="true" />
               {roleBadge}
             </p>
           )}
@@ -193,15 +193,15 @@ function SidebarLink({
         "group relative flex h-10 items-center gap-3 rounded-lg text-[0.84rem] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
         rail ? "justify-center px-0" : "px-3",
         active
-          ? "bg-[#121A18] text-foreground"
-          : "text-muted-foreground hover:bg-[#161616] hover:text-foreground",
+          ? "bg-accent-lagoon text-foreground"
+          : "text-muted-foreground hover:bg-muted hover:text-foreground",
       )}
     >
       {active && (
         <motion.span
           layoutId="opsNavIndicator"
           aria-hidden="true"
-          className="absolute inset-y-2 start-0 w-[3px] rounded-e-full bg-[#A2E8DD] shadow-[0_0_12px_rgba(162,232,221,0.7)]"
+          className="absolute inset-y-2 start-0 w-[3px] rounded-e-full bg-lagoon shadow-[0_0_12px_rgba(27,111,102,0.7)]"
           transition={{ type: "spring", stiffness: 420, damping: 34 }}
         />
       )}
@@ -210,7 +210,7 @@ function SidebarLink({
           className={cn(
             "size-[1.05rem] shrink-0",
             ICON_MOTION[item.id] ?? "transition-transform duration-300 group-hover:scale-110",
-            active ? "text-[#A2E8DD]" : "text-muted-foreground group-hover:text-foreground",
+            active ? "text-lagoon" : "text-muted-foreground group-hover:text-foreground",
           )}
           aria-hidden="true"
         />
@@ -227,7 +227,7 @@ function SidebarLink({
             "rounded-full px-1.5 text-[0.62rem] font-semibold leading-[1.15rem] tabular-nums",
             badge?.tone === "gold"
               ? "bg-primary/15 text-primary"
-              : "bg-destructive/25 text-[#FF85A1]",
+              : "bg-destructive/25 text-rose",
           )}
         >
           {count}
@@ -241,7 +241,7 @@ function SidebarLink({
       <TooltipTrigger asChild>{link}</TooltipTrigger>
       <TooltipContent side="right">
         {label}
-        {count > 0 && <span className="ms-1.5 text-[#FF85A1] tabular-nums">{count}</span>}
+        {count > 0 && <span className="ms-1.5 text-rose tabular-nums">{count}</span>}
       </TooltipContent>
     </Tooltip>
   );
@@ -271,7 +271,7 @@ export function OperationsMobileNav({
   return (
     <>
       <nav
-        className="fixed inset-x-0 bottom-0 z-50 grid h-16 grid-cols-5 border-t border-sidebar-border bg-[#0D0D0D]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 grid h-16 grid-cols-5 border-t border-sidebar-border bg-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
         aria-label={t("nav.mobileNavigation")}
       >
         {tabs.map((item) => {
@@ -284,14 +284,14 @@ export function OperationsMobileNav({
               aria-current={active ? "page" : undefined}
               className={cn(
                 "relative flex flex-col items-center justify-center gap-1 text-[0.6rem] font-medium uppercase tracking-[0.08em]",
-                active ? "text-[#A2E8DD]" : "text-muted-foreground",
+                active ? "text-lagoon" : "text-muted-foreground",
               )}
             >
               {active && (
                 <motion.span
                   layoutId="opsMobileIndicator"
                   aria-hidden="true"
-                  className="absolute inset-x-5 top-0 h-[2px] rounded-b-full bg-[#A2E8DD]"
+                  className="absolute inset-x-5 top-0 h-[2px] rounded-b-full bg-lagoon"
                 />
               )}
               <span className="relative">
@@ -312,7 +312,7 @@ export function OperationsMobileNav({
           aria-haspopup="dialog"
           className={cn(
             "flex flex-col items-center justify-center gap-1 text-[0.6rem] font-medium uppercase tracking-[0.08em]",
-            moreActive ? "text-[#A2E8DD]" : "text-muted-foreground",
+            moreActive ? "text-lagoon" : "text-muted-foreground",
           )}
         >
           <Menu className="size-5" aria-hidden="true" />
@@ -323,7 +323,7 @@ export function OperationsMobileNav({
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent
           side="bottom"
-          className="max-h-[85vh] overflow-y-auto rounded-t-2xl border-sidebar-border bg-[#0D0D0D] px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-6"
+          className="max-h-[85vh] overflow-y-auto rounded-t-2xl border-sidebar-border bg-sidebar px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-6"
         >
           <SheetTitle className="font-serif text-xl tracking-normal text-foreground">
             {t("nav.more")}
@@ -346,8 +346,8 @@ export function OperationsMobileNav({
                         className={cn(
                           "relative flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center text-[0.62rem] font-medium uppercase tracking-[0.06em]",
                           isActive(item)
-                            ? "border-[#A2E8DD]/40 bg-[#121A18] text-[#A2E8DD]"
-                            : "border-border/60 bg-[#141414] text-muted-foreground",
+                            ? "border-lagoon/40 bg-accent-lagoon text-lagoon"
+                            : "border-border/60 bg-card text-muted-foreground",
                         )}
                       >
                         <item.icon className="size-5" aria-hidden="true" />

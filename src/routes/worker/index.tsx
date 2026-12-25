@@ -56,9 +56,9 @@ function Counters({ home }: { home: WorkerHome }) {
       {items.map((item) => (
         <div
           key={item.label}
-          className="rounded-2xl border border-border/80 bg-[#141414] px-3 py-4 text-center sm:px-5"
+          className="rounded-2xl border border-border/80 bg-card px-3 py-4 text-center sm:px-5"
         >
-          <dd className="font-serif text-3xl tabular-nums text-[#F8F9FA]">{item.value}</dd>
+          <dd className="font-serif text-3xl tabular-nums text-foreground">{item.value}</dd>
           <dt className="mt-1 text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground">
             {item.label}
           </dt>
@@ -109,7 +109,7 @@ function ManagerContact({ home }: { home: WorkerHome }) {
   return (
     <section
       aria-labelledby="manager-contact"
-      className="flex flex-col gap-4 rounded-2xl border border-border/80 bg-[#141414] p-5 sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col gap-4 rounded-2xl border border-border/80 bg-card p-5 sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="space-y-1">
         <h2 id="manager-contact" className="text-label-caps text-muted-foreground">

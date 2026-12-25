@@ -114,7 +114,7 @@ function PropertyGallery({
                 {t("owner:properties.portfolioDirectory")}
               </p>
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+            <h1 className="font-display text-3xl sm:text-4xl uppercase tracking-[0.1em] text-foreground">
               {t("owner:properties.title")}
             </h1>
             <p className="text-xs text-muted-foreground">{t("owner:properties.subtitle")}</p>
@@ -156,7 +156,7 @@ function PropertyGallery({
             <div
               key={row.property.id}
               onClick={() => onSelect(row.property.id)}
-              className="group cursor-pointer rounded-2xl border border-primary/20 bg-[#141414] overflow-hidden flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.7)] hover:border-primary/50 hover:-translate-y-1.5 transition-all duration-400"
+              className="group cursor-pointer rounded-2xl border border-primary/20 bg-card overflow-hidden flex flex-col justify-between shadow-[0_20px_50px_rgba(120,80,20,0.14)] hover:border-primary/50 hover:-translate-y-1.5 transition-all duration-400"
             >
               {/* Large Image (Chiaroscuro Interior) */}
               <div className="relative h-72 w-full overflow-hidden">
@@ -168,15 +168,15 @@ function PropertyGallery({
                   name={row.property.name}
                   className="size-full transition-transform duration-700 group-hover:scale-106"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-black/35 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-black/35 to-transparent" />
                 <div className="absolute top-4 start-4">
-                  <span className="rounded-full border border-primary/50 bg-[#0B0B0B]/80 px-3 py-1 text-[0.65rem] uppercase tracking-wider text-primary font-semibold backdrop-blur-md">
+                  <span className="rounded-full border border-primary/50 bg-background/80 px-3 py-1 text-[0.65rem] uppercase tracking-wider text-primary font-semibold backdrop-blur-md">
                     {unitMixLabel(row.property.unitCounts)}
                   </span>
                 </div>
                 <div className="absolute bottom-4 inset-x-4 flex items-end justify-between">
                   <div>
-                    <h2 className="font-serif text-2xl text-[#F8F9FA] group-hover:text-primary transition-colors">
+                    <h2 className="font-serif text-2xl text-foreground group-hover:text-primary transition-colors">
                       {row.property.name}
                     </h2>
                     <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
@@ -184,7 +184,7 @@ function PropertyGallery({
                       {row.property.address}, {row.property.city}
                     </p>
                   </div>
-                  <span className="rounded-full border border-border/80 bg-[#111111]/90 p-2 text-primary group-hover:bg-primary group-hover:text-[#0B0B0B] transition-colors">
+                  <span className="rounded-full border border-border/80 bg-muted/90 p-2 text-primary group-hover:bg-primary group-hover:text-background transition-colors">
                     <ChevronRight className="size-4 rtl-flip" />
                   </span>
                 </div>
@@ -197,7 +197,7 @@ function PropertyGallery({
                 </p>
 
                 <div className="grid grid-cols-3 gap-3 border-t border-border/60 pt-4 text-center font-tabular">
-                  <div className="rounded-lg border border-border/60 bg-[#161616] p-2.5">
+                  <div className="rounded-lg border border-border/60 bg-muted p-2.5">
                     <p className="text-[0.6rem] uppercase tracking-wider text-muted-foreground">
                       {t("owner:properties.monthly")}
                     </p>
@@ -205,7 +205,7 @@ function PropertyGallery({
                       {row.breakdown ? money(row.breakdown.grossRevenueMinor, true) : "…"}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-border/60 bg-[#161616] p-2.5">
+                  <div className="rounded-lg border border-border/60 bg-muted p-2.5">
                     <p className="text-[0.6rem] uppercase tracking-wider text-muted-foreground">
                       {t("owner:properties.adr")}
                     </p>
@@ -213,7 +213,7 @@ function PropertyGallery({
                       {row.strUnits > 0 ? money(row.adrMinor) : "—"}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-border/60 bg-[#161616] p-2.5">
+                  <div className="rounded-lg border border-border/60 bg-muted p-2.5">
                     <p className="text-[0.6rem] uppercase tracking-wider text-muted-foreground">
                       {t("owner:properties.occupancy")}
                     </p>
@@ -314,16 +314,16 @@ function PropertyDetailContent({
             name={property.name}
             className="size-full"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
           <div className="absolute inset-0 texture-vein opacity-50" />
 
           <div className="absolute bottom-8 inset-x-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-black/60 px-3.5 py-1 text-xs uppercase tracking-wider text-primary backdrop-blur-md">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-black/60 px-3.5 py-1 text-xs uppercase tracking-wider text-white backdrop-blur-md">
                 <Sparkles className="size-3" />
                 <span>{unitMixLabel(property.unitCounts)}</span>
               </div>
-              <h1 className="font-serif text-3xl sm:text-5xl text-[#F8F9FA] tracking-wide">
+              <h1 className="font-serif text-3xl sm:text-5xl text-foreground tracking-wide">
                 {property.name}
               </h1>
               <p className="text-sm text-muted-foreground flex items-center gap-1.5">
@@ -353,7 +353,7 @@ function PropertyDetailContent({
           {/* Left Column: Units List & Charts - 7 cols */}
           <div className="lg:col-span-7 space-y-8">
             {/* Units List */}
-            <div className="rounded-xl border border-primary/20 bg-[#141414] p-6 shadow-xl space-y-4">
+            <div className="rounded-xl border border-primary/20 bg-card p-6 shadow-xl space-y-4">
               <div className="flex items-center justify-between border-b border-border/80 pb-3">
                 <h3 className="font-display text-lg uppercase tracking-wider text-foreground">
                   {t("owner:properties.residentialUnits")}
@@ -375,7 +375,7 @@ function PropertyDetailContent({
                 return (
                   <div
                     key={unit.id}
-                    className="rounded-lg border border-border/60 bg-[#161616] p-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+                    className="rounded-lg border border-border/60 bg-muted p-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
                   >
                     <div className="flex items-center gap-4 min-w-0 md:flex-1">
                       <MediaImage
@@ -391,7 +391,7 @@ function PropertyDetailContent({
                           {/* Sans with lining numerals: the serif face draws a "1" like a capital "I" ("12" read "I2"). */}
                           <p
                             dir="auto"
-                            className="font-sans text-base font-medium text-[#F8F9FA] [font-variant-numeric:lining-nums] break-words"
+                            className="font-sans text-base font-medium text-foreground [font-variant-numeric:lining-nums] break-words"
                           >
                             {unit.name}
                           </p>
@@ -437,7 +437,7 @@ function PropertyDetailContent({
                             <p className="text-muted-foreground font-sans text-[0.65rem]">
                               {t("owner:properties.occupancy")}
                             </p>
-                            <p className="text-[#A2E8DD] font-semibold">
+                            <p className="text-lagoon font-semibold">
                               {occupancy === null ? "…" : formatPercent(occupancy)}
                             </p>
                           </div>
@@ -453,7 +453,7 @@ function PropertyDetailContent({
                           <RentStatusPill status={rentStatus} />
                         </div>
                       ) : (
-                        <span className="shrink-0 whitespace-nowrap rounded-full border border-border/80 bg-[#121212] px-2.5 py-0.5 text-[0.62rem] text-muted-foreground uppercase">
+                        <span className="shrink-0 whitespace-nowrap rounded-full border border-border/80 bg-muted px-2.5 py-0.5 text-[0.62rem] text-muted-foreground uppercase">
                           {t("common:status.vacant")}
                         </span>
                       )}
@@ -464,7 +464,7 @@ function PropertyDetailContent({
             </div>
 
             {/* Revenue Chart & Occupancy Trend (real /owner/properties/{id}/detail monthly trend) */}
-            <div className="rounded-xl border border-primary/20 bg-[#141414] p-6 shadow-xl space-y-4">
+            <div className="rounded-xl border border-primary/20 bg-card p-6 shadow-xl space-y-4">
               <div className="flex items-center justify-between border-b border-border/80 pb-3">
                 <div>
                   <p className="text-label-caps text-primary">
@@ -491,8 +491,8 @@ function PropertyDetailContent({
                   >
                     <defs>
                       <linearGradient id="propAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#D4AF37" stopOpacity={0.4} />
-                        <stop offset="95%" stopColor="#D4AF37" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.4} />
+                        <stop offset="95%" stopColor="var(--primary)" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
                     <XAxis dataKey="label" stroke="#666" tick={{ fontSize: 11 }} />
@@ -502,14 +502,14 @@ function PropertyDetailContent({
                           const d = payload[0]
                             ?.payload as PropertyFinancialDetail["monthlyTrend"][number];
                           return (
-                            <div className="rounded-lg border border-primary/40 bg-[#141414] p-2.5 text-xs font-mono shadow-xl space-y-1">
+                            <div className="rounded-lg border border-primary/40 bg-card p-2.5 text-xs font-mono shadow-xl space-y-1">
                               <p className="text-muted-foreground font-sans">
                                 {formatMonth(d.period, { withYear: true })}
                               </p>
                               <p className="text-primary">
                                 {t("owner:financials.revenue")}: {money(d.grossRevenueMinor)}
                               </p>
-                              <p className="text-[#A2E8DD]">
+                              <p className="text-lagoon">
                                 {t("owner:demand.occupancy")} {formatPercent(d.occupancyPct)}
                               </p>
                             </div>
@@ -521,7 +521,7 @@ function PropertyDetailContent({
                     <Area
                       type="monotone"
                       dataKey="grossRevenue"
-                      stroke="#D4AF37"
+                      stroke="var(--primary)"
                       strokeWidth={2}
                       fill="url(#propAreaGrad)"
                     />
@@ -534,7 +534,7 @@ function PropertyDetailContent({
           {/* Right Column: Recent Bookings & Open Repairs - 5 cols */}
           <div className="lg:col-span-5 space-y-8">
             {/* Recent Bookings */}
-            <div className="rounded-xl border border-primary/20 bg-[#141414] p-6 shadow-xl space-y-4">
+            <div className="rounded-xl border border-primary/20 bg-card p-6 shadow-xl space-y-4">
               <div className="flex items-center justify-between border-b border-border/80 pb-3">
                 <h3 className="font-display text-lg uppercase tracking-wider text-foreground">
                   {t("owner:properties.recentBookings")}
@@ -562,10 +562,10 @@ function PropertyDetailContent({
                 {recentBookings.map((b) => (
                   <div
                     key={b.id}
-                    className="rounded-lg border border-border/60 bg-[#161616] p-3.5 space-y-1.5"
+                    className="rounded-lg border border-border/60 bg-muted p-3.5 space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
-                      <p className="font-serif text-sm font-semibold text-[#F8F9FA]">
+                      <p className="font-serif text-sm font-semibold text-foreground">
                         {b.guest.name}
                       </p>
                       <span className="text-[0.62rem] uppercase font-mono px-2 py-0.5 rounded-full border border-primary/30 bg-primary/10 text-primary">
@@ -597,7 +597,7 @@ function PropertyDetailContent({
             />
 
             {/* This month's largest expense lines (real /owner/properties/{id}/detail topExpenses) */}
-            <div className="rounded-xl border border-primary/20 bg-[#141414] p-6 shadow-xl space-y-4">
+            <div className="rounded-xl border border-primary/20 bg-card p-6 shadow-xl space-y-4">
               <div className="flex items-center justify-between border-b border-border/80 pb-3">
                 <h3 className="font-display text-lg uppercase tracking-wider text-foreground">
                   {t("owner:properties.topExpenses", {
@@ -619,7 +619,7 @@ function PropertyDetailContent({
                 {financial.topExpenses.map((expense) => (
                   <div
                     key={expense.id}
-                    className="rounded-lg border border-border/60 bg-[#161616] p-3.5 space-y-1.5"
+                    className="rounded-lg border border-border/60 bg-muted p-3.5 space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
                       <p className="text-xs font-semibold text-foreground">{expense.description}</p>

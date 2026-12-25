@@ -14,8 +14,8 @@ export const URGENCY_META: Record<
 > = {
   low: {
     icon: Leaf,
-    pill: "border-[#A2E8DD]/35 bg-[#A2E8DD]/10 text-[#A2E8DD]",
-    tile: "border-[#A2E8DD]/60 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+    pill: "border-lagoon/35 bg-lagoon/10 text-lagoon",
+    tile: "border-lagoon/60 bg-lagoon/10 text-lagoon",
   },
   medium: {
     icon: Gauge,
@@ -24,8 +24,8 @@ export const URGENCY_META: Record<
   },
   critical: {
     icon: AlertTriangle,
-    pill: "border-[#FF85A1]/45 bg-destructive/20 text-[#FF85A1]",
-    tile: "border-[#FF85A1]/70 bg-destructive/20 text-[#FF85A1]",
+    pill: "border-rose/45 bg-destructive/20 text-rose",
+    tile: "border-rose/70 bg-destructive/20 text-rose",
   },
 };
 
@@ -94,7 +94,7 @@ export function TicketPhotoImage({
           className="pointer-events-none size-full object-cover"
         />
         <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-black/25">
-          <span className="grid size-10 place-items-center rounded-full bg-black/70 text-foreground">
+          <span className="grid size-10 place-items-center rounded-full bg-black/70 text-white">
             <Play className="size-5 fill-current" />
           </span>
         </span>
@@ -107,7 +107,7 @@ export function TicketPhotoImage({
         role="img"
         aria-label={t("maintenance.photoUnavailable")}
         title={t("maintenance.photoUnavailable")}
-        className={cn("grid place-items-center bg-[#121212] text-muted-foreground", className)}
+        className={cn("grid place-items-center bg-muted text-muted-foreground", className)}
       >
         <ImageOff className="size-5" aria-hidden="true" />
       </span>
@@ -144,8 +144,8 @@ export function TicketCard({ ticket, age }: { ticket: Ticket; age: string }) {
   return (
     <div
       className={cn(
-        "group hover-lift space-y-3 rounded-xl border bg-[#181818] p-3",
-        critical ? "border-[#FF85A1]/35 border-s-[3px] border-s-[#FF85A1]" : "border-border/60",
+        "group hover-lift space-y-3 rounded-xl border bg-secondary p-3",
+        critical ? "border-rose/35 border-s-[3px] border-s-rose" : "border-border/60",
       )}
     >
       <div className="space-y-1">
@@ -200,11 +200,11 @@ export function WorkerAvatars({ workers }: { workers: TicketWorker[] }) {
           key={worker.id}
           name={worker.name}
           size="sm"
-          className="size-6 text-[0.55rem] ring-2 ring-[#181818]"
+          className="size-6 text-[0.55rem] ring-2 ring-secondary"
         />
       ))}
       {extra > 0 && (
-        <span className="grid size-6 place-items-center rounded-full bg-[#2A2A2A] text-[0.55rem] text-muted-foreground ring-2 ring-[#181818]">
+        <span className="grid size-6 place-items-center rounded-full bg-[#2A2A2A] text-[0.55rem] text-muted-foreground ring-2 ring-secondary">
           +{extra}
         </span>
       )}

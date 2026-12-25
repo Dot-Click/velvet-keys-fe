@@ -6,9 +6,9 @@ const PILL =
   "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider";
 
 const STATE_STYLES: Record<ComputedLeaseStatus, string> = {
-  active: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+  active: "border-lagoon/40 bg-lagoon/10 text-lagoon",
   ending_soon: "border-primary/50 bg-primary/15 text-primary",
-  ended: "border-border/80 bg-[#161616] text-muted-foreground",
+  ended: "border-border/80 bg-muted text-muted-foreground",
 };
 
 /** Active / Ending soon / Ended, as the backend computes it from dates. */
@@ -26,16 +26,16 @@ export function LeaseStatePill({
 }
 
 const RENT_STYLES: Record<RentScheduleStatus, string> = {
-  paid: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+  paid: "border-lagoon/40 bg-lagoon/10 text-lagoon",
   unpaid: "border-primary/40 bg-primary/10 text-primary",
   late: "border-destructive/70 bg-destructive/25 text-destructive-foreground",
-  not_yet_generated: "border-border/80 bg-[#161616] text-muted-foreground",
+  not_yet_generated: "border-border/80 bg-muted text-muted-foreground",
 };
 
 const RENT_DOTS: Record<RentScheduleStatus, string> = {
-  paid: "bg-[#A2E8DD]",
+  paid: "bg-lagoon",
   unpaid: "bg-primary",
-  late: "bg-[#FF85A1]",
+  late: "bg-rose",
   not_yet_generated: "bg-muted-foreground/50",
 };
 

@@ -26,7 +26,7 @@ import type { Lease } from "@/types/ltr";
 import { DrawerField, drawerInputClassName, noSpinnerClassName } from "./drawer-field";
 
 const DIALOG =
-  "max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border-primary/30 bg-[#141414] sm:rounded-2xl";
+  "max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border-primary/30 bg-card sm:rounded-2xl";
 const HEADER = "space-y-2 pe-8 text-start rtl:ps-8 sm:text-start";
 const TITLE = "font-display text-xl uppercase tracking-[0.12em] text-foreground";
 
@@ -263,7 +263,7 @@ export function ContractPreviewDialog({
           <iframe
             src={url}
             title={t("leaseForm.contractPreview", { name: fileName })}
-            className="h-[65vh] w-full rounded-xl border border-border/80 bg-[#F8F9FA]"
+            className="h-[65vh] w-full rounded-xl border border-border/80 bg-foreground"
           />
         ) : (
           <div className="grid h-64 place-items-center" aria-busy="true">

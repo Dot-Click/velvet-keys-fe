@@ -34,7 +34,7 @@ export function SwipeRow({
     <div className={cn("relative overflow-hidden rounded-xl", className)}>
       <div
         aria-hidden="true"
-        className="absolute inset-0 flex items-center justify-end gap-1.5 rounded-xl bg-[#A2E8DD]/15 pe-4 text-xs font-semibold text-[#A2E8DD]"
+        className="absolute inset-0 flex items-center justify-end gap-1.5 rounded-xl bg-lagoon/15 pe-4 text-xs font-semibold text-lagoon"
       >
         <Check className="size-4" />
         {label}

@@ -23,18 +23,18 @@ export function NeedsAttention({
   return (
     <section
       aria-labelledby="needs-attention-title"
-      className="group rounded-2xl border border-border/70 bg-[#141414] p-4"
+      className="group rounded-2xl border border-border/70 bg-card p-4"
     >
       <div className="mb-2 flex items-center justify-between gap-3">
         <h3
           id="needs-attention-title"
-          className="flex items-center gap-2 font-serif text-lg tracking-normal text-[#F8F9FA]"
+          className="flex items-center gap-2 font-serif text-lg tracking-normal text-foreground"
         >
-          <Bell className="icon-wiggle size-4 text-[#FF85A1]" aria-hidden="true" />
+          <Bell className="icon-wiggle size-4 text-rose" aria-hidden="true" />
           {t("today.attention.title")}
         </h3>
         {items.length > 0 && (
-          <span className="rounded-full bg-destructive/25 px-2 text-[0.65rem] font-semibold leading-5 tabular-nums text-[#FF85A1]">
+          <span className="rounded-full bg-destructive/25 px-2 text-[0.65rem] font-semibold leading-5 tabular-nums text-rose">
             {items.length}
           </span>
         )}
@@ -47,7 +47,7 @@ export function NeedsAttention({
           {shown.map(({ itemId, reason, booking }) => (
             <li key={itemId} className="flex items-start gap-3 py-2.5">
               <AlertTriangle
-                className="mt-0.5 size-3.5 shrink-0 text-[#FF85A1]"
+                className="mt-0.5 size-3.5 shrink-0 text-rose"
                 aria-hidden="true"
               />
               <div className="min-w-0 flex-1 space-y-0.5">

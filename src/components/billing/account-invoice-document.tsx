@@ -26,15 +26,15 @@ export function AccountInvoiceDocument({ invoice }: { invoice: InvoiceDetail }) 
   ].filter((item) => item.value);
 
   return (
-    <div className="space-y-6 rounded-xl border border-border/60 bg-white p-6 text-[#0B0B0B] print:border-0 print:p-0">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#D4AF37]/40 pb-4">
+    <div className="space-y-6 rounded-xl border border-border/60 bg-white p-6 text-background print:border-0 print:p-0">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-primary/40 pb-4">
         <div className="space-y-0.5">
-          <p className="text-[0.68rem] uppercase tracking-[0.15em] text-[#0B0B0B]/60">
+          <p className="text-[0.68rem] uppercase tracking-[0.15em] text-background/60">
             {invoice.proForma ? t("doc.proFormaTitle") : t("doc.title")}
           </p>
           <p className="font-mono text-sm font-semibold">{invoice.number}</p>
         </div>
-        <div className="space-y-0.5 text-end text-xs text-[#0B0B0B]/70">
+        <div className="space-y-0.5 text-end text-xs text-background/70">
           <p>
             {t("doc.period", {
               month: formatMonth(invoice.periodStart, { style: "long", withYear: true }),
@@ -51,20 +51,20 @@ export function AccountInvoiceDocument({ invoice }: { invoice: InvoiceDetail }) 
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-0.5">
-          <p className="text-[0.68rem] uppercase tracking-[0.15em] text-[#0B0B0B]/60">
+          <p className="text-[0.68rem] uppercase tracking-[0.15em] text-background/60">
             {t("doc.from")}
           </p>
           <p className="font-serif text-base font-semibold">{seller.name || "Velvet Keys"}</p>
-          {seller.address && <p className="text-xs text-[#0B0B0B]/70">{seller.address}</p>}
+          {seller.address && <p className="text-xs text-background/70">{seller.address}</p>}
         </div>
         <div className="space-y-0.5">
-          <p className="text-[0.68rem] uppercase tracking-[0.15em] text-[#0B0B0B]/60">
+          <p className="text-[0.68rem] uppercase tracking-[0.15em] text-background/60">
             {t("doc.billedTo")}
           </p>
           <p className="font-serif text-base font-semibold">{billedTo.name || "—"}</p>
-          {billedTo.address && <p className="text-xs text-[#0B0B0B]/70">{billedTo.address}</p>}
+          {billedTo.address && <p className="text-xs text-background/70">{billedTo.address}</p>}
           {billedTo.ice && (
-            <p className="text-xs text-[#0B0B0B]/70">
+            <p className="text-xs text-background/70">
               {t("doc.legal.ice")} <span className="font-mono">{billedTo.ice}</span>
             </p>
           )}
@@ -73,7 +73,7 @@ export function AccountInvoiceDocument({ invoice }: { invoice: InvoiceDetail }) 
 
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-[#0B0B0B]/15 text-[0.68rem] uppercase tracking-[0.1em] text-[#0B0B0B]/60">
+          <tr className="border-b border-background/15 text-[0.68rem] uppercase tracking-[0.1em] text-background/60">
             <th scope="col" className="py-2 text-start font-medium">
               {t("doc.description")}
             </th>
@@ -82,7 +82,7 @@ export function AccountInvoiceDocument({ invoice }: { invoice: InvoiceDetail }) 
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#0B0B0B]/10">
+        <tbody className="divide-y divide-background/10">
           {invoice.lines.map((line, index) => {
             const text = billingLineText(t, line, ACCOUNT_CURRENCY);
             return (
@@ -92,7 +92,7 @@ export function AccountInvoiceDocument({ invoice }: { invoice: InvoiceDetail }) 
                     {text.label}
                   </span>
                   {text.detail && (
-                    <span className="block text-xs text-[#0B0B0B]/60">{text.detail}</span>
+                    <span className="block text-xs text-background/60">{text.detail}</span>
                   )}
                 </td>
                 <td className="py-2.5 text-end tabular-nums">
@@ -105,37 +105,37 @@ export function AccountInvoiceDocument({ invoice }: { invoice: InvoiceDetail }) 
       </table>
 
       <dl className="ms-auto grid w-full max-w-xs grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm sm:max-w-sm">
-        <dt className="text-[#0B0B0B]/70">{t("doc.subtotal")}</dt>
+        <dt className="text-background/70">{t("doc.subtotal")}</dt>
         <dd className="text-end tabular-nums">
           {formatMoney(invoice.subtotalMinor, ACCOUNT_CURRENCY)}
         </dd>
-        <dt className="text-[#0B0B0B]/70">
+        <dt className="text-background/70">
           {vatRate !== null
             ? t("doc.vat", { rate: formatPercent(vatRate * 100, { decimals: 0 }) })
             : t("screen.vatGeneric")}
         </dt>
         <dd className="text-end tabular-nums">{formatMoney(invoice.vatMinor, ACCOUNT_CURRENCY)}</dd>
-        <dt className="border-t border-[#D4AF37] pt-1.5 font-serif text-base font-semibold">
+        <dt className="border-t border-primary pt-1.5 font-serif text-base font-semibold">
           {t("doc.total")}
         </dt>
-        <dd className="border-t border-[#D4AF37] pt-1.5 text-end font-serif text-base font-bold">
+        <dd className="border-t border-primary pt-1.5 text-end font-serif text-base font-bold">
           {formatMoney(invoice.totalMinor, ACCOUNT_CURRENCY)}
         </dd>
       </dl>
 
       {invoice.dueDate && (
-        <div className="space-y-1.5 rounded-lg border border-[#D4AF37]/50 bg-[#D4AF37]/10 p-4 text-sm">
+        <div className="space-y-1.5 rounded-lg border border-primary/50 bg-primary/10 p-4 text-sm">
           <p className="font-semibold">
             {t("doc.payBy", { date: formatDate(parseDay(invoice.dueDate)) })}
           </p>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs">
-            <dt className="text-[#0B0B0B]/60">{t("doc.beneficiary")}</dt>
+            <dt className="text-background/60">{t("doc.beneficiary")}</dt>
             <dd>{seller.name || "Velvet Keys"}</dd>
-            <dt className="text-[#0B0B0B]/60">{t("doc.rib")}</dt>
+            <dt className="text-background/60">{t("doc.rib")}</dt>
             <dd dir="ltr" className="font-mono">
               {seller.rib ? formatRib(seller.rib) : t("doc.ribPending")}
             </dd>
-            <dt className="text-[#0B0B0B]/60">{t("doc.reference")}</dt>
+            <dt className="text-background/60">{t("doc.reference")}</dt>
             <dd dir="ltr" className="font-mono">
               {invoice.number}
             </dd>
@@ -144,7 +144,7 @@ export function AccountInvoiceDocument({ invoice }: { invoice: InvoiceDetail }) 
       )}
 
       {identifiers.length > 0 && (
-        <p className="text-[0.68rem] text-[#0B0B0B]/60">
+        <p className="text-[0.68rem] text-background/60">
           {seller.name}
           {seller.address ? ` · ${seller.address}` : ""} ·{" "}
           {identifiers.map((item) => `${item.label} ${item.value}`).join(" · ")}

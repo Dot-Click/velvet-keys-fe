@@ -14,10 +14,10 @@ import { formatMonth, formatPercent } from "@/lib/currency";
 import { formatMoney } from "@/lib/money";
 import type { RevenueMonth } from "@/types/platform-admin";
 
-const STR = "#D4AF37";
-const LTR = "#8F8F8F";
-const SYNC = "#5C5C5C";
-const COLLECTED = "#A2E8DD";
+const STR = "var(--primary)";
+const LTR = "var(--muted-foreground)";
+const SYNC = "var(--clay)";
+const COLLECTED = "var(--lagoon)";
 
 /** Subscription revenue by product (excl. VAT) with the collected amount (incl. VAT) overlaid. */
 export function RevenueChart({ months }: { months: RevenueMonth[] }) {
@@ -47,7 +47,7 @@ export function RevenueChart({ months }: { months: RevenueMonth[] }) {
   ];
 
   return (
-    <div className="space-y-3 rounded-lg border border-border/80 bg-[#121212] px-4 py-4">
+    <div className="space-y-3 rounded-lg border border-border/80 bg-muted px-4 py-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-foreground">{t("revenueChart.title")}</h3>
         <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
@@ -79,7 +79,7 @@ export function RevenueChart({ months }: { months: RevenueMonth[] }) {
               tickFormatter={(value: number) => `${Math.round(value / 1000)}k`}
             />
             <RechartsTooltip
-              cursor={{ fill: "rgba(212, 175, 55, 0.06)" }}
+              cursor={{ fill: "rgba(243, 182, 63, 0.06)" }}
               content={({ active, payload }) => {
                 const row = payload?.[0]?.payload as (typeof data)[number] | undefined;
                 if (!active || !row) return null;
@@ -87,7 +87,7 @@ export function RevenueChart({ months }: { months: RevenueMonth[] }) {
                 return (
                   <div
                     dir={i18n.dir()}
-                    className="space-y-1 rounded-lg border border-primary/40 bg-[#141414] p-3 text-xs tabular-nums shadow-2xl"
+                    className="space-y-1 rounded-lg border border-primary/40 bg-card p-3 text-xs tabular-nums shadow-2xl"
                   >
                     <p className="font-semibold text-muted-foreground">
                       {formatMonth(row.month, { style: "long", withYear: true })}
@@ -98,7 +98,7 @@ export function RevenueChart({ months }: { months: RevenueMonth[] }) {
                       <>
                         <p style={{ color: STR }}>STR: {formatMoney(row.str, ACCOUNT_CURRENCY)}</p>
                         <p style={{ color: LTR }}>LTR: {formatMoney(row.ltr, ACCOUNT_CURRENCY)}</p>
-                        <p className="text-[#9A9A9A]">
+                        <p className="text-muted-foreground">
                           {t("revenueChart.sync")}: {formatMoney(row.sync, ACCOUNT_CURRENCY)}
                         </p>
                         <p className="border-t border-border/60 pt-1" style={{ color: COLLECTED }}>

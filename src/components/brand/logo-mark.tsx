@@ -32,7 +32,7 @@ export function LogoMark({ size = "md", className, glow = true, ...props }: Logo
       {/* Ambient warm gold underglow */}
       {glow && (
         <div
-          className="absolute inset-0 rounded-full bg-gradient-to-b from-[#D4AF37]/30 to-transparent blur-[6px] -z-10 pointer-events-none"
+          className="absolute inset-0 rounded-full bg-gradient-to-b from-primary/30 to-transparent blur-[6px] -z-10 pointer-events-none"
           aria-hidden="true"
         />
       )}

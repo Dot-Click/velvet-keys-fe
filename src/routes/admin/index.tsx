@@ -30,7 +30,7 @@ function AdminOverviewPage() {
   );
 }
 
-const PANEL = "rounded-lg border border-border/80 bg-[#121212] p-4";
+const PANEL = "rounded-lg border border-border/80 bg-muted p-4";
 
 function OverviewContent({ data }: { data: CommandCenter }) {
   const { t } = useTranslation("admin-overview");

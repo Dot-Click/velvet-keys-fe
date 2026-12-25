@@ -80,10 +80,10 @@ function DefaultRateEditor({ defaultPct }: { defaultPct: number }) {
   return (
     <form
       onSubmit={submit}
-      className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-primary/30 bg-[linear-gradient(160deg,rgba(212,175,55,0.08),transparent_60%),#141414] p-5"
+      className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-primary/30 bg-[linear-gradient(160deg,rgba(243,182,63,0.08),transparent_60%),var(--card)] p-5"
     >
       <div className="space-y-1">
-        <label htmlFor="default-commission" className="font-serif text-xl text-[#F8F9FA]">
+        <label htmlFor="default-commission" className="font-serif text-xl text-foreground">
           {t("commission.defaultLabel")}
         </label>
         <p className="max-w-md text-xs text-muted-foreground">{t("commission.defaultHint")}</p>
@@ -106,7 +106,7 @@ function DefaultRateEditor({ defaultPct }: { defaultPct: number }) {
               value={value}
               aria-invalid={invalid}
               onChange={(event) => setValue(event.target.value)}
-              className={`h-11 border-border/80 bg-[#161616] pe-8 text-base font-semibold tabular-nums text-primary aria-[invalid=true]:border-destructive ${noSpinnerClassName}`}
+              className={`h-11 border-border/80 bg-muted pe-8 text-base font-semibold tabular-nums text-primary aria-[invalid=true]:border-destructive ${noSpinnerClassName}`}
             />
           </ReadOnlyGuard>
           <span className="pointer-events-none absolute end-3 top-3 text-sm text-muted-foreground">
@@ -145,7 +145,7 @@ function PropertyCell({ row }: { row: CommissionRow }) {
           className="hover-zoom size-10 shrink-0 rounded-lg"
         />
       </span>
-      <span className="block min-w-0 truncate font-serif text-[0.98rem] text-[#F8F9FA] transition-colors group-hover:text-primary">
+      <span className="block min-w-0 truncate font-serif text-[0.98rem] text-foreground transition-colors group-hover:text-primary">
         {row.propertyName}
       </span>
     </Link>
@@ -214,7 +214,7 @@ function Commission({
           aria-busy={refreshing}
         >
           <div className="space-y-0.5">
-            <h2 className="font-serif text-xl tracking-normal text-[#F8F9FA]">
+            <h2 className="font-serif text-xl tracking-normal text-foreground">
               {t("commission.ratesTitle")}
             </h2>
             <p className="text-xs text-muted-foreground">{t("commission.appliesNext")}</p>

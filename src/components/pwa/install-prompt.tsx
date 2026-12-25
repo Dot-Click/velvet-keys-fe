@@ -31,7 +31,7 @@ export function InstallPrompt() {
           transition={{ duration: 0.45, ease: LUXURY_EASE }}
           className="fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
         >
-          <div className="rounded-2xl border border-primary/30 bg-[#141414]/95 p-4 shadow-[0_-12px_48px_rgba(0,0,0,0.7)] backdrop-blur-xl">
+          <div className="rounded-2xl border border-primary/30 bg-card/95 p-4 shadow-[0_-12px_48px_rgba(120,80,20,0.14)] backdrop-blur-xl">
             <div className="flex items-start gap-3.5">
               <LogoMark size="sm" glow={false} className="mt-0.5" />
               <div className="min-w-0 flex-1 space-y-3">
@@ -41,12 +41,12 @@ export function InstallPrompt() {
 
                 {mode === "ios" && (
                   <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-[#0B0B0B] px-2.5 py-1.5 text-foreground">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-background px-2.5 py-1.5 text-foreground">
                       <Share className="size-3.5 text-primary" aria-hidden="true" />
                       {t("pwa.install.share")}
                     </span>
                     <ArrowRight className="size-3.5 rtl-flip" aria-hidden="true" />
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-[#0B0B0B] px-2.5 py-1.5 text-foreground">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-background px-2.5 py-1.5 text-foreground">
                       <PlusSquare className="size-3.5 text-primary" aria-hidden="true" />
                       {t("pwa.install.addToHome")}
                     </span>

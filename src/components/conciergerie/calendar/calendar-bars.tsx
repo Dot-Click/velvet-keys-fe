@@ -113,12 +113,12 @@ export const StayBar = React.forwardRef<HTMLDivElement, StayBarProps>(function S
       }}
       style={{ ...spanStyle(x0, x1), animationDelay: `${delay}ms` }}
       className={cn(
-        "cal-bar-in group absolute top-[10px] z-10 flex h-9 items-center gap-1.5 overflow-hidden border border-primary/25 bg-[linear-gradient(180deg,rgba(212,175,55,0.16),rgba(212,175,55,0.07))] px-2 text-[0.72rem] text-[#F3E7C2] shadow-[0_6px_16px_rgba(0,0,0,0.35)] transition-[transform,box-shadow] duration-200 hover:z-20 hover:-translate-y-px hover:shadow-[0_10px_24px_rgba(0,0,0,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+        "cal-bar-in group absolute top-[10px] z-10 flex h-9 items-center gap-1.5 overflow-hidden border border-primary/25 bg-[linear-gradient(180deg,rgba(243,182,63,0.16),rgba(243,182,63,0.07))] px-2 text-[0.72rem] text-primary shadow-[0_6px_16px_rgba(120,80,20,0.09)] transition-[transform,box-shadow] duration-200 hover:z-20 hover:-translate-y-px hover:shadow-[0_10px_24px_rgba(120,80,20,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
         clippedStart ? "rounded-s-none" : "rounded-s-lg border-s-[3px] border-s-primary",
         clippedEnd ? "rounded-e-none" : "rounded-e-lg",
         draggable ? (dragging ? "cursor-grabbing" : "cursor-grab") : "cursor-pointer",
-        dragging && "z-30 -translate-y-0.5 shadow-[0_14px_30px_rgba(0,0,0,0.6)]",
-        conflict && "cal-conflict border-[#FF85A1]",
+        dragging && "z-30 -translate-y-0.5 shadow-[0_14px_30px_rgba(120,80,20,0.14)]",
+        conflict && "cal-conflict border-rose",
       )}
     >
       {draggable && (
@@ -141,14 +141,14 @@ export const StayBar = React.forwardRef<HTMLDivElement, StayBarProps>(function S
       ) : (
         <span className="min-w-0 truncate">
           <bdi className="font-medium">{title}</bdi>
-          <span className="ms-1.5 text-[#F3E7C2]/60">
+          <span className="ms-1.5 text-primary/60">
             {t("calendar.nights", { count: nights })}
           </span>
         </span>
       )}
       {unpaid && (
         <span
-          className="ms-auto size-1.5 shrink-0 rounded-full bg-[#FF85A1] shadow-[0_0_6px_rgba(255,133,161,0.8)]"
+          className="ms-auto size-1.5 shrink-0 rounded-full bg-rose shadow-[0_0_6px_rgba(179,32,63,0.8)]"
           title={t("calendar.unpaid")}
         />
       )}
@@ -180,8 +180,8 @@ export function TurnoverChip({
       title={label}
       style={pointStyle(x, 16)}
       className={cn(
-        "group absolute top-[38px] z-[25] grid size-4 place-items-center rounded-full border bg-[#0F1A18] shadow-[0_0_0_2px_#111] transition-transform hover:scale-125",
-        done ? "border-[#A2E8DD]/25 text-[#A2E8DD]/40" : "border-[#A2E8DD]/60 text-[#A2E8DD]",
+        "group absolute top-[38px] z-[25] grid size-4 place-items-center rounded-full border bg-accent-lagoon shadow-[0_0_0_2px_#111] transition-transform hover:scale-125",
+        done ? "border-lagoon/25 text-lagoon/40" : "border-lagoon/60 text-lagoon",
       )}
     >
       <BrushCleaning className="icon-wiggle size-2.5" aria-hidden="true" />
@@ -225,7 +225,7 @@ export const LeaseBar = React.forwardRef<HTMLDivElement, LeaseBarProps>(function
       aria-label={`${t("calendar.legend.lease")} · ${item.lease.tenantName}`}
       style={{ ...spanStyle(x0, x1), animationDelay: `${delay}ms` }}
       className={cn(
-        "cal-bar-in absolute top-[10px] z-10 flex h-9 cursor-pointer items-center overflow-clip border border-[#A2E8DD]/45 bg-[#A2E8DD]/[0.07] text-[0.72rem] text-[#CFF3EC] transition-[transform,box-shadow] duration-200 hover:z-20 hover:-translate-y-px hover:shadow-[0_10px_24px_rgba(0,0,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A2E8DD]/60",
+        "cal-bar-in absolute top-[10px] z-10 flex h-9 cursor-pointer items-center overflow-clip border border-lagoon/45 bg-lagoon/[0.07] text-[0.72rem] text-lagoon transition-[transform,box-shadow] duration-200 hover:z-20 hover:-translate-y-px hover:shadow-[0_10px_24px_rgba(120,80,20,0.09)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lagoon/60",
         clippedStart ? "rounded-s-none border-s-0" : "rounded-s-lg",
         clippedEnd ? "rounded-e-none border-e-0" : "rounded-e-lg",
       )}
@@ -235,7 +235,7 @@ export const LeaseBar = React.forwardRef<HTMLDivElement, LeaseBarProps>(function
       </span>
       {endsInRange && (
         <Flag
-          className="absolute end-1.5 top-1/2 size-3 -translate-y-1/2 text-[#A2E8DD]"
+          className="absolute end-1.5 top-1/2 size-3 -translate-y-1/2 text-lagoon"
           aria-label={t("calendar.leaseEnds")}
         />
       )}
@@ -270,7 +270,7 @@ export function BlockBar({
       title={label}
       style={{ ...spanStyle(x0, x1), animationDelay: `${delay}ms` }}
       className={cn(
-        "cal-bar-in hatch-ruby group absolute top-[10px] z-10 flex h-9 items-center gap-1.5 overflow-hidden border border-[#FF85A1]/25 px-2 text-start text-[0.7rem] text-[#FFB8C8] transition-transform hover:-translate-y-px",
+        "cal-bar-in hatch-ruby group absolute top-[10px] z-10 flex h-9 items-center gap-1.5 overflow-hidden border border-rose/25 px-2 text-start text-[0.7rem] text-rose transition-transform hover:-translate-y-px",
         clippedStart ? "rounded-s-none" : "rounded-s-lg",
         clippedEnd ? "rounded-e-none" : "rounded-e-lg",
       )}
@@ -289,7 +289,7 @@ export function AvailableBar({ x0, x1, onAdd }: { x0: number; x1: number; onAdd:
       type="button"
       onClick={onAdd}
       style={spanStyle(x0, x1)}
-      className="group absolute top-[10px] flex h-9 items-center overflow-clip rounded-lg border border-dashed border-[#A2E8DD]/25 px-2.5 text-[0.7rem] text-muted-foreground transition-colors hover:border-[#A2E8DD]/60 hover:bg-[#A2E8DD]/[0.05] hover:text-[#A2E8DD]"
+      className="group absolute top-[10px] flex h-9 items-center overflow-clip rounded-lg border border-dashed border-lagoon/25 px-2.5 text-[0.7rem] text-muted-foreground transition-colors hover:border-lagoon/60 hover:bg-lagoon/[0.05] hover:text-lagoon"
     >
       <span className="sticky start-[calc(var(--unit-col)+0.5rem)] truncate group-hover:hidden">
         {t("calendar.available")}
@@ -336,9 +336,9 @@ export function BlockHoverCard({
   return (
     <HoverCard openDelay={280} closeDelay={60} {...(disabled ? { open: false } : {})}>
       <HoverCardTrigger asChild>{children}</HoverCardTrigger>
-      <HoverCardContent side="top" align="start" className="w-72 border-border bg-[#141414] p-3">
+      <HoverCardContent side="top" align="start" className="w-72 border-border bg-card p-3">
         <div className="min-w-0 space-y-0.5">
-          <p className="truncate font-serif text-base text-[#F8F9FA]">{title}</p>
+          <p className="truncate font-serif text-base text-foreground">{title}</p>
           <p className="truncate text-[0.7rem] text-muted-foreground">
             {place.propertyName} · {place.unitName}
           </p>
@@ -371,9 +371,9 @@ export function BlockHoverCard({
                 className={cn(
                   "text-end",
                   payment === "unpaid"
-                    ? "text-[#FF85A1]"
+                    ? "text-rose"
                     : payment === "paid"
-                      ? "text-[#A2E8DD]"
+                      ? "text-lagoon"
                       : "text-primary",
                 )}
               >

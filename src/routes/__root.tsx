@@ -4,14 +4,12 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
-  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { MotionConfig } from "framer-motion";
 import { useEffect, type ReactNode } from "react";
-import { LIGHT_THEME_CLASS, PUBLIC_PATH_PATTERN, isPublicPath } from "@/lib/public-theme";
 import "@/lib/i18n";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "@/components/ui/sonner";
@@ -31,7 +29,7 @@ import { Button } from "@/components/ui/button";
 function NotFoundComponent() {
   const { t } = useTranslation("common");
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#0B0B0B] text-foreground luxury-canvas px-4 py-16 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background text-foreground luxury-canvas px-4 py-16 text-center">
       <div className="relative max-w-md space-y-6">
         <ArchitecturalArch404 className="size-36 opacity-60" />
         <div className="space-y-2">
@@ -114,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@VelvetKeys" },
       // Installable app: address-bar colour, and the home-screen behaviour on iPhone and iPad
-      { name: "theme-color", content: "#0B0B0B" },
+      { name: "theme-color", content: "#FDF8EF" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "Velvet Keys" },
@@ -161,9 +159,6 @@ function RootShell({ children }: { children: ReactNode }) {
                 document.documentElement.lang = lang;
                 document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
               } catch(e) {}
-              if (${PUBLIC_PATH_PATTERN}.test(location.pathname)) {
-                document.documentElement.classList.add('${LIGHT_THEME_CLASS}');
-              }
               try {
                 // Opened from the home screen and not yet shown this session: the splash screen is due
                 var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -186,16 +181,6 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { i18n } = useTranslation();
-  const isPublic = useRouterState({ select: (state) => isPublicPath(state.location.pathname) });
-
-  // The script in the page head does this for the first paint; this follows later navigation
-  useEffect(() => {
-    document.documentElement.classList.toggle(LIGHT_THEME_CLASS, isPublic);
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", isPublic ? "#FDF8EF" : "#0B0B0B");
-  }, [isPublic]);
-
   useEffect(() => {
     const lang = i18n.language || "en";
     document.documentElement.lang = lang;

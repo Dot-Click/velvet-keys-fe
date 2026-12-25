@@ -128,4 +128,4 @@ export function AuthHeading({
 
 /** Gold primary call to action used across the auth screens. */
 export const authPrimaryButtonClassName =
-  "w-full h-12 btn-shimmer bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#B89225] text-[#0B0B0B] font-semibold text-xs uppercase tracking-[0.16em] rounded-xl hover:brightness-105 transition-all shadow-[0_8px_24px_rgba(212,175,55,0.25)] rtl:bg-gradient-to-l";
+  "w-full h-12 btn-shimmer bg-gradient-to-r from-primary via-[#E5C158] to-[#B89225] text-background font-semibold text-xs uppercase tracking-[0.16em] rounded-xl hover:brightness-105 transition-all shadow-[0_8px_24px_rgba(212,175,55,0.25)] rtl:bg-gradient-to-l";

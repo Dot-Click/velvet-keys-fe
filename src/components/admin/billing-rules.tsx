@@ -25,7 +25,7 @@ export function BillingRules() {
   ];
 
   return (
-    <div className="rounded-lg border border-border/80 bg-[#121212] px-4 py-2">
+    <div className="rounded-lg border border-border/80 bg-muted px-4 py-2">
       <dl className="divide-y divide-border/50">
         {rules.map((rule) => (
           <div key={rule.label} className="flex items-center gap-3 py-2.5">

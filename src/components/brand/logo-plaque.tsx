@@ -33,7 +33,7 @@ export function LogoPlaque({ size = "md", className }: LogoPlaqueProps) {
         // Intrinsic size reserves the space before the image loads, so nothing shifts
         width={LOGO_WIDTH}
         height={LOGO_HEIGHT}
-        className="w-full h-auto object-cover rounded-xl border border-[#D4AF37]/30 block shadow-inner"
+        className="w-full h-auto object-cover rounded-xl border border-primary/30 block shadow-inner"
         loading="lazy"
       />
     </div>

@@ -178,13 +178,13 @@ export function OccupancyDemandHeatmap() {
               <span className="size-2 rounded-full bg-primary" />
               <p className="text-label-caps text-primary">{t("owner:demand.predictiveRate")}</p>
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+            <h1 className="font-display text-3xl sm:text-4xl uppercase tracking-[0.1em] text-foreground">
               {t("owner:demand.title")}
             </h1>
             <p className="text-xs text-muted-foreground">
               {t("owner:demand.subtitle")}
             </p>
-            <p className="flex items-center gap-1.5 pt-1 text-[0.7rem] text-[#A2E8DD]">
+            <p className="flex items-center gap-1.5 pt-1 text-[0.7rem] text-lagoon">
               <Info className="size-3.5 shrink-0" aria-hidden="true" />
               {t("owner:demand.ltrExcluded")}
             </p>
@@ -193,11 +193,11 @@ export function OccupancyDemandHeatmap() {
           <div className="flex flex-wrap items-center gap-3">
             {/* Property Selector */}
             <Select value={selectedProperty} onValueChange={setSelectedProperty}>
-              <SelectTrigger className="h-10 w-64 max-w-full border-border/80 bg-[#141414] text-xs [&>span]:truncate">
+              <SelectTrigger className="h-10 w-64 max-w-full border-border/80 bg-card text-xs [&>span]:truncate">
                 <Building2 className="me-2 size-3.5 text-primary" />
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="border-border bg-[#141414]">
+              <SelectContent className="border-border bg-card">
                 {properties.map((p) => (
                   <SelectItem key={p.id} value={p.id} className="text-xs py-2">
                     {p.name}
@@ -211,7 +211,7 @@ export function OccupancyDemandHeatmap() {
               type="single"
               value={zoomView}
               onValueChange={(val) => val && setZoomView(val as ZoomView)}
-              className="border border-border/80 bg-[#141414] p-0.5 rounded-lg"
+              className="border border-border/80 bg-card p-0.5 rounded-lg"
             >
               <ToggleGroupItem
                 value="month"
@@ -234,7 +234,7 @@ export function OccupancyDemandHeatmap() {
             </ToggleGroup>
 
             {/* Date Nav Controls */}
-            <div className="flex items-center gap-1 border border-border/80 bg-[#141414] p-1 rounded-lg">
+            <div className="flex items-center gap-1 border border-border/80 bg-card p-1 rounded-lg">
               <Button
                 variant="ghost"
                 size="icon"
@@ -279,7 +279,7 @@ export function OccupancyDemandHeatmap() {
         ) : !demand ? (
           <div className="space-y-12" aria-busy="true" aria-label={t("common:states.loading")}>
             {monthsToDisplay.map((mDate) => (
-              <div key={mDate.toISOString()} className="rounded-xl border border-primary/20 bg-[#111111] p-6 space-y-4">
+              <div key={mDate.toISOString()} className="rounded-xl border border-primary/20 bg-muted p-6 space-y-4">
                 <Skeleton className="h-7 w-48" />
                 <div className="grid grid-cols-[repeat(7,1fr)_90px] gap-[6px]">
                   {Array.from({ length: 40 }, (_, index) => (
@@ -315,28 +315,28 @@ export function OccupancyDemandHeatmap() {
 function HeatmapLegend() {
   const { t } = useTranslation(["owner"]);
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-primary/20 bg-[#141414] p-4 text-xs">
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-primary/20 bg-card p-4 text-xs">
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-label-caps text-muted-foreground">{t("owner:demand.occupancyIntensity")}</span>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <div className="flex items-center gap-1.5">
-            <span className="size-4 rounded border border-border/50 bg-[#141414]" />
+            <span className="size-4 rounded border border-border/50 bg-card" />
             <span className="text-[0.68rem] text-muted-foreground">{t("owner:demand.lowest")}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="size-4 rounded border border-primary/30 bg-[#D4AF37]/[0.12]" />
+            <span className="size-4 rounded border border-primary/30 bg-primary/[0.12]" />
             <span className="text-[0.68rem] text-muted-foreground">50-64% (12%)</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="size-4 rounded border border-primary/50 bg-[#D4AF37]/[0.28]" />
+            <span className="size-4 rounded border border-primary/50 bg-primary/[0.28]" />
             <span className="text-[0.68rem] text-muted-foreground">65-81% (28%)</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="size-4 rounded border border-primary/70 bg-[#D4AF37]/[0.50]" />
-            <span className="text-[0.68rem] text-[#FFF1BE]">82-94% (50%)</span>
+            <span className="size-4 rounded border border-primary/70 bg-primary/[0.50]" />
+            <span className="text-[0.68rem] text-primary">82-94% (50%)</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="size-4 rounded border border-primary bg-[#D4AF37] shadow-[0_0_8px_rgba(212,175,55,0.8)]" />
+            <span className="size-4 rounded border border-primary bg-primary shadow-[0_0_8px_rgba(243,182,63,0.8)]" />
             <span className="text-[0.68rem] text-primary font-bold">{t("owner:demand.peakGlow")}</span>
           </div>
         </div>
@@ -344,7 +344,7 @@ function HeatmapLegend() {
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.72rem] text-muted-foreground">
         <span className="flex items-center gap-1.5">
-          <span className="h-0.5 w-4 bg-[#D4AF37]" />
+          <span className="h-0.5 w-4 bg-primary" />
           <span>{t("owner:demand.weekendBorder")}</span>
         </span>
         <span className="flex items-center gap-1 text-primary">
@@ -396,9 +396,9 @@ function MonthHeatmapGrid({
   );
 
   return (
-    <div className="rounded-xl border border-primary/20 bg-[#111111] p-4 shadow-2xl space-y-4 sm:p-6">
+    <div className="rounded-xl border border-primary/20 bg-muted p-4 shadow-2xl space-y-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-3">
-        <h3 className="font-serif text-xl sm:text-2xl text-[#F8F9FA] tracking-wide">
+        <h3 className="font-serif text-xl sm:text-2xl text-foreground tracking-wide">
           {formatMonth(monthDate, { style: "long", withYear: true })}
         </h3>
         <span className="text-xs text-muted-foreground uppercase tracking-wider">
@@ -447,16 +447,16 @@ function MonthHeatmapGrid({
                     const outsideMonth = !isSameMonth(day, monthDate);
 
                     // Styling buckets
-                    let cellClass = "bg-[#141414] border-border/40 text-foreground";
+                    let cellClass = "bg-card border-border/40 text-foreground";
                     if (telemetry.intensityLevel === 1) {
-                      cellClass = "bg-[#D4AF37]/[0.12] border-[#D4AF37]/30 text-foreground";
+                      cellClass = "bg-primary/[0.12] border-primary/30 text-foreground";
                     } else if (telemetry.intensityLevel === 2) {
-                      cellClass = "bg-[#D4AF37]/[0.28] border-[#D4AF37]/50 text-foreground";
+                      cellClass = "bg-primary/[0.28] border-primary/50 text-foreground";
                     } else if (telemetry.intensityLevel === 3) {
-                      cellClass = "bg-[#D4AF37]/[0.50] border-[#D4AF37]/70 text-[#FFF1BE]";
+                      cellClass = "bg-primary/[0.50] border-primary/70 text-primary";
                     } else if (telemetry.intensityLevel === 4) {
                       cellClass =
-                        "bg-[#D4AF37] border-primary text-[#0B0B0B] font-bold shadow-[0_0_20px_rgba(212,175,55,0.6)]";
+                        "bg-primary border-primary text-background font-bold shadow-[0_0_20px_rgba(243,182,63,0.6)]";
                     }
 
                     return (
@@ -467,7 +467,7 @@ function MonthHeatmapGrid({
                               "group relative h-24 rounded-lg border p-2 flex flex-col justify-between transition-all duration-200 cursor-pointer select-none",
                               cellClass,
                               outsideMonth && "opacity-20 pointer-events-none",
-                              telemetry.isWeekend && "border-t-2 border-t-[#D4AF37]",
+                              telemetry.isWeekend && "border-t-2 border-t-primary",
                               "hover:scale-[1.03] hover:z-20 hover:border-primary",
                             )}
                           >
@@ -491,7 +491,7 @@ function MonthHeatmapGrid({
                               <span
                                 className={cn(
                                   "text-xl sm:text-2xl font-bold tracking-tight",
-                                  telemetry.intensityLevel === 4 ? "text-[#0B0B0B]" : "text-[#F8F9FA]",
+                                  telemetry.intensityLevel === 4 ? "text-background" : "text-foreground",
                                 )}
                               >
                                 {formatPercent(telemetry.occupancy, { decimals: 0 })}
@@ -504,7 +504,7 @@ function MonthHeatmapGrid({
                                 className={cn(
                                   "truncate",
                                   telemetry.intensityLevel === 4
-                                    ? "text-[#0B0B0B]/80 font-semibold"
+                                    ? "text-background/80 font-semibold"
                                     : "text-muted-foreground",
                                 )}
                               >
@@ -515,7 +515,7 @@ function MonthHeatmapGrid({
                         </TooltipTrigger>
 
                         {/* Hover Tooltip: Occupancy, ADR, Units booked, Suggested Rate */}
-                        <TooltipContent className="w-68 border border-primary/40 bg-[#141414] p-3 text-foreground shadow-2xl space-y-2">
+                        <TooltipContent className="w-68 border border-primary/40 bg-card p-3 text-foreground shadow-2xl space-y-2">
                           <div className="flex items-center justify-between border-b border-border/80 pb-1.5">
                             <span className="font-serif text-sm font-semibold text-primary">
                               {formatDate(day, { weekday: "short", month: "short", day: "numeric", year: "numeric" })}
@@ -550,7 +550,7 @@ function MonthHeatmapGrid({
                                 {t("owner:demand.ofUnits", { booked: telemetry.bookedUnits, total: telemetry.totalUnits })}
                               </span>
                             </div>
-                            <div className="flex justify-between border-t border-border/60 pt-1 text-[#A2E8DD]">
+                            <div className="flex justify-between border-t border-border/60 pt-1 text-lagoon">
                               <span>{t("owner:demand.suggestedRate")}</span>
                               <span className="font-semibold">
                                 {telemetry.suggestedRateMinor === null ? "—" : formatMoney(telemetry.suggestedRateMinor, ACCOUNT_CURRENCY)}
@@ -563,14 +563,14 @@ function MonthHeatmapGrid({
                   })}
 
                   {/* Weekly Average Chip at end of row */}
-                  <div className="h-24 rounded-lg border border-primary/30 bg-[#161616] p-2 flex flex-col justify-center items-center text-center">
+                  <div className="h-24 rounded-lg border border-primary/30 bg-muted p-2 flex flex-col justify-center items-center text-center">
                     <span className="text-[0.6rem] uppercase tracking-wider text-muted-foreground">
                       {t("owner:demand.wkAvg")}
                     </span>
                     <span className="font-mono text-base font-bold text-primary mt-1">
                       {formatPercent(avgOcc, { decimals: 0 })}
                     </span>
-                    <span className="text-[0.6rem] text-[#A2E8DD] font-mono mt-0.5">
+                    <span className="text-[0.6rem] text-lagoon font-mono mt-0.5">
                       {avgOcc >= 80 ? t("owner:demand.optimal") : t("owner:demand.yielding")}
                     </span>
                   </div>

@@ -110,8 +110,8 @@ export function ChannelUnitCard({
   return (
     <article
       className={cn(
-        "group hover-lift flex h-full flex-col overflow-hidden rounded-2xl border bg-[#141414]",
-        error ? "border-[#FF85A1]/35 border-s-[3px] border-s-[#FF85A1]" : "border-border/70",
+        "group hover-lift flex h-full flex-col overflow-hidden rounded-2xl border bg-card",
+        error ? "border-rose/35 border-s-[3px] border-s-rose" : "border-border/70",
       )}
     >
       <div className="relative h-32 overflow-hidden">
@@ -122,9 +122,9 @@ export function ChannelUnitCard({
           variant="card"
           className="hover-zoom size-full"
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/30 to-transparent" />
+        <span className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
         <div className="absolute inset-x-4 bottom-2.5 min-w-0">
-          <h3 className="truncate font-serif text-lg leading-tight tracking-normal text-[#F8F9FA]">
+          <h3 className="truncate font-serif text-lg leading-tight tracking-normal text-foreground">
             {unit.unitName}
           </h3>
           <p className="truncate text-xs text-muted-foreground">{unit.propertyName}</p>
@@ -226,12 +226,12 @@ function ConnectionRow({
           {status === "connected" ? (
             <>
               <LiveSyncDot />
-              <span className="text-[#A2E8DD]">{t("channels.status.connected")}</span>
+              <span className="text-lagoon">{t("channels.status.connected")}</span>
             </>
           ) : status === "error" ? (
             <>
-              <AlertTriangle className="size-3.5 text-[#FF85A1]" aria-hidden="true" />
-              <span className="text-[#FF85A1]">{t("channels.status.error")}</span>
+              <AlertTriangle className="size-3.5 text-rose" aria-hidden="true" />
+              <span className="text-rose">{t("channels.status.error")}</span>
             </>
           ) : status === "pending" ? (
             <>
@@ -257,7 +257,7 @@ function ConnectionRow({
           )}
         </p>
         {status === "error" && (
-          <p className="truncate text-[0.68rem] text-[#FF85A1]">
+          <p className="truncate text-[0.68rem] text-rose">
             {connection?.errorMessage ?? t("channels.errorRow", { platform: platformName })}
           </p>
         )}
@@ -317,7 +317,7 @@ function ConnectionRow({
       ) : null}
 
       <AlertDialog open={confirmDisconnect} onOpenChange={setConfirmDisconnect}>
-        <AlertDialogContent className="border-primary/30 bg-[#141414]">
+        <AlertDialogContent className="border-primary/30 bg-card">
           <AlertDialogHeader className="text-start sm:text-start">
             <AlertDialogTitle className="font-display uppercase tracking-[0.12em]">
               {t("channels.disconnectTitle", { unit: unit.unitName, platform: platformName })}

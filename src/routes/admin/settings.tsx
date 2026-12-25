@@ -49,7 +49,7 @@ function SettingsContent({ settings }: { settings: AdminSettings }) {
         className={cn(
           "flex items-start gap-2.5 rounded-lg border px-4 py-3 text-[13px] leading-relaxed",
           complete
-            ? "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]"
+            ? "border-lagoon/40 bg-lagoon/10 text-lagoon"
             : "border-primary/40 bg-primary/10 text-primary",
         )}
       >

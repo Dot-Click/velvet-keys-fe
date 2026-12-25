@@ -27,7 +27,7 @@ export function AuthStepper({ steps, current, label }: AuthStepperProps) {
                     "grid size-7 shrink-0 place-items-center rounded-full border text-[0.68rem] font-semibold transition-colors duration-300",
                     isDone && "border-primary bg-primary text-primary-foreground",
                     isCurrent &&
-                      "border-primary bg-primary/10 text-primary shadow-[0_0_14px_rgba(212,175,55,0.25)]",
+                      "border-primary bg-primary/10 text-primary shadow-[0_0_14px_rgba(243,182,63,0.25)]",
                     !isDone && !isCurrent && "border-border text-muted-foreground",
                   )}
                 >

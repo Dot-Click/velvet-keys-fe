@@ -91,10 +91,10 @@ export function KanbanBoard({
               className={cn(
                 "flex h-[calc(100dvh-var(--shell-top,64px)-300px)] min-h-[440px] flex-col overflow-hidden rounded-2xl border bg-[#131313] transition-[border-color,box-shadow] duration-300",
                 over === status
-                  ? "border-primary/60 shadow-[0_0_0_1px_rgba(212,175,55,0.35)]"
+                  ? "border-primary/60 shadow-[0_0_0_1px_rgba(243,182,63,0.35)]"
                   : "border-border/70",
                 landed === status &&
-                  "shadow-[0_0_0_2px_rgba(212,175,55,0.55),0_0_28px_rgba(212,175,55,0.2)]",
+                  "shadow-[0_0_0_2px_rgba(243,182,63,0.55),0_0_28px_rgba(243,182,63,0.2)]",
               )}
             >
               <header className="flex items-center justify-between gap-2 border-b border-border/60 px-4 py-3">
@@ -103,9 +103,9 @@ export function KanbanBoard({
                     className={cn(
                       "size-1.5 rounded-full",
                       status === "resolved"
-                        ? "bg-[#A2E8DD]"
+                        ? "bg-lagoon"
                         : status === "reported"
-                          ? "bg-[#FF85A1]"
+                          ? "bg-rose"
                           : "bg-primary",
                     )}
                     aria-hidden="true"

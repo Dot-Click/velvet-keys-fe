@@ -67,7 +67,7 @@ function VerifyEmailPage() {
         </div>
       ) : (
         <div className="space-y-8 text-center">
-          <div className="mx-auto grid size-20 place-items-center rounded-full border border-primary/40 bg-primary/10 shadow-[0_0_40px_rgba(212,175,55,0.2)]">
+          <div className="mx-auto grid size-20 place-items-center rounded-full border border-primary/40 bg-primary/10 shadow-[0_0_40px_rgba(243,182,63,0.2)]">
             <CheckCircle2 className="size-9 text-primary" />
           </div>
           <div className="space-y-3">

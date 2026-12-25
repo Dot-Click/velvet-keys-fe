@@ -20,7 +20,7 @@ export function LedgerRows({
       {items.map((entry) => (
         <div
           key={entry.id}
-          className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#1A1814] transition-colors"
+          className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-accent-gold transition-colors"
         >
           <div className="flex items-center gap-4">
             <span className="text-xs font-mono text-muted-foreground w-24 shrink-0">

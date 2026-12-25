@@ -16,7 +16,7 @@ export function UnitTypeBadge({ type, className }: { type: UnitType; className?:
         "font-mono",
         type === "STR"
           ? "border-primary/40 bg-primary/10 text-primary"
-          : "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+          : "border-lagoon/40 bg-lagoon/10 text-lagoon",
         className,
       )}
     >
@@ -29,7 +29,7 @@ export function UnitTypeBadge({ type, className }: { type: UnitType; className?:
 export function UnitArchivedBadge({ className }: { className?: string }) {
   const { t } = useTranslation("conciergerie");
   return (
-    <span className={cn(PILL, "border-border/80 bg-[#161616] text-muted-foreground", className)}>
+    <span className={cn(PILL, "border-border/80 bg-muted text-muted-foreground", className)}>
       {t("units.archived")}
     </span>
   );

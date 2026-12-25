@@ -116,7 +116,7 @@ export function CommissionRateInput({
               if (e.key === "Escape") setValue(String(current));
             }}
             className={cn(
-              "h-9 border-border/80 bg-[#161616] pe-12 font-mono text-sm font-semibold text-primary aria-[invalid=true]:border-destructive",
+              "h-9 border-border/80 bg-muted pe-12 font-mono text-sm font-semibold text-primary aria-[invalid=true]:border-destructive",
               noSpinnerClassName,
             )}
           />
@@ -125,7 +125,7 @@ export function CommissionRateInput({
           {save.isPending ? (
             <Loader2 className="size-3.5 animate-spin text-primary" />
           ) : save.isSuccess ? (
-            <Check className="size-3.5 text-[#A2E8DD]" />
+            <Check className="size-3.5 text-lagoon" />
           ) : null}
           %
         </span>
@@ -209,7 +209,7 @@ export function InlineCommissionCell({ property }: { property: CommissionPropert
               }
             }}
             className={cn(
-              "h-8 border-primary/50 bg-[#161616] pe-7 text-sm tabular-nums text-primary aria-[invalid=true]:border-destructive",
+              "h-8 border-primary/50 bg-muted pe-7 text-sm tabular-nums text-primary aria-[invalid=true]:border-destructive",
               noSpinnerClassName,
             )}
           />
@@ -218,7 +218,7 @@ export function InlineCommissionCell({ property }: { property: CommissionPropert
           </span>
         </span>
         {invalid && (
-          <span className="text-[0.65rem] text-[#FF85A1]">{t("forms.errors.commissionRange")}</span>
+          <span className="text-[0.65rem] text-rose">{t("forms.errors.commissionRange")}</span>
         )}
       </span>
     );
@@ -238,7 +238,7 @@ export function InlineCommissionCell({ property }: { property: CommissionPropert
       {save.isPending ? (
         <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
       ) : saved ? (
-        <SuccessCheck className="size-3.5 text-[#A2E8DD]" />
+        <SuccessCheck className="size-3.5 text-lagoon" />
       ) : (
         <Pencil
           className="size-3 opacity-0 transition-opacity group-hover/cell:opacity-70"

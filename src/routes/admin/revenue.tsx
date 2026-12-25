@@ -147,7 +147,7 @@ function RevenueContent({ revenue }: { revenue: AdminRevenue }) {
       id: "collected",
       header: t("table.collected"),
       align: "end",
-      cell: (m) => <Amount value={m.collectedMinor} className="text-[#A2E8DD]" />,
+      cell: (m) => <Amount value={m.collectedMinor} className="text-lagoon" />,
       sort: (a, b) => a.collectedMinor - b.collectedMinor,
       csv: (m) => m.collectedMinor,
     },
@@ -197,7 +197,7 @@ function RevenueContent({ revenue }: { revenue: AdminRevenue }) {
                     "inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
                     range === key
                       ? "border-primary/60 bg-primary/10 text-primary"
-                      : "border-border/80 bg-[#121212] text-muted-foreground hover:border-primary/30 hover:text-foreground",
+                      : "border-border/80 bg-muted text-muted-foreground hover:border-primary/30 hover:text-foreground",
                   )}
                 >
                   {t(`range.${key}`)}
@@ -303,7 +303,7 @@ function RevenueContent({ revenue }: { revenue: AdminRevenue }) {
               csvName={`revenue-${months[0]?.month}-${months.at(-1)?.month}`}
               rowClassName={(m) => (m.invoices === 0 ? "opacity-70" : undefined)}
               footer={({ visibleColumns }) => (
-                <tr className="bg-[#0F0F0F] text-[13px] font-semibold text-foreground">
+                <tr className="bg-muted text-[13px] font-semibold text-foreground">
                   {visibleColumns.map((col) => {
                     if (col.id === "month") {
                       return (
@@ -355,7 +355,7 @@ function RevenueContent({ revenue }: { revenue: AdminRevenue }) {
                         <td key={col.id} className="px-2.5 py-2.5 text-end tabular-nums">
                           <Amount
                             value={totals.collectedMinor}
-                            className="font-bold text-[#A2E8DD]"
+                            className="font-bold text-lagoon"
                           />
                         </td>
                       );

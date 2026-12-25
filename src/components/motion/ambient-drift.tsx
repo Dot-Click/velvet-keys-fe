@@ -44,7 +44,7 @@ export function AmbientDrift() {
           ease: "easeInOut",
           delay: 4,
         }}
-        className="absolute -bottom-30 right-10 size-160 rounded-full bg-[#8B002B] blur-[160px]"
+        className="absolute -bottom-30 right-10 size-160 rounded-full bg-destructive blur-[160px]"
       />
     </div>
   );

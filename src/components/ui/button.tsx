@@ -9,9 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "btn-shimmer border-primary bg-primary text-primary-foreground font-medium tracking-[0.03em] shadow-[0_4px_20px_rgba(212,175,55,0.18)] hover:-translate-y-0.5 hover:bg-(--primary-hover) hover:shadow-[0_8px_30px_rgba(212,175,55,0.28)] active:translate-y-0",
+          "btn-shimmer border-primary bg-primary text-primary-foreground font-medium tracking-[0.03em] shadow-[0_4px_20px_rgba(243,182,63,0.18)] hover:-translate-y-0.5 hover:bg-(--primary-hover) hover:shadow-[0_8px_30px_rgba(243,182,63,0.28)] active:translate-y-0",
         destructive:
-          "border-destructive bg-destructive text-destructive-foreground font-medium shadow-[0_4px_20px_rgba(139,0,43,0.25)] hover:-translate-y-0.5 hover:bg-[#A00032] hover:shadow-[0_8px_30px_rgba(139,0,43,0.4)] active:translate-y-0",
+          "border-destructive bg-destructive text-destructive-foreground font-medium shadow-[0_4px_20px_rgba(179,32,63,0.25)] hover:-translate-y-0.5 hover:bg-[#A00032] hover:shadow-[0_8px_30px_rgba(179,32,63,0.4)] active:translate-y-0",
         outline:
           "border-border bg-card/60 text-foreground hover:border-primary/50 hover:bg-card hover:text-primary active:translate-y-0",
         secondary:
@@ -24,7 +24,7 @@ const buttonVariants = cva(
           "border-primary/45 bg-transparent text-primary hover:border-primary hover:bg-primary/10 active:translate-y-0",
         /** Operations destructive: ruby outline, never a full ruby fill */
         outlineRuby:
-          "border-[#FF85A1]/45 bg-transparent text-[#FF85A1] hover:border-[#FF85A1] hover:bg-destructive/15 active:translate-y-0",
+          "border-rose/45 bg-transparent text-rose hover:border-rose hover:bg-destructive/15 active:translate-y-0",
       },
       size: {
         default: "h-11 px-6 py-2.5",

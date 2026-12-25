@@ -59,7 +59,7 @@ function NotFound() {
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="space-y-1 rounded-lg border border-border/80 bg-[#121212] p-3.5">
+    <div className="space-y-1 rounded-lg border border-border/80 bg-muted p-3.5">
       <p className="text-label-caps text-muted-foreground">{label}</p>
       <div className="text-sm font-medium tabular-nums">{children}</div>
     </div>
@@ -100,8 +100,8 @@ function PropertyContent({ property }: { property: AdminPropertyRow }) {
         className={cn(
           "h-8 text-xs",
           delisted
-            ? "border-[#A2E8DD]/40 text-[#A2E8DD] hover:bg-[#A2E8DD]/10 hover:text-[#A2E8DD]"
-            : "border-destructive/50 text-[#FF85A1] hover:bg-destructive/15 hover:text-[#FF85A1]",
+            ? "border-lagoon/40 text-lagoon hover:bg-lagoon/10 hover:text-lagoon"
+            : "border-destructive/50 text-rose hover:bg-destructive/15 hover:text-rose",
         )}
       >
         {delisted ? (
@@ -126,7 +126,7 @@ function PropertyContent({ property }: { property: AdminPropertyRow }) {
       {delisted && property.lastModeration && (
         <div
           role="status"
-          className="rounded-lg border border-destructive/50 bg-destructive/15 px-4 py-3 text-[13px] text-[#FF85A1]"
+          className="rounded-lg border border-destructive/50 bg-destructive/15 px-4 py-3 text-[13px] text-rose"
         >
           {t("delistedBanner", {
             date: formatDate(property.lastModeration.at),
@@ -136,9 +136,9 @@ function PropertyContent({ property }: { property: AdminPropertyRow }) {
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-[#121212] px-4 py-4 sm:px-6">
+      <div className="flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-muted px-4 py-4 sm:px-6">
         <div className="min-w-0 space-y-0.5">
-          <p className="truncate font-display text-xl uppercase tracking-[0.08em] text-[#F8F9FA] sm:text-2xl">
+          <p className="truncate font-display text-xl uppercase tracking-[0.08em] text-foreground sm:text-2xl">
             {property.name}
           </p>
           <p className="truncate text-[13px] text-muted-foreground">{property.city}</p>
@@ -168,7 +168,7 @@ function PropertyContent({ property }: { property: AdminPropertyRow }) {
       </div>
 
       <AdminSection title={t("moderationTitle")} aside={toggle}>
-        <div className="space-y-3 rounded-lg border border-border/80 bg-[#121212] p-4">
+        <div className="space-y-3 rounded-lg border border-border/80 bg-muted p-4">
           <div className="flex items-center gap-2">
             <span className="text-xs text-muted-foreground">{t("currentStatus")}</span>
             <ListingBadge status={property.status} />

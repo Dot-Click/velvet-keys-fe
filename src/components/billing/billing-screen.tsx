@@ -113,7 +113,7 @@ function BillingContent({ summary, invoicesPage, controls, emptyIllustration }: 
           <span className="size-2 rounded-full bg-primary" />
           <p className="text-label-caps text-primary">{t("screen.badge")}</p>
         </div>
-        <h1 className="font-display text-3xl uppercase tracking-[0.1em] text-[#F8F9FA] sm:text-4xl">
+        <h1 className="font-display text-3xl uppercase tracking-[0.1em] text-foreground sm:text-4xl">
           {t("screen.title")}
         </h1>
         <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">

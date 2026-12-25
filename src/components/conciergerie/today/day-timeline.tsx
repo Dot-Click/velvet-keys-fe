@@ -96,13 +96,13 @@ export function DayTimeline({
     <section
       aria-labelledby="day-timeline-title"
       className={cn(
-        "flex h-[calc(100dvh-340px)] min-h-[440px] flex-col overflow-hidden rounded-2xl border border-border/70 bg-[#141414]",
+        "flex h-[calc(100dvh-340px)] min-h-[440px] flex-col overflow-hidden rounded-2xl border border-border/70 bg-card",
         className,
       )}
     >
       <div className="space-y-3 border-b border-border/70 px-4 pb-3 pt-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="day-timeline-title" className="font-serif text-xl tracking-normal text-[#F8F9FA]">
+          <h2 id="day-timeline-title" className="font-serif text-xl tracking-normal text-foreground">
             {t("today.day.title")}
           </h2>
           <ListSearch
@@ -147,7 +147,7 @@ export function DayTimeline({
       {done.length > 0 && (
         <Collapsible open={completedOpen} onOpenChange={setCompletedOpen}>
           <CollapsibleTrigger className="flex w-full items-center gap-2 border-b border-border/60 px-4 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground">
-            <Check className="size-3.5 text-[#A2E8DD]" aria-hidden="true" />
+            <Check className="size-3.5 text-lagoon" aria-hidden="true" />
             {t("today.day.completed", { count: done.length })}
             <ChevronDown
               className={cn("ms-auto size-3.5 transition-transform", completedOpen && "rotate-180")}
@@ -158,7 +158,7 @@ export function DayTimeline({
             <ul className="max-h-40 overflow-y-auto border-b border-border/60 py-1">
               {done.map((item) => (
                 <li key={item.id} className="flex h-10 items-center gap-3 px-4 text-xs opacity-60">
-                  <Check className="size-3.5 shrink-0 text-[#A2E8DD]" aria-hidden="true" />
+                  <Check className="size-3.5 shrink-0 text-lagoon" aria-hidden="true" />
                   <span className="min-w-0 flex-1 truncate text-foreground">{titleOf(item)}</span>
                   <span className="hidden truncate text-muted-foreground sm:inline">
                     {item.unitName}
@@ -199,7 +199,7 @@ export function DayTimeline({
           if (group.length === 0) return null;
           return (
             <div key={kind} className="mb-3">
-              <div className="sticky top-0 z-10 flex h-8 items-center gap-2 bg-[#141414]/95 px-2 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
+              <div className="sticky top-0 z-10 flex h-8 items-center gap-2 bg-card/95 px-2 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
                 {t(`today.day.group.${kind}`)}
                 <span className="tabular-nums text-muted-foreground/60">{group.length}</span>
               </div>
@@ -273,8 +273,8 @@ function TimelineRow({
       >
         <div
           className={cn(
-            "group hover-row flex min-h-16 items-center gap-3 rounded-xl border border-border/60 bg-[#181818] px-3 py-2 transition-shadow",
-            highlighted && "ring-2 ring-primary/70 ring-offset-2 ring-offset-[#141414]",
+            "group hover-row flex min-h-16 items-center gap-3 rounded-xl border border-border/60 bg-secondary px-3 py-2 transition-shadow",
+            highlighted && "ring-2 ring-primary/70 ring-offset-2 ring-offset-card",
           )}
         >
           <span
@@ -283,7 +283,7 @@ function TimelineRow({
             <Icon className={cn("size-4", meta.motion)} aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-serif text-[0.95rem] leading-tight text-[#F8F9FA]">
+            <p className="truncate font-serif text-[0.95rem] leading-tight text-foreground">
               {title}
             </p>
             <p className="truncate text-[0.7rem] text-muted-foreground">

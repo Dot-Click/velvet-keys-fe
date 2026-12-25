@@ -36,7 +36,7 @@ export function SubscriptionInvoicesTable({
         <p className="text-label-caps text-primary">{t("screen.invoicesBadge")}</p>
         <h2
           id="billing-invoices"
-          className="font-display text-2xl uppercase tracking-[0.1em] text-[#F8F9FA]"
+          className="font-display text-2xl uppercase tracking-[0.1em] text-foreground"
         >
           {t("screen.invoicesTitle")}
         </h2>
@@ -61,7 +61,7 @@ export function SubscriptionInvoicesTable({
                   "space-y-3 rounded-xl border p-4",
                   invoice.status === "overdue"
                     ? "border-destructive/60 bg-destructive/10 shadow-[inset_3px_0_0_var(--destructive)] rtl:shadow-[inset_-3px_0_0_var(--destructive)]"
-                    : "border-border/80 bg-[#141414]",
+                    : "border-border/80 bg-card",
                 )}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -93,9 +93,9 @@ export function SubscriptionInvoicesTable({
           </ul>
 
           {/* Desktop table */}
-          <div className="relative hidden overflow-x-auto rounded-xl border border-primary/20 bg-[#141414] shadow-2xl md:block">
+          <div className="relative hidden overflow-x-auto rounded-xl border border-primary/20 bg-card shadow-2xl md:block">
             <table className="w-full whitespace-nowrap text-sm">
-              <thead className="border-b border-border/80 bg-[#111111]/95 text-[0.68rem] uppercase tracking-[0.15em] text-muted-foreground">
+              <thead className="border-b border-border/80 bg-muted/95 text-[0.68rem] uppercase tracking-[0.15em] text-muted-foreground">
                 <tr>
                   <th scope="col" className="px-5 py-4 text-start font-medium">
                     {t("screen.colPeriod")}
@@ -141,7 +141,7 @@ export function SubscriptionInvoicesTable({
                     <td
                       className={cn(
                         "px-5 py-4 text-xs",
-                        invoice.status === "overdue" ? "text-[#FF85A1]" : "text-muted-foreground",
+                        invoice.status === "overdue" ? "text-rose" : "text-muted-foreground",
                       )}
                     >
                       {invoice.dueDate ? formatDate(parseDay(invoice.dueDate)) : "—"}

@@ -138,7 +138,7 @@ export function ExpenseDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent className="max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border-primary/30 bg-[#141414] sm:rounded-2xl">
+      <DialogContent className="max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border-primary/30 bg-card sm:rounded-2xl">
         {open && <ExpenseForm expense={expense} onClose={onClose} />}
       </DialogContent>
     </Dialog>
@@ -451,7 +451,7 @@ function ExpenseForm({ expense, onClose }: { expense: Expense | null; onClose: (
       {failure && (
         <p
           role="alert"
-          className="rounded-xl border border-[#FF85A1]/40 bg-destructive/15 p-3 text-xs text-[#FF85A1]"
+          className="rounded-xl border border-rose/40 bg-destructive/15 p-3 text-xs text-rose"
         >
           {failure}
         </p>

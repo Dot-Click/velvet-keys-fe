@@ -11,13 +11,13 @@ const PAGE = 24;
 
 const STATUS: Record<UnitBoardStatus, { ring: string; dot: string; key: string }> = {
   occupied: { ring: "ring-primary", dot: "bg-primary", key: "occupied" },
-  vacant_clean: { ring: "ring-[#A2E8DD]", dot: "bg-[#A2E8DD]", key: "vacantClean" },
+  vacant_clean: { ring: "ring-lagoon", dot: "bg-lagoon", key: "vacantClean" },
   vacant_dirty: {
     ring: "ring-muted-foreground/60",
     dot: "bg-muted-foreground/70",
     key: "vacantDirty",
   },
-  blocked: { ring: "ring-[#FF85A1]", dot: "bg-[#FF85A1]", key: "blocked" },
+  blocked: { ring: "ring-rose", dot: "bg-rose", key: "blocked" },
 };
 const ORDER: UnitBoardStatus[] = ["occupied", "vacant_clean", "vacant_dirty", "blocked"];
 
@@ -31,10 +31,10 @@ export function UnitStatusBoard({ units }: { units: UnitBoardItem[] }) {
   return (
     <section
       aria-labelledby="unit-board-title"
-      className="rounded-2xl border border-border/70 bg-[#141414] p-4"
+      className="rounded-2xl border border-border/70 bg-card p-4"
     >
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 id="unit-board-title" className="font-serif text-lg tracking-normal text-[#F8F9FA]">
+        <h3 id="unit-board-title" className="font-serif text-lg tracking-normal text-foreground">
           {t("today.board.title")}
         </h3>
         <span className="text-xs tabular-nums text-muted-foreground">
@@ -68,7 +68,7 @@ export function UnitStatusBoard({ units }: { units: UnitBoardItem[] }) {
                         type="button"
                         aria-label={label}
                         className={cn(
-                          "group size-11 rounded-lg ring-2 ring-offset-2 ring-offset-[#141414] transition-transform hover:-translate-y-0.5 focus-visible:outline-none",
+                          "group size-11 rounded-lg ring-2 ring-offset-2 ring-offset-card transition-transform hover:-translate-y-0.5 focus-visible:outline-none",
                           status.ring,
                         )}
                       >

@@ -24,7 +24,7 @@ function RadialGauge({ used, total, label }: { used: number; total: number; labe
           cy="50"
           r={radius}
           fill="none"
-          stroke="#D4AF37"
+          stroke="var(--primary)"
           strokeWidth="9"
           strokeLinecap="round"
           strokeDasharray={`${circumference * share} ${circumference}`}
@@ -34,12 +34,12 @@ function RadialGauge({ used, total, label }: { used: number; total: number; labe
           x="50"
           y="49"
           textAnchor="middle"
-          className="fill-[#F8F9FA] text-[15px] font-semibold"
+          className="fill-foreground text-[15px] font-semibold"
           style={{ fontVariantNumeric: "tabular-nums" }}
         >
           {formatNumber(used)} / {formatNumber(total)}
         </text>
-        <text x="50" y="63" textAnchor="middle" className="fill-[#9CA3AF] text-[7px]">
+        <text x="50" y="63" textAnchor="middle" className="fill-muted-foreground text-[7px]">
           {Math.round(share * 100)}%
         </text>
       </svg>
@@ -80,7 +80,7 @@ export function FreeSyncSettings({ freeSync }: { freeSync: FreeSync }) {
       <form
         onSubmit={submit}
         noValidate
-        className="space-y-4 rounded-lg border border-border/80 bg-[#121212] px-4 py-4 xl:col-span-6"
+        className="space-y-4 rounded-lg border border-border/80 bg-muted px-4 py-4 xl:col-span-6"
       >
         <div className="space-y-2">
           <p className="text-2xl font-semibold tabular-nums text-primary">
@@ -110,11 +110,11 @@ export function FreeSyncSettings({ freeSync }: { freeSync: FreeSync }) {
             onChange={(event) => setDraft(event.target.value)}
             aria-invalid={!valid}
             aria-describedby="free-sync-total-hint"
-            className="h-9 border-border/80 bg-[#111111] tabular-nums text-[13px] aria-[invalid=true]:border-destructive"
+            className="h-9 border-border/80 bg-muted tabular-nums text-[13px] aria-[invalid=true]:border-destructive"
           />
           <p
             id="free-sync-total-hint"
-            className={cn("text-xs", valid ? "text-muted-foreground" : "text-[#FF85A1]")}
+            className={cn("text-xs", valid ? "text-muted-foreground" : "text-rose")}
           >
             {valid
               ? t("pricing.freeSync.totalHint", { used: formatNumber(used) })

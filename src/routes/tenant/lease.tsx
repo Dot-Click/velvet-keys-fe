@@ -48,9 +48,9 @@ function LeaseContent({ lease }: { lease: TenantLease }) {
 
   return (
     <>
-      <section className="flex flex-col gap-5 rounded-2xl border border-border/80 bg-[#141414] p-5 shadow-xl sm:flex-row sm:items-center sm:p-6">
+      <section className="flex flex-col gap-5 rounded-2xl border border-border/80 bg-card p-5 shadow-xl sm:flex-row sm:items-center sm:p-6">
         <div className="min-w-0 flex-1 space-y-1.5">
-          <h2 className="font-serif text-2xl text-[#F8F9FA]">{lease.unitName}</h2>
+          <h2 className="font-serif text-2xl text-foreground">{lease.unitName}</h2>
           <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
             <MapPin className="mt-0.5 size-3.5 shrink-0 text-primary/80" aria-hidden="true" />
             <span>{lease.propertyAddress}</span>
@@ -97,7 +97,7 @@ function ContractDownload() {
     return (
       <p
         role="status"
-        className="flex items-center gap-2 rounded-xl border border-border/80 bg-[#141414] px-4 py-3 text-sm text-muted-foreground"
+        className="flex items-center gap-2 rounded-xl border border-border/80 bg-card px-4 py-3 text-sm text-muted-foreground"
       >
         <FileX className="size-4 shrink-0 text-primary/80" aria-hidden="true" />
         {t("lease.noContract")}
@@ -146,9 +146,9 @@ function ContractDownload() {
 
 function Term({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="space-y-1 bg-[#141414] p-5">
+    <div className="space-y-1 bg-card p-5">
       <dt className="text-label-caps text-muted-foreground">{label}</dt>
-      <dd className="text-base text-[#F8F9FA]">{children}</dd>
+      <dd className="text-base text-foreground">{children}</dd>
     </div>
   );
 }
@@ -166,13 +166,13 @@ function ManagerCard({
   return (
     <section
       aria-labelledby="lease-manager"
-      className="space-y-4 rounded-2xl border border-primary/30 bg-gradient-to-br from-[#1A1712] via-[#141414] to-[#121212] p-6 shadow-xl"
+      className="space-y-4 rounded-2xl border border-primary/30 bg-gradient-to-br from-accent-gold via-card to-muted p-6 shadow-xl"
     >
       <div className="space-y-1">
         <h2 id="lease-manager" className="text-label-caps text-primary">
           {t("lease.managedBy")}
         </h2>
-        <p dir="auto" className="font-serif text-2xl text-[#F8F9FA] rtl:text-right">
+        <p dir="auto" className="font-serif text-2xl text-foreground rtl:text-right">
           {managerName}
         </p>
       </div>

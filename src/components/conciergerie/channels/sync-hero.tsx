@@ -49,30 +49,30 @@ export function SyncHero({
   return (
     <section
       aria-label={t("channels.hero.label")}
-      className="relative overflow-hidden rounded-2xl border border-primary/20 bg-[radial-gradient(120%_140%_at_50%_0%,rgba(212,175,55,0.10),transparent_60%),#121212] px-5 py-5 sm:px-8"
+      className="relative overflow-hidden rounded-2xl border border-primary/20 bg-[radial-gradient(120%_140%_at_50%_0%,rgba(243,182,63,0.10),transparent_60%),#121212] px-5 py-5 sm:px-8"
     >
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:gap-10">
         <div className="flex flex-1 items-center gap-3 sm:gap-4" dir="ltr">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-border/70 bg-[#181818]">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-border/70 bg-secondary">
             <ChannelMark platform="airbnb" className="size-7 rounded-md text-sm" />
           </span>
           <SyncLine />
-          <span className="grid size-14 shrink-0 place-items-center rounded-full border border-primary/40 bg-[#17150F] shadow-[0_0_30px_rgba(212,175,55,0.18)]">
+          <span className="grid size-14 shrink-0 place-items-center rounded-full border border-primary/40 bg-accent-gold shadow-[0_0_30px_rgba(243,182,63,0.18)]">
             <LogoMark size="sm" />
           </span>
           <SyncLine delay={0.3} />
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-border/70 bg-[#181818]">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-border/70 bg-secondary">
             <ChannelMark platform="bookingCom" className="size-7 rounded-md text-[0.7rem]" />
           </span>
         </div>
         <div className="space-y-1.5 md:max-w-sm">
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted-foreground">
             <span>
-              <span className="figure-serif me-1 text-2xl text-[#A2E8DD]">{synced}</span>
+              <span className="figure-serif me-1 text-2xl text-lagoon">{synced}</span>
               {t("channels.hero.synced", { count: synced })}
             </span>
             <span aria-hidden="true">·</span>
-            <span className={cn(errors > 0 && "text-[#FF85A1]")}>
+            <span className={cn(errors > 0 && "text-rose")}>
               <span className="figure-serif me-1 text-2xl">{errors}</span>
               {t("channels.hero.errors", { count: errors })}
             </span>

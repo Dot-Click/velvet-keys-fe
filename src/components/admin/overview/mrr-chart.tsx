@@ -12,7 +12,7 @@ import { formatMonth } from "@/lib/currency";
 import { money } from "./format";
 import type { MrrPoint } from "@/types/admin-overview";
 
-const GOLD = "#D4AF37";
+const GOLD = "var(--primary)";
 
 /** MRR excl. VAT over the last 12 months; hover shows the STR / LTR / sync split. */
 export function MrrChart({ history }: { history: MrrPoint[] }) {
@@ -56,7 +56,7 @@ export function MrrChart({ history }: { history: MrrPoint[] }) {
               return (
                 <div
                   dir={i18n.dir()}
-                  className="space-y-1 rounded-lg border border-primary/40 bg-[#141414] p-3 text-xs tabular-nums shadow-2xl"
+                  className="space-y-1 rounded-lg border border-primary/40 bg-card p-3 text-xs tabular-nums shadow-2xl"
                 >
                   <p className="font-semibold text-muted-foreground">
                     {formatMonth(row.month, { style: "long", withYear: true })}
@@ -79,7 +79,7 @@ export function MrrChart({ history }: { history: MrrPoint[] }) {
             stroke={GOLD}
             strokeWidth={2}
             fill="url(#mrr-fill)"
-            activeDot={{ r: 4, fill: GOLD, stroke: "#0B0B0B" }}
+            activeDot={{ r: 4, fill: GOLD, stroke: "var(--background)" }}
           />
         </AreaChart>
       </ResponsiveContainer>

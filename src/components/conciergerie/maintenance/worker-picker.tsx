@@ -46,7 +46,7 @@ export function WorkerMultiPicker({
                 "flex w-full items-center gap-3 rounded-xl border p-2 text-start transition-colors disabled:opacity-60",
                 checked
                   ? "border-primary/60 bg-primary/10"
-                  : "border-border/60 bg-[#121212] hover:border-primary/30",
+                  : "border-border/60 bg-muted hover:border-primary/30",
               )}
             >
               <InitialsAvatar name={worker.name} size="sm" />

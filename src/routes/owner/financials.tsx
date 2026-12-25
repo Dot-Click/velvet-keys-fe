@@ -127,16 +127,16 @@ function OwnerFinancialsContent({
   const otherMinor = otherExpensesMinor(kpis);
   const donutData = React.useMemo(() => {
     const slices = [
-      { name: t("owner:financials.staffPayroll"), value: kpis.payrollMinor, color: "#D4AF37" },
+      { name: t("owner:financials.staffPayroll"), value: kpis.payrollMinor, color: "var(--primary)" },
       {
         name: t("owner:financials.utilitiesInfrastructure"),
         value: kpis.utilitiesMinor,
-        color: "#A2E8DD",
+        color: "var(--lagoon)",
       },
       {
         name: t("owner:financials.repairsMaintenance"),
         value: kpis.repairsMinor,
-        color: "#8B002B",
+        color: "var(--destructive)",
       },
       { name: t("owner:financials.commission"), value: kpis.commissionMinor, color: "#777777" },
     ];
@@ -181,14 +181,14 @@ function OwnerFinancialsContent({
               {t("owner:financials.executiveAccounting")}
             </p>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+          <h1 className="font-display text-3xl sm:text-4xl uppercase tracking-[0.1em] text-foreground">
             {t("owner:financials.title")}
           </h1>
           <p className="text-xs text-muted-foreground">{t("owner:financials.subtitle")}</p>
         </div>
 
         {/* Period Selector Tabs */}
-        <div className="flex items-center gap-1.5 rounded-xl border border-primary/25 bg-[#141414] p-1.5">
+        <div className="flex items-center gap-1.5 rounded-xl border border-primary/25 bg-card p-1.5">
           <button
             type="button"
             onClick={() => setPeriod("this_month")}
@@ -225,7 +225,7 @@ function OwnerFinancialsContent({
 
       {/* Top 3 KPI Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className="rounded-xl border border-primary/25 bg-[#141414] p-6 shadow-xl space-y-2">
+        <div className="rounded-xl border border-primary/25 bg-card p-6 shadow-xl space-y-2">
           <p className="text-label-caps text-muted-foreground">
             {t("owner:financials.portfolioGrossRevenue")}
           </p>
@@ -238,7 +238,7 @@ function OwnerFinancialsContent({
           />
           <p
             className={`text-xs font-mono flex items-center gap-1 ${
-              (grossDelta ?? 0) < 0 ? "text-destructive-foreground" : "text-[#A2E8DD]"
+              (grossDelta ?? 0) < 0 ? "text-destructive-foreground" : "text-lagoon"
             }`}
           >
             {(grossDelta ?? 0) < 0 ? (
@@ -256,11 +256,11 @@ function OwnerFinancialsContent({
           </p>
         </div>
 
-        <div className="rounded-xl border border-destructive/30 bg-[#141414] p-6 shadow-xl space-y-2">
+        <div className="rounded-xl border border-destructive/30 bg-card p-6 shadow-xl space-y-2">
           <p className="text-label-caps text-destructive-foreground">
             {t("owner:financials.totalOperationalOutflow")}
           </p>
-          <p className="font-serif text-3xl sm:text-4xl text-[#F8F9FA] font-light font-tabular">
+          <p className="font-serif text-3xl sm:text-4xl text-foreground font-light font-tabular">
             {money(totalExpenseSum)}
           </p>
           <p className="text-xs text-muted-foreground font-mono">
@@ -284,23 +284,23 @@ function OwnerFinancialsContent({
       {/* Dual Column: Dual-Line Chart (Gold vs Ruby) + Donut Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Revenue vs Expenses Dual-Line Chart (Gold vs Ruby) - 7 cols */}
-        <div className="lg:col-span-7 rounded-xl border border-primary/20 bg-[#141414] p-6 shadow-2xl space-y-6">
+        <div className="lg:col-span-7 rounded-xl border border-primary/20 bg-card p-6 shadow-2xl space-y-6">
           <div className="flex items-center justify-between border-b border-border/80 pb-4">
             <div>
               <p className="text-label-caps text-primary">
                 {t("owner:financials.dualStreamTelemetry")}
               </p>
-              <h2 className="font-display text-xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+              <h2 className="font-display text-xl uppercase tracking-[0.1em] text-foreground">
                 {t("owner:financials.revenueVsExpenses")}
               </h2>
             </div>
             <div className="flex items-center gap-4 text-xs font-mono">
               <span className="flex items-center gap-1.5 text-primary">
-                <span className="size-2 rounded-full bg-[#D4AF37]" />{" "}
+                <span className="size-2 rounded-full bg-primary" />{" "}
                 {t("owner:financials.revenue")}
               </span>
               <span className="flex items-center gap-1.5 text-destructive-foreground">
-                <span className="size-2 rounded-full bg-[#8B002B]" />{" "}
+                <span className="size-2 rounded-full bg-destructive" />{" "}
                 {t("owner:financials.expenses")}
               </span>
             </div>
@@ -332,7 +332,7 @@ function OwnerFinancialsContent({
                       if (active && payload && payload.length) {
                         const d = payload[0]?.payload as (typeof chartData)[number];
                         return (
-                          <div className="rounded-xl border border-primary/40 bg-[#141414] p-3 text-xs font-mono shadow-2xl space-y-1">
+                          <div className="rounded-xl border border-primary/40 bg-card p-3 text-xs font-mono shadow-2xl space-y-1">
                             <p className="text-muted-foreground font-sans font-semibold">
                               {monthLabel(d.month)}
                             </p>
@@ -342,7 +342,7 @@ function OwnerFinancialsContent({
                             <p className="text-destructive-foreground">
                               {t("owner:financials.expenses")}: {money(d.expensesMinor)}
                             </p>
-                            <p className="text-[#A2E8DD] border-t border-border/60 pt-1">
+                            <p className="text-lagoon border-t border-border/60 pt-1">
                               {t("owner:financials.colNetProfit")}: {money(d.netProfitMinor)}
                             </p>
                           </div>
@@ -354,17 +354,17 @@ function OwnerFinancialsContent({
                   <Line
                     type="monotone"
                     dataKey="revenue"
-                    stroke="#D4AF37"
+                    stroke="var(--primary)"
                     strokeWidth={2.5}
-                    dot={{ r: 3, fill: "#D4AF37" }}
+                    dot={{ r: 3, fill: "var(--primary)" }}
                     activeDot={{ r: 6, fill: "#FFF1BE" }}
                   />
                   <Line
                     type="monotone"
                     dataKey="expenses"
-                    stroke="#8B002B"
+                    stroke="var(--destructive)"
                     strokeWidth={2.5}
-                    dot={{ r: 3, fill: "#8B002B" }}
+                    dot={{ r: 3, fill: "var(--destructive)" }}
                     activeDot={{ r: 6, fill: "#FF4D6D" }}
                   />
                 </LineChart>
@@ -374,10 +374,10 @@ function OwnerFinancialsContent({
         </div>
 
         {/* Expense Breakdown Donut (payroll / utilities / repairs / other) - 5 cols */}
-        <div className="lg:col-span-5 rounded-xl border border-primary/20 bg-[#141414] p-6 shadow-2xl space-y-6">
+        <div className="lg:col-span-5 rounded-xl border border-primary/20 bg-card p-6 shadow-2xl space-y-6">
           <div className="border-b border-border/80 pb-4">
             <p className="text-label-caps text-primary">{t("owner:financials.costAllocation")}</p>
-            <h2 className="font-display text-xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+            <h2 className="font-display text-xl uppercase tracking-[0.1em] text-foreground">
               {t("owner:financials.expenseBreakdownDonut")}
             </h2>
           </div>
@@ -440,11 +440,11 @@ function OwnerFinancialsContent({
       </div>
 
       {/* Per-Property Profit Margin Horizontal Bar Ranking */}
-      <section className="rounded-xl border border-primary/20 bg-[#141414] p-6 shadow-2xl space-y-6">
+      <section className="rounded-xl border border-primary/20 bg-card p-6 shadow-2xl space-y-6">
         <div className="flex items-center justify-between border-b border-border/80 pb-4">
           <div>
             <p className="text-label-caps text-primary">{t("owner:financials.yieldLeaderboard")}</p>
-            <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+            <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-foreground">
               {t("owner:financials.marginRanking")}
             </h2>
           </div>
@@ -468,7 +468,7 @@ function OwnerFinancialsContent({
             return (
               <div
                 key={prop.propertyId}
-                className="space-y-2 rounded-lg border border-border/60 bg-[#161616] p-4"
+                className="space-y-2 rounded-lg border border-border/60 bg-muted p-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
@@ -476,7 +476,7 @@ function OwnerFinancialsContent({
                       #{idx + 1}
                     </span>
                     <div>
-                      <p className="font-serif text-base text-[#F8F9FA]">{prop.propertyName}</p>
+                      <p className="font-serif text-base text-foreground">{prop.propertyName}</p>
                       <p className="text-xs text-muted-foreground">
                         {property ? `${unitMixLabel(property.unitCounts)} · ${property.city}` : ""}
                       </p>
@@ -496,7 +496,7 @@ function OwnerFinancialsContent({
                       <span className="text-muted-foreground me-1.5 font-sans">
                         {t("owner:financials.netProfit")}
                       </span>
-                      <span className="text-[#A2E8DD] font-semibold">
+                      <span className="text-lagoon font-semibold">
                         {money(prop.netProfitMinor)}
                       </span>
                     </div>
@@ -509,10 +509,10 @@ function OwnerFinancialsContent({
                 </div>
 
                 {/* Horizontal margin bar */}
-                <div className="h-2 w-full rounded-full bg-[#202020] overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-secondary overflow-hidden">
                   <div
                     style={{ width: `${Math.min(100, Math.max(0, prop.marginPct))}%` }}
-                    className="h-full bg-gradient-to-r from-[#D4AF37] via-[#FFF1BE] to-[#D4AF37]"
+                    className="h-full bg-gradient-to-r from-primary via-sun to-primary"
                   />
                 </div>
               </div>
@@ -522,11 +522,11 @@ function OwnerFinancialsContent({
       </section>
 
       {/* Month-by-Month P&L Table with Expandable Rows */}
-      <section className="rounded-xl border border-primary/20 bg-[#141414] overflow-hidden shadow-2xl space-y-4">
+      <section className="rounded-xl border border-primary/20 bg-card overflow-hidden shadow-2xl space-y-4">
         <div className="p-6 border-b border-border/80 flex items-center justify-between">
           <div>
             <p className="text-label-caps text-primary">{t("owner:financials.ledgerBreakdown")}</p>
-            <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+            <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-foreground">
               {t("owner:financials.monthByMonthLedger")}
             </h2>
           </div>
@@ -537,7 +537,7 @@ function OwnerFinancialsContent({
 
         <TableCards className="relative overflow-x-auto">
           <table className="w-full text-start text-sm font-sans">
-            <thead className="border-b border-border/80 bg-[#111111]/95 text-[0.68rem] uppercase tracking-[0.15em] text-muted-foreground">
+            <thead className="border-b border-border/80 bg-muted/95 text-[0.68rem] uppercase tracking-[0.15em] text-muted-foreground">
               <tr>
                 <th className="py-4 px-6 font-medium text-start">
                   {t("owner:financials.colPeriod")}
@@ -576,7 +576,7 @@ function OwnerFinancialsContent({
                   <React.Fragment key={item.month}>
                     <tr
                       onClick={() => toggleRow(item.month)}
-                      className="group cursor-pointer hover:bg-[#1A1814] transition-colors"
+                      className="group cursor-pointer hover:bg-accent-gold transition-colors"
                     >
                       <td className="py-4 px-6">
                         <div className="flex items-center gap-2">
@@ -585,7 +585,7 @@ function OwnerFinancialsContent({
                               isExpanded ? "rotate-90" : ""
                             }`}
                           />
-                          <span className="font-serif font-semibold text-[#F8F9FA]">
+                          <span className="font-serif font-semibold text-foreground">
                             {monthLabel(item.month)}
                           </span>
                         </div>
@@ -602,7 +602,7 @@ function OwnerFinancialsContent({
                       <td className="py-4 px-6 font-mono text-destructive-foreground">
                         {money(item.repairsMinor)}
                       </td>
-                      <td className="py-4 px-6 font-mono text-[#A2E8DD] font-semibold">
+                      <td className="py-4 px-6 font-mono text-lagoon font-semibold">
                         {money(item.netProfitMinor)}
                       </td>
                       <td className="py-4 px-6 text-end font-mono text-foreground font-medium">
@@ -612,10 +612,10 @@ function OwnerFinancialsContent({
 
                     {/* Expandable row detail */}
                     {isExpanded && (
-                      <tr className="bg-[#111111]/80">
+                      <tr className="bg-muted/80">
                         <td colSpan={7} className="px-8 py-5 border-t border-border/40">
                           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs font-mono">
-                            <div className="rounded border border-border/60 bg-[#161616] p-3 space-y-1">
+                            <div className="rounded border border-border/60 bg-muted p-3 space-y-1">
                               <p className="text-[0.62rem] text-muted-foreground uppercase font-sans">
                                 {t("owner:financials.revenueSurplus")}
                               </p>
@@ -628,7 +628,7 @@ function OwnerFinancialsContent({
                                 })}
                               </p>
                             </div>
-                            <div className="rounded border border-border/60 bg-[#161616] p-3 space-y-1">
+                            <div className="rounded border border-border/60 bg-muted p-3 space-y-1">
                               <p className="text-[0.62rem] text-muted-foreground uppercase font-sans">
                                 {t("owner:financials.operationalOpex")}
                               </p>
@@ -639,11 +639,11 @@ function OwnerFinancialsContent({
                                 {t("owner:financials.directCostOps")}
                               </p>
                             </div>
-                            <div className="rounded border border-border/60 bg-[#161616] p-3 space-y-1">
+                            <div className="rounded border border-border/60 bg-muted p-3 space-y-1">
                               <p className="text-[0.62rem] text-muted-foreground uppercase font-sans">
                                 {t("owner:financials.netMargin")}
                               </p>
-                              <p className="text-base text-[#A2E8DD] font-bold">
+                              <p className="text-base text-lagoon font-bold">
                                 {formatPercent(
                                   item.grossRevenueMinor === 0
                                     ? 0
@@ -654,7 +654,7 @@ function OwnerFinancialsContent({
                                 {t("owner:financials.netPostTaxCashflow")}
                               </p>
                             </div>
-                            <div className="rounded border border-border/60 bg-[#161616] p-3 flex flex-col justify-center">
+                            <div className="rounded border border-border/60 bg-muted p-3 flex flex-col justify-center">
                               <Button
                                 variant="outline"
                                 size="sm"

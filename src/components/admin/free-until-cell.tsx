@@ -36,7 +36,7 @@ export function FreeUntilCell({ freeUntil }: { freeUntil: Partial<Record<OfferPr
               "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[0.7rem] font-medium tabular-nums",
               ended && "border-border/60 text-muted-foreground/80",
               soon && "border-primary/50 bg-primary/10 text-primary",
-              !ended && !soon && "border-border/80 bg-[#161616] text-foreground",
+              !ended && !soon && "border-border/80 bg-muted text-foreground",
             )}
           >
             <span className="text-[0.62rem] font-semibold uppercase tracking-wider">

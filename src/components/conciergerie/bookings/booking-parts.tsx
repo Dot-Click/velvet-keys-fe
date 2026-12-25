@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 import type { Booking, PaymentStatus } from "@/types/str";
 
 const PAYMENT_STYLE: Record<PaymentStatus, string> = {
-  paid: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+  paid: "border-lagoon/40 bg-lagoon/10 text-lagoon",
   partial: "border-primary/40 bg-primary/10 text-primary",
-  unpaid: "border-[#FF85A1]/45 bg-destructive/20 text-[#FF85A1]",
+  unpaid: "border-rose/45 bg-destructive/20 text-rose",
 };
 
 export function PaymentPill({ status }: { status: PaymentStatus }) {
@@ -46,9 +46,9 @@ export function stayStateOf(
 }
 
 const STAY_STYLE: Record<StayState, string> = {
-  cancelled: "border-[#FF85A1]/45 bg-destructive/20 text-[#FF85A1]",
+  cancelled: "border-rose/45 bg-destructive/20 text-rose",
   checkedOut: "border-border/70 text-muted-foreground",
-  checkedIn: "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+  checkedIn: "border-lagoon/40 bg-lagoon/10 text-lagoon",
   modified: "border-primary/40 bg-primary/10 text-primary",
   booked: "border-border/70 text-muted-foreground",
 };
@@ -115,7 +115,7 @@ export function SourceCell({ booking }: { booking: Pick<Booking, "source" | "syn
     <span className="inline-flex items-center gap-2 whitespace-nowrap text-xs">
       <SourceGlyph source={booking.source} />
       {booking.synced ? (
-        <span className="inline-flex items-center gap-1 rounded-full border border-[#A2E8DD]/35 px-2 py-px text-[0.65rem] text-[#A2E8DD]">
+        <span className="inline-flex items-center gap-1 rounded-full border border-lagoon/35 px-2 py-px text-[0.65rem] text-lagoon">
           <RefreshCw className="size-2.5" aria-hidden="true" />
           {t("bookings.synced")}
         </span>
@@ -132,7 +132,7 @@ export function GuestCell({ booking }: { booking: Pick<Booking, "guest"> }) {
     <span className="flex min-w-0 items-center gap-3">
       <InitialsAvatar name={guest.name} size="sm" />
       <span className="min-w-0">
-        <span className="block truncate font-serif text-[0.98rem] text-[#F8F9FA]">
+        <span className="block truncate font-serif text-[0.98rem] text-foreground">
           {guest.name}
         </span>
         <span className="block truncate text-[0.7rem] text-muted-foreground">
@@ -178,7 +178,7 @@ export function BookingCard({ booking, onOpen }: { booking: Booking; onOpen: () 
     <button
       type="button"
       onClick={onOpen}
-      className="group hover-lift flex w-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-[#141414] text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+      className="group hover-lift flex w-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
     >
       <span className="relative block h-36 overflow-hidden">
         <MediaImage
@@ -188,13 +188,13 @@ export function BookingCard({ booking, onOpen }: { booking: Booking; onOpen: () 
           variant="card"
           className="hover-zoom size-full"
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent" />
+        <span className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
         <span className="absolute end-3 top-3 flex flex-col items-end gap-1">
           <PaymentPill status={booking.paymentStatus} />
           {stayStateOf(booking) !== "booked" && <StayStatePill booking={booking} />}
         </span>
         <span className="absolute inset-x-3 bottom-2 min-w-0">
-          <span className="block truncate font-serif text-base text-[#F8F9FA]">
+          <span className="block truncate font-serif text-base text-foreground">
             {booking.unitName}
           </span>
           <span className="block truncate text-[0.7rem] text-muted-foreground">

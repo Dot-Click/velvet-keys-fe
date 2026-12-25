@@ -53,7 +53,7 @@ export function OwnerRepairs({
   ];
 
   return (
-    <div className="rounded-xl border border-destructive/25 bg-[#141414] p-6 shadow-xl space-y-4">
+    <div className="rounded-xl border border-destructive/25 bg-card p-6 shadow-xl space-y-4">
       <div className="flex items-center justify-between border-b border-border/80 pb-3">
         <h3 className="font-display text-lg uppercase tracking-wider text-foreground">
           {t("owner:properties.repairs.title")}
@@ -68,7 +68,7 @@ export function OwnerRepairs({
           <div
             key={stat.label}
             className={cn(
-              "rounded-lg border border-border/60 bg-[#161616] px-3 py-2.5",
+              "rounded-lg border border-border/60 bg-muted px-3 py-2.5",
               stat.accent && "col-span-2",
             )}
           >
@@ -91,7 +91,7 @@ export function OwnerRepairs({
       <div
         role="tablist"
         aria-label={t("owner:properties.repairs.title")}
-        className="grid grid-cols-2 gap-1 rounded-lg border border-border/60 bg-[#111111] p-1"
+        className="grid grid-cols-2 gap-1 rounded-lg border border-border/60 bg-muted p-1"
       >
         {(["open", "history"] as const).map((value) => (
           <button
@@ -134,7 +134,7 @@ export function OwnerRepairs({
               key={ticket.id}
               type="button"
               onClick={() => setSelected(ticket)}
-              className="w-full rounded-lg border border-border/60 bg-[#161616] p-3.5 space-y-1.5 text-start transition-colors hover:border-primary/50 focus-visible:border-primary"
+              className="w-full rounded-lg border border-border/60 bg-muted p-3.5 space-y-1.5 text-start transition-colors hover:border-primary/50 focus-visible:border-primary"
             >
               <span className="flex items-center justify-between gap-2">
                 <span className="truncate text-xs font-semibold text-foreground">

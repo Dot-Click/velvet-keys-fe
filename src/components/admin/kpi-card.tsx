@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 /** A tiny trend line for the last few periods; the last point is today. */
 export function Sparkline({
   values,
-  color = "#D4AF37",
+  color = "var(--primary)",
   className,
 }: {
   values: number[];
@@ -75,7 +75,7 @@ export function DeltaBadge({
     <span
       className={cn(
         "inline-flex items-center gap-0.5 tabular-nums",
-        flat ? "text-muted-foreground" : good ? "text-[#A2E8DD]" : "text-[#FF85A1]",
+        flat ? "text-muted-foreground" : good ? "text-lagoon" : "text-rose",
       )}
     >
       <Icon className="size-3 rtl:-scale-x-100" aria-hidden="true" />
@@ -117,7 +117,7 @@ export function KpiCard({
   return (
     <div
       className={cn(
-        "flex flex-col gap-1 rounded-lg border bg-[#121212] px-4 py-3",
+        "flex flex-col gap-1 rounded-lg border bg-muted px-4 py-3",
         tone === "danger"
           ? "border-destructive/50"
           : highlight
@@ -135,7 +135,7 @@ export function KpiCard({
             cormorant
               ? "font-serif text-2xl font-normal [font-variant-numeric:lining-nums]"
               : "tabular-nums text-xl font-semibold",
-            tone === "danger" ? "text-[#FF85A1]" : highlight ? "text-primary" : "text-[#F8F9FA]",
+            tone === "danger" ? "text-rose" : highlight ? "text-primary" : "text-foreground",
           )}
         >
           {value}
@@ -150,7 +150,7 @@ export function KpiCard({
           <div className="mt-auto pt-1.5">
             <Sparkline
               values={spark}
-              color={sparkColor ?? (tone === "danger" ? "#FF85A1" : "#D4AF37")}
+              color={sparkColor ?? (tone === "danger" ? "var(--rose)" : "var(--primary)")}
             />
           </div>
         )

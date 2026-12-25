@@ -53,7 +53,7 @@ export function ConnectChannelDialog({
 }: ConnectChannelDialogProps) {
   return (
     <Dialog open={Boolean(unit)} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md border-primary/30 bg-[#141414] sm:rounded-2xl">
+      <DialogContent className="max-w-md border-primary/30 bg-card sm:rounded-2xl">
         {unit && (
           <ConnectFlow
             key={`${unit.unitId}:${mode}:${channel}`}
@@ -131,7 +131,7 @@ function ConnectFlow({
 
       {step === "intro" ? (
         <div className="space-y-5">
-          <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-[#161616] p-4">
+          <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-muted p-4">
             <ChannelMark platform={platform} className="size-8 rounded-lg text-sm" />
             <div className="min-w-0 space-y-0.5">
               <p className="font-serif text-base font-semibold text-foreground">{platformName}</p>
@@ -177,7 +177,7 @@ function ConnectFlow({
         <div className="space-y-5 text-center">
           <div
             dir="ltr"
-            className="relative mx-auto grid h-16 w-16 place-items-center rounded-full border-2 border-primary/60 shadow-[0_0_18px_rgba(212,175,55,0.2)]"
+            className="relative mx-auto grid h-16 w-16 place-items-center rounded-full border-2 border-primary/60 shadow-[0_0_18px_rgba(243,182,63,0.2)]"
           >
             <LogoMark size="sm" />
           </div>

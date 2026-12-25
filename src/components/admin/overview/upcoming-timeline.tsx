@@ -13,9 +13,9 @@ import type { UpcomingEvent, UpcomingKind } from "@/types/admin-overview";
 const HORIZON = 30;
 const LANES: UpcomingKind[] = ["free_end", "invoice_due", "read_only"];
 const DOT: Record<UpcomingKind, string> = {
-  free_end: "bg-[#D4AF37] ring-[#D4AF37]/30",
-  invoice_due: "bg-[#B8B8B8] ring-white/15",
-  read_only: "bg-[#8B002B] ring-[#FF85A1]/40",
+  free_end: "bg-primary ring-primary/30",
+  invoice_due: "bg-muted ring-white/15",
+  read_only: "bg-destructive ring-rose/40",
 };
 const ROW = 16;
 const MAX_STACK = 3;
@@ -127,7 +127,7 @@ export function UpcomingTimeline({ events }: { events: UpcomingEvent[] }) {
                     </TooltipTrigger>
                     <TooltipContent
                       dir="ltr"
-                      className="space-y-0.5 border border-border bg-[#141414] text-xs text-foreground"
+                      className="space-y-0.5 border border-border bg-card text-xs text-foreground"
                     >
                       <p className="font-semibold">{event.clientName}</p>
                       <p className="text-muted-foreground">{label(event)}</p>

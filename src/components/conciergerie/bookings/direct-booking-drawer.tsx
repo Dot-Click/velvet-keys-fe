@@ -239,7 +239,7 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
       {/* Live summary */}
       <section
         aria-label={t("bookings.summaryTitle")}
-        className="flex gap-4 rounded-2xl border border-primary/25 bg-[linear-gradient(160deg,rgba(212,175,55,0.08),transparent_60%)] p-3"
+        className="flex gap-4 rounded-2xl border border-primary/25 bg-[linear-gradient(160deg,rgba(243,182,63,0.08),transparent_60%)] p-3"
       >
         {selectedUnit && (
           <MediaImage
@@ -251,7 +251,7 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
           />
         )}
         <div className="min-w-0 flex-1 space-y-1.5">
-          <p className="truncate font-serif text-lg leading-tight text-[#F8F9FA]">
+          <p className="truncate font-serif text-lg leading-tight text-foreground">
             {selectedUnit ? selectedUnit.name : "—"}
           </p>
           <p className="truncate text-xs text-muted-foreground">{selectedProperty?.name}</p>
@@ -337,10 +337,10 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
               onChange={(event) => onGuestName(event.target.value)}
               placeholder={t("bookings.guestNamePlaceholder")}
               aria-invalid={Boolean(errors.name)}
-              className="h-11 border-border/80 bg-[#121212]"
+              className="h-11 border-border/80 bg-muted"
             />
             {errors.name && (
-              <p role="alert" className="text-xs text-[#FF85A1]">
+              <p role="alert" className="text-xs text-rose">
                 {t("bookings.guestNameRequired")}
               </p>
             )}
@@ -357,7 +357,7 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
               </p>
             )}
             {!picked && guestName.trim().length >= 2 && suggestions.length > 0 && (
-              <div className="absolute inset-x-0 top-full z-30 mt-1 max-h-64 space-y-1 overflow-y-auto rounded-xl border border-primary/40 bg-[#141414] p-2 shadow-2xl">
+              <div className="absolute inset-x-0 top-full z-30 mt-1 max-h-64 space-y-1 overflow-y-auto rounded-xl border border-primary/40 bg-card p-2 shadow-2xl">
                 <p className="px-2 py-1 text-[0.62rem] uppercase tracking-wider text-primary">
                   {t("bookings.returningGuest")}
                 </p>
@@ -401,10 +401,10 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
                 }}
                 placeholder={t("bookings.guestEmailPlaceholder")}
                 aria-invalid={Boolean(errors.email)}
-                className="h-11 border-border/80 bg-[#121212]"
+                className="h-11 border-border/80 bg-muted"
               />
               {errors.email && (
-                <p role="alert" className="text-xs text-[#FF85A1]">
+                <p role="alert" className="text-xs text-rose">
                   {t("bookings.guestEmailInvalid")}
                 </p>
               )}
@@ -420,7 +420,7 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
                 readOnly={Boolean(picked)}
                 onChange={(event) => setGuestPhone(event.target.value)}
                 placeholder={t("bookings.guestPhonePlaceholder")}
-                className="h-11 border-border/80 bg-[#121212]"
+                className="h-11 border-border/80 bg-muted"
               />
             </div>
           </div>
@@ -498,7 +498,7 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
                   </div>
                 )}
                 {errors.unit && (
-                  <p role="alert" className="text-xs text-[#FF85A1]">
+                  <p role="alert" className="text-xs text-rose">
                     {t("bookings.unitRequired")}
                   </p>
                 )}
@@ -507,7 +507,7 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
           )}
           <div className="space-y-2">
             <p className="text-label-caps text-muted-foreground">{t("bookings.dates")}</p>
-            <div className="rounded-xl border border-border/70 bg-[#121212] p-3">
+            <div className="rounded-xl border border-border/70 bg-muted p-3">
               <CustomDateRangePicker
                 value={range}
                 onChange={(next) =>
@@ -515,7 +515,7 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
                 }
               />
               {nights === 0 && (
-                <p className="mt-3 flex items-center gap-1.5 text-xs text-[#FF85A1]">
+                <p className="mt-3 flex items-center gap-1.5 text-xs text-rose">
                   <AlertTriangle className="size-4" aria-hidden="true" />
                   {t("bookingDrawer.datesInvalid")}
                 </p>
@@ -536,10 +536,10 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
                 setErrors((current) => ({ ...current, guests: false }));
               }}
               aria-invalid={Boolean(errors.guests)}
-              className="h-11 w-32 border-border/80 bg-[#121212]"
+              className="h-11 w-32 border-border/80 bg-muted"
             />
             {errors.guests && (
-              <p role="alert" className="text-xs text-[#FF85A1]">
+              <p role="alert" className="text-xs text-rose">
                 {t("bookings.guestsInvalid")}
               </p>
             )}
@@ -571,10 +571,10 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
                 setErrors((current) => ({ ...current, amount: false }));
               }}
               aria-invalid={Boolean(errors.amount)}
-              className="h-11 border-border/80 bg-[#121212]"
+              className="h-11 border-border/80 bg-muted"
             />
             {errors.amount && (
-              <p role="alert" className="text-xs text-[#FF85A1]">
+              <p role="alert" className="text-xs text-rose">
                 {t("bookings.amountInvalid")}
               </p>
             )}
@@ -623,7 +623,7 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
               onChange={(event) => setNotes(event.target.value)}
               placeholder={t("bookingDrawer.internalNotesPlaceholder")}
               rows={3}
-              className="border-border/80 bg-[#121212] text-sm"
+              className="border-border/80 bg-muted text-sm"
             />
           </div>
         </div>
@@ -632,7 +632,7 @@ function DirectBookingForm({ onDone }: { onDone: () => void }) {
       {submitError && (
         <p
           role="alert"
-          className="rounded-lg border border-[#FF85A1]/40 bg-destructive/10 p-3 text-xs text-[#FF85A1]"
+          className="rounded-lg border border-rose/40 bg-destructive/10 p-3 text-xs text-rose"
         >
           {t(submitError)}
         </p>
@@ -672,7 +672,7 @@ function RetryNote({ message, onRetry }: { message: string; onRetry: () => void 
       role="alert"
       className="flex items-center justify-between gap-3 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-xs"
     >
-      <span className="text-[#FF85A1]">{message}</span>
+      <span className="text-rose">{message}</span>
       <Button type="button" variant="ghost" size="sm" onClick={onRetry} className="h-8 text-xs">
         <RotateCcw className="size-3.5" aria-hidden="true" />
         {t("states.retry")}
@@ -704,7 +704,7 @@ function PropertyChoice({
             "h-9 max-w-full truncate rounded-lg border px-3 text-xs transition-colors",
             value === property.id
               ? "border-primary/70 bg-primary/10 text-primary"
-              : "border-border/60 bg-[#121212] text-muted-foreground hover:text-foreground",
+              : "border-border/60 bg-muted text-muted-foreground hover:text-foreground",
           )}
         >
           {property.name}
@@ -733,7 +733,7 @@ function UnitChoice({
         "group flex w-full items-center gap-3 rounded-xl border p-2 text-start transition-colors",
         selected
           ? "border-primary/70 bg-primary/10"
-          : "border-border/60 bg-[#141414] hover:border-primary/40",
+          : "border-border/60 bg-card hover:border-primary/40",
       )}
     >
       <MediaImage
@@ -783,7 +783,7 @@ function Choice<T extends string>({
               "h-9 rounded-lg border text-xs transition-colors",
               value === option.value
                 ? "border-primary/70 bg-primary/12 text-primary"
-                : "border-border/60 bg-[#121212] text-muted-foreground hover:text-foreground",
+                : "border-border/60 bg-muted text-muted-foreground hover:text-foreground",
             )}
           >
             {option.label}

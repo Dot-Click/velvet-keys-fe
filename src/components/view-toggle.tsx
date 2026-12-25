@@ -31,7 +31,7 @@ export function ViewToggle({
       role="radiogroup"
       aria-label={t("listControls.viewLabel")}
       className={cn(
-        "flex items-center gap-0.5 rounded-lg border border-border/70 bg-[#121212] p-0.5",
+        "flex items-center gap-0.5 rounded-lg border border-border/70 bg-muted p-0.5",
         className,
       )}
     >

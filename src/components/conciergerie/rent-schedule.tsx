@@ -81,7 +81,7 @@ export function RentSchedule({
           size="sm"
           disabled={pending === row.period}
           onClick={() => receive(row)}
-          className="h-8 rounded-lg border-[#A2E8DD] bg-[#A2E8DD] text-[0.68rem] font-semibold uppercase tracking-wider text-[#0B0B0B] shadow-none hover:bg-[#A2E8DD] hover:shadow-none hover:brightness-110"
+          className="h-8 rounded-lg border-lagoon bg-lagoon text-[0.68rem] font-semibold uppercase tracking-wider text-background shadow-none hover:bg-lagoon hover:shadow-none hover:brightness-110"
         >
           <Check className="size-3.5" aria-hidden="true" />
           {t("today.markReceived")}
@@ -116,7 +116,7 @@ export function RentSchedule({
               "space-y-3 rounded-xl border p-4",
               row.status === "late"
                 ? "border-destructive/50 bg-[#1C1215]"
-                : "border-border/70 bg-[#161616]",
+                : "border-border/70 bg-muted",
               row.period === current && "ring-1 ring-primary/40",
             )}
           >
@@ -143,9 +143,9 @@ export function RentSchedule({
       </ul>
 
       {/* Desktop table */}
-      <div className="relative hidden overflow-x-auto rounded-xl border border-primary/20 bg-[#141414] md:block">
+      <div className="relative hidden overflow-x-auto rounded-xl border border-primary/20 bg-card md:block">
         <table className="w-full whitespace-nowrap text-sm">
-          <thead className="border-b border-border/80 bg-[#111111]/95 text-[0.68rem] uppercase tracking-[0.15em] text-muted-foreground">
+          <thead className="border-b border-border/80 bg-muted/95 text-[0.68rem] uppercase tracking-[0.15em] text-muted-foreground">
             <tr>
               <th scope="col" className="px-4 py-3 text-start font-medium">
                 {t("leaseDetail.colMonth")}

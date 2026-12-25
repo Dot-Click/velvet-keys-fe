@@ -21,7 +21,7 @@ import { toISODate } from "@/lib/dates";
 import type { AdminInvoiceListItem } from "@/types/platform-admin";
 
 const FIELD_LABEL = "text-label-caps text-muted-foreground";
-const FIELD_ERROR = "text-xs text-[#FF85A1]";
+const FIELD_ERROR = "text-xs text-rose";
 
 /**
  * Records the same bank transfer date and reference against several invoices at once. The
@@ -95,7 +95,7 @@ export function BulkMarkPaidDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-lg rounded-xl border-border/80 bg-[#141414] text-[13px]">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-lg rounded-xl border-border/80 bg-card text-[13px]">
         <form onSubmit={submit} className="space-y-5" noValidate>
           <DialogHeader className="space-y-2 text-start">
             <DialogTitle className="font-display text-lg uppercase tracking-[0.08em]">
@@ -106,7 +106,7 @@ export function BulkMarkPaidDialog({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="max-h-48 space-y-1.5 overflow-y-auto rounded-lg border border-border/80 bg-[#111111] p-2.5">
+          <div className="max-h-48 space-y-1.5 overflow-y-auto rounded-lg border border-border/80 bg-muted p-2.5">
             <div className="grid grid-cols-[1fr_1fr_auto] gap-2 px-1 text-[0.65rem] uppercase tracking-wider text-muted-foreground">
               <span>{t("bulk.invoice")}</span>
               <span>{t("bulk.client")}</span>
@@ -141,7 +141,7 @@ export function BulkMarkPaidDialog({
               value={paidOn}
               maxDate={toISODate(today())}
               onChange={(date) => setPaidOn(date ? toISODate(date) : "")}
-              className="h-9 border-border/80 bg-[#111111] text-[13px]"
+              className="h-9 border-border/80 bg-muted text-[13px]"
             />
           </div>
 
@@ -158,7 +158,7 @@ export function BulkMarkPaidDialog({
               aria-invalid={attempted && !referenceValid}
               autoComplete="off"
               dir="auto"
-              className="h-9 border-border/80 bg-[#111111] text-[13px] aria-[invalid=true]:border-destructive"
+              className="h-9 border-border/80 bg-muted text-[13px] aria-[invalid=true]:border-destructive"
             />
             {attempted && !referenceValid && (
               <p className={FIELD_ERROR}>

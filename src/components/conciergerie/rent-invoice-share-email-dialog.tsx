@@ -57,7 +57,7 @@ export function RentInvoiceShareEmailDialog({
 
   return (
     <Dialog open={Boolean(invoice)} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-sm rounded-2xl border-primary/30 bg-[#141414]">
+      <DialogContent className="max-w-sm rounded-2xl border-primary/30 bg-card">
         <DialogHeader>
           <DialogTitle className="font-display text-lg uppercase tracking-[0.1em] text-foreground">
             {t("rentInvoices.shareEmailDialogTitle", { number: invoice?.number ?? "" })}
@@ -76,7 +76,7 @@ export function RentInvoiceShareEmailDialog({
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="h-10 border-border/80 bg-[#161616] text-sm"
+            className="h-10 border-border/80 bg-muted text-sm"
           />
         </div>
 

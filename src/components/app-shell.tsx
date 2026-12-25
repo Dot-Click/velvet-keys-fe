@@ -113,18 +113,18 @@ const ACCENT_CLASSES = {
     dot: "bg-primary",
     badge: "border-primary/25 bg-primary/5 text-primary",
     menuBadge: "border-primary/20 bg-primary/10 text-primary",
-    activeItem: "!bg-[#1C1A14] !text-primary font-medium",
-    activePill: "bg-primary shadow-[0_0_14px_rgba(212,175,55,0.8)]",
+    activeItem: "!bg-accent-gold !text-primary font-medium",
+    activePill: "bg-primary shadow-[0_0_14px_rgba(243,182,63,0.8)]",
     mobileActive: "!text-primary font-semibold",
   },
   teal: {
-    text: "text-[#A2E8DD]",
-    dot: "bg-[#A2E8DD]",
-    badge: "border-[#A2E8DD]/25 bg-[#A2E8DD]/5 text-[#A2E8DD]",
-    menuBadge: "border-[#A2E8DD]/20 bg-[#A2E8DD]/10 text-[#A2E8DD]",
-    activeItem: "!bg-[#121A18] !text-[#A2E8DD] font-medium",
-    activePill: "bg-[#A2E8DD] shadow-[0_0_14px_rgba(162,232,221,0.8)]",
-    mobileActive: "!text-[#A2E8DD] font-semibold",
+    text: "text-lagoon",
+    dot: "bg-lagoon",
+    badge: "border-lagoon/25 bg-lagoon/5 text-lagoon",
+    menuBadge: "border-lagoon/20 bg-lagoon/10 text-lagoon",
+    activeItem: "!bg-accent-lagoon !text-lagoon font-medium",
+    activePill: "bg-lagoon shadow-[0_0_14px_rgba(27,111,102,0.8)]",
+    mobileActive: "!text-lagoon font-semibold",
   },
 } as const;
 
@@ -164,8 +164,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
 function AppShellSkeleton() {
   return (
-    <div className="min-h-dvh bg-[#0B0B0B] luxury-canvas" aria-busy="true">
-      <aside className="fixed inset-y-0 start-0 hidden w-68 flex-col gap-4 border-e border-sidebar-border bg-[#0D0D0D]/95 p-6 lg:flex">
+    <div className="min-h-dvh bg-background luxury-canvas" aria-busy="true">
+      <aside className="fixed inset-y-0 start-0 hidden w-68 flex-col gap-4 border-e border-sidebar-border bg-sidebar/95 p-6 lg:flex">
         <div className="gold-skeleton h-9 w-40" />
         <div className="gold-skeleton mt-4 h-6 w-32 rounded-full" />
         <div className="mt-6 space-y-2.5">
@@ -254,7 +254,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
     <div
       ref={shellRef}
       data-shell={ops ? "operations" : undefined}
-      className="min-h-dvh bg-[#0B0B0B] text-foreground luxury-canvas"
+      className="min-h-dvh bg-background text-foreground luxury-canvas"
     >
       {/* Texture noise & hairline subtle grid */}
       <div className="fixed inset-0 pointer-events-none texture-vein opacity-60 z-0" />
@@ -296,7 +296,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
           <aside
             data-collapsed={collapsed}
             className={cn(
-              "fixed inset-y-0 start-0 z-40 hidden flex-col border-e border-sidebar-border bg-[#0D0D0D]/95 backdrop-blur-xl transition-[width] duration-300 ease-out lg:flex",
+              "fixed inset-y-0 start-0 z-40 hidden flex-col border-e border-sidebar-border bg-sidebar/95 backdrop-blur-xl transition-[width] duration-300 ease-out lg:flex",
               collapsed ? "w-[4.5rem]" : "w-68",
             )}
           >
@@ -308,7 +308,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
                   onClick={toggleSidebar}
                   aria-label={t(collapsed ? "nav.expandSidebar" : "nav.collapseSidebar")}
                   aria-expanded={!collapsed}
-                  className="absolute -end-3 top-[1.6rem] z-50 grid size-6 place-items-center rounded-full border border-sidebar-border bg-[#141414] text-muted-foreground shadow-lg transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                  className="absolute -end-3 top-[1.6rem] z-50 grid size-6 place-items-center rounded-full border border-sidebar-border bg-card text-muted-foreground shadow-lg transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 >
                   {collapsed ? (
                     <PanelLeftOpen className="size-3.5 rtl:rotate-180" aria-hidden />
@@ -390,7 +390,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
                           collapsed ? "justify-center px-0" : "justify-start px-3.5",
                           active
                             ? accent.activeItem
-                            : "text-muted-foreground hover:bg-[#161616] hover:text-foreground",
+                            : "text-muted-foreground hover:bg-muted hover:text-foreground",
                         )}
                       >
                         <Link
@@ -459,13 +459,13 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
                 <button
                   type="button"
                   onClick={() => setCommandPaletteOpen(true)}
-                  className="flex w-full items-center justify-between rounded-lg border border-border/60 bg-[#141414]/70 px-3 py-2 text-xs text-muted-foreground hover:border-primary/40 hover:text-foreground transition-all duration-200"
+                  className="flex w-full items-center justify-between rounded-lg border border-border/60 bg-card/70 px-3 py-2 text-xs text-muted-foreground hover:border-primary/40 hover:text-foreground transition-all duration-200"
                 >
                   <span className="flex items-center gap-2">
                     <Search className="size-3.5" />
                     <span>{t("nav.searchCommands")}</span>
                   </span>
-                  <kbd className="rounded border border-border/70 bg-[#0B0B0B] px-1.5 py-0.5 text-[0.62rem] font-mono text-muted-foreground">
+                  <kbd className="rounded border border-border/70 bg-background px-1.5 py-0.5 text-[0.62rem] font-mono text-muted-foreground">
                     ⌘K
                   </kbd>
                 </button>
@@ -493,7 +493,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
           {/* Top bar */}
           <header
             className={cn(
-              "flex items-center justify-between gap-4 border-b border-border/80 bg-[#0B0B0B]/90 backdrop-blur-xl",
+              "flex items-center justify-between gap-4 border-b border-border/80 bg-background/90 backdrop-blur-xl",
               ops ? "h-16 px-4 sm:px-6 lg:px-8" : "min-h-20 px-4 py-3.5 sm:px-8 lg:px-12",
             )}
           >
@@ -526,7 +526,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
                   </SelectTrigger>
                   <SelectContent
                     align="start"
-                    className="w-84 border-border bg-[#141414] shadow-2xl"
+                    className="w-84 border-border bg-card shadow-2xl"
                   >
                     <SelectGroup>
                       <SelectLabel className="text-[0.65rem] uppercase tracking-wider text-muted-foreground px-3 py-1.5">
@@ -579,7 +579,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
                 onClick={() => setCommandPaletteOpen(true)}
                 aria-label={t("nav.searchCommands")}
                 className={cn(
-                  "h-9 items-center gap-2 border-border/70 bg-[#141414]/60 px-3 text-xs text-muted-foreground hover:border-primary/40 hover:text-foreground",
+                  "h-9 items-center gap-2 border-border/70 bg-card/60 px-3 text-xs text-muted-foreground hover:border-primary/40 hover:text-foreground",
                   ops ? "inline-flex md:min-w-56 md:justify-between" : "hidden sm:inline-flex",
                 )}
               >
@@ -612,7 +612,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
                     aria-label={t("nav.userMenu")}
                   >
                     <Avatar className="size-8 border border-primary/40 ring-1 ring-primary/20">
-                      <AvatarFallback className="bg-[#1C1A14] text-xs font-semibold text-primary">
+                      <AvatarFallback className="bg-accent-gold text-xs font-semibold text-primary">
                         {initials}
                       </AvatarFallback>
                     </Avatar>
@@ -629,7 +629,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="end"
-                  className="w-68 border-border bg-[#141414] p-2 shadow-2xl"
+                  className="w-68 border-border bg-card p-2 shadow-2xl"
                 >
                   <div className="px-2.5 py-2">
                     <p className="font-display text-xs font-semibold uppercase tracking-wider text-foreground">
@@ -702,7 +702,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
       {/* Mobile Navigation Bar */}
       {!ops && showMobileNav && (
         <nav
-          className="fixed inset-x-0 bottom-0 z-50 grid h-20 border-t border-sidebar-border bg-[#0D0D0D]/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-50 grid h-20 border-t border-sidebar-border bg-sidebar/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
           style={{ gridTemplateColumns: `repeat(${mobileColumns}, minmax(0, 1fr))` }}
           aria-label={t("nav.mobileNavigation")}
         >
@@ -746,7 +746,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetContent
             side="bottom"
-            className="max-h-[85vh] overflow-y-auto rounded-t-2xl border-sidebar-border bg-[#0D0D0D] px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-6"
+            className="max-h-[85vh] overflow-y-auto rounded-t-2xl border-sidebar-border bg-sidebar px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-6"
           >
             <SheetTitle className="font-display text-base uppercase tracking-[0.14em] text-foreground">
               {t("nav.menu")}
@@ -769,7 +769,7 @@ function AppShellFrame({ profile, children }: { profile: AuthProfile; children: 
                         className={`flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center text-[0.62rem] font-medium uppercase tracking-[0.08em] ${
                           isActive(item)
                             ? `${accent.badge} ${accent.text}`
-                            : "border-border/60 bg-[#141414] text-muted-foreground hover:text-foreground"
+                            : "border-border/60 bg-card text-muted-foreground hover:text-foreground"
                         }`}
                       >
                         <item.icon className="size-5" />

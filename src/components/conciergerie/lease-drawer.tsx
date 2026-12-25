@@ -70,9 +70,9 @@ function LeaseBody({ detail }: { detail: LeaseDetail }) {
 
   return (
     <div className="space-y-6">
-      <div className="relative h-40 w-full overflow-hidden rounded-xl border border-[#A2E8DD]/30">
+      <div className="relative h-40 w-full overflow-hidden rounded-xl border border-lagoon/30">
         <MediaImage kind="unit" id={detail.unitId} name={detail.unitName} variant="card" className="size-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
       </div>
 
       {endingSoon && (
@@ -82,7 +82,7 @@ function LeaseBody({ detail }: { detail: LeaseDetail }) {
         </p>
       )}
 
-      <section className="space-y-2 rounded-lg border border-border/80 bg-[#161616] p-4">
+      <section className="space-y-2 rounded-lg border border-border/80 bg-muted p-4">
         <h4 className="text-label-caps text-muted-foreground">{t("leaseDrawer.tenant")}</h4>
         <p className="font-serif text-base font-semibold text-foreground">{tenant.name}</p>
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -101,7 +101,7 @@ function LeaseBody({ detail }: { detail: LeaseDetail }) {
         )}
       </section>
 
-      <section className="space-y-3 rounded-lg border border-border/80 bg-[#161616] p-4">
+      <section className="space-y-3 rounded-lg border border-border/80 bg-muted p-4">
         <h4 className="text-label-caps text-muted-foreground">{t("leaseDrawer.terms")}</h4>
         <dl className="grid grid-cols-2 gap-3 text-xs">
           <div className="col-span-2 space-y-0.5">
@@ -119,7 +119,7 @@ function LeaseBody({ detail }: { detail: LeaseDetail }) {
             <dt className="text-[0.65rem] uppercase tracking-wider text-muted-foreground">
               {t("leaseDrawer.monthlyRent")}
             </dt>
-            <dd className="font-mono text-sm font-semibold text-[#A2E8DD]">
+            <dd className="font-mono text-sm font-semibold text-lagoon">
               {formatMoney(detail.monthlyRentMinor, detail.currency)}
             </dd>
           </div>
@@ -141,7 +141,7 @@ function LeaseBody({ detail }: { detail: LeaseDetail }) {
             {t("leaseDrawer.noInvoices")}
           </p>
         ) : (
-          <ul className="divide-y divide-border/60 rounded-lg border border-border/80 bg-[#161616]">
+          <ul className="divide-y divide-border/60 rounded-lg border border-border/80 bg-muted">
             {recent.map((row: RentScheduleRow) => (
               <li key={row.period} className="flex items-center justify-between gap-3 p-3">
                 <div className="min-w-0">

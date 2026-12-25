@@ -58,7 +58,7 @@ export function CommandPalette({ open, onOpenChange, onQuickAction }: CommandPal
   const sections = profile ? getNavSections(profile) : [];
   const hasOperations = profile ? canAccessOperations(profile) : false;
   const iconAccent =
-    profile && roleAccent(profile.role) === "teal" ? "text-[#A2E8DD]" : "text-primary";
+    profile && roleAccent(profile.role) === "teal" ? "text-lagoon" : "text-primary";
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -78,7 +78,7 @@ export function CommandPalette({ open, onOpenChange, onQuickAction }: CommandPal
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <div className="relative border border-primary/30 bg-[#141414] shadow-[0_24px_64px_rgba(0,0,0,0.9)] overflow-hidden rounded-xl">
+      <div className="relative border border-primary/30 bg-card shadow-[0_24px_64px_rgba(120,80,20,0.14)] overflow-hidden rounded-xl">
         <CommandInput placeholder={t("common:commandPalette.searchPlaceholder")} />
         <CommandList className="max-h-96 py-2 text-foreground">
           <CommandEmpty className="py-6 text-center text-xs text-muted-foreground">

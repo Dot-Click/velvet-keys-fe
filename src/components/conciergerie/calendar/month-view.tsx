@@ -31,8 +31,8 @@ export function MonthView({
   const stays = items.filter((item) => item.kind === "stay");
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-border/70 bg-[#101010]">
-      <div className="grid grid-cols-7 border-b border-border/70 bg-[#121212] text-center text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-border/70 bg-muted">
+      <div className="grid grid-cols-7 border-b border-border/70 bg-muted text-center text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground">
         {days.slice(0, 7).map((day) => (
           <div key={toISODate(day)} className="py-2">
             {formatDateFields(day, { weekday: "short" })}
@@ -62,15 +62,15 @@ export function MonthView({
               })}
               className={cn(
                 "group flex flex-col gap-1.5 border-b border-e border-border/40 p-2 text-start transition-colors hover:bg-primary/[0.04]",
-                weekend && "bg-[#C8964A]/[0.03]",
+                weekend && "bg-accent-gold/[0.03]",
                 outside && "opacity-40",
-                isToday && "ring-1 ring-inset ring-[#A2E8DD]/60",
+                isToday && "ring-1 ring-inset ring-lagoon/60",
               )}
             >
               <span
                 className={cn(
                   "text-sm tabular-nums",
-                  isToday ? "font-semibold text-[#A2E8DD]" : "text-foreground",
+                  isToday ? "font-semibold text-lagoon" : "text-foreground",
                 )}
               >
                 {formatDateFields(day, { day: "numeric" })}
@@ -85,10 +85,10 @@ export function MonthView({
               </span>
               <span className="flex flex-wrap gap-1" aria-hidden="true">
                 {Array.from({ length: Math.min(departures, MAX_DOTS) }, (_, index) => (
-                  <span key={`out-${index}`} className="size-1.5 rounded-full bg-[#A2E8DD]" />
+                  <span key={`out-${index}`} className="size-1.5 rounded-full bg-lagoon" />
                 ))}
                 {departures > MAX_DOTS && (
-                  <span className="text-[0.55rem] text-[#A2E8DD]">+{departures - MAX_DOTS}</span>
+                  <span className="text-[0.55rem] text-lagoon">+{departures - MAX_DOTS}</span>
                 )}
               </span>
             </button>
@@ -101,7 +101,7 @@ export function MonthView({
           {t("calendar.checkIns")}
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-[#A2E8DD]" aria-hidden="true" />
+          <span className="size-1.5 rounded-full bg-lagoon" aria-hidden="true" />
           {t("calendar.checkOuts")}
         </span>
       </div>

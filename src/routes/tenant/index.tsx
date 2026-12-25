@@ -91,12 +91,12 @@ function MyHomeCard({ home }: { home: TenantHome }) {
   return (
     <section
       aria-labelledby="my-home"
-      className="overflow-hidden rounded-2xl border border-border/80 bg-[#141414] shadow-xl"
+      className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xl"
     >
-      <div className="relative aspect-[16/10] bg-[#111111]" />
+      <div className="relative aspect-[16/10] bg-muted" />
       <div className="space-y-2 p-6">
         <p className="text-label-caps text-primary">{t("home.myHome")}</p>
-        <h2 id="my-home" className="font-serif text-2xl text-[#F8F9FA]">
+        <h2 id="my-home" className="font-serif text-2xl text-foreground">
           {home.unitName}
         </h2>
         <p className="flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
@@ -121,7 +121,7 @@ function NextRentCard({
   return (
     <section
       aria-labelledby="next-rent"
-      className="flex flex-col justify-between gap-6 rounded-2xl border border-primary/30 bg-[#141414] p-6 shadow-xl"
+      className="flex flex-col justify-between gap-6 rounded-2xl border border-primary/30 bg-card p-6 shadow-xl"
     >
       <div className="space-y-1.5">
         <h2 id="next-rent" className="text-label-caps text-primary">
@@ -138,7 +138,7 @@ function NextRentCard({
 
       {nextRent ? (
         <div className="space-y-4">
-          <p className="font-serif text-4xl font-light text-[#F8F9FA] sm:text-5xl">
+          <p className="font-serif text-4xl font-light text-foreground sm:text-5xl">
             {formatMoney(nextRent.amountMinor, nextRent.currency)}
           </p>
           <div className="flex flex-wrap items-center gap-3">
@@ -149,7 +149,7 @@ function NextRentCard({
           </div>
         </div>
       ) : (
-        <p className="flex items-center gap-2.5 font-serif text-xl text-[#A2E8DD]">
+        <p className="flex items-center gap-2.5 font-serif text-xl text-lagoon">
           <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" />
           {t("home.allPaid")}
         </p>
@@ -192,13 +192,13 @@ function Shortcuts({ unpaid }: { unpaid: number }) {
         <Link
           key={shortcut.to}
           to={shortcut.to}
-          className="group flex items-center gap-4 rounded-2xl border border-border/80 bg-[#141414] p-5 transition-colors hover:border-primary/50"
+          className="group flex items-center gap-4 rounded-2xl border border-border/80 bg-card p-5 transition-colors hover:border-primary/50"
         >
           <span className="grid size-11 shrink-0 place-items-center rounded-full border border-primary/30 bg-primary/5 text-primary">
             <shortcut.icon className="size-5" aria-hidden="true" />
           </span>
           <span className="min-w-0 flex-1 space-y-0.5">
-            <span className="block font-serif text-lg text-[#F8F9FA]">{shortcut.title}</span>
+            <span className="block font-serif text-lg text-foreground">{shortcut.title}</span>
             <span className="block text-xs text-muted-foreground">{shortcut.body}</span>
           </span>
           <ChevronRight

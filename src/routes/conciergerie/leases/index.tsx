@@ -160,7 +160,7 @@ function LeasesContent({
       header: t("leases.colRent"),
       align: "end",
       cell: (lease) => (
-        <span dir="ltr" className="whitespace-nowrap tabular-nums text-[#A2E8DD]">
+        <span dir="ltr" className="whitespace-nowrap tabular-nums text-lagoon">
           {formatMoney(lease.monthlyRentMinor, lease.currency)}
         </span>
       ),
@@ -172,7 +172,7 @@ function LeasesContent({
         lease.nextDueDate ? (
           <span className="block whitespace-nowrap text-xs">
             <span
-              className={lease.nextDueStatus === "late" ? "block text-[#FF85A1]" : "block text-foreground"}
+              className={lease.nextDueStatus === "late" ? "block text-rose" : "block text-foreground"}
             >
               {formatDate(parseDay(lease.nextDueDate))}
             </span>
@@ -255,7 +255,7 @@ function UnitCell({ lease }: { lease: Lease }) {
         <MediaImage kind="unit" id={lease.unitId} name={lease.unitName} variant="thumb" className="hover-zoom size-10 shrink-0 rounded-lg" />
       </span>
       <span className="min-w-0">
-        <span className="block truncate font-serif text-[0.98rem] text-[#F8F9FA]">
+        <span className="block truncate font-serif text-[0.98rem] text-foreground">
           {lease.unitName}
         </span>
         <span className="block truncate text-[0.7rem] text-muted-foreground">

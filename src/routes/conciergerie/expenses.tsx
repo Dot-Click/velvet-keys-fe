@@ -233,7 +233,7 @@ function ExpensesPage() {
                       event.stopPropagation();
                       setToDelete(row);
                     }}
-                    className="size-8 text-muted-foreground hover:text-[#FF85A1]"
+                    className="size-8 text-muted-foreground hover:text-rose"
                   >
                     <Trash2 className="size-3.5" aria-hidden="true" />
                   </Button>
@@ -318,7 +318,7 @@ function ExpensesPage() {
               {active && (
                 <motion.span
                   layoutId="expensesTab"
-                  className="absolute inset-x-0 -bottom-px h-[2px] rounded-full bg-primary shadow-[0_0_12px_rgba(212,175,55,0.7)]"
+                  className="absolute inset-x-0 -bottom-px h-[2px] rounded-full bg-primary shadow-[0_0_12px_rgba(243,182,63,0.7)]"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -329,7 +329,7 @@ function ExpensesPage() {
 
       {tab === "utilities" && (
         <section className="space-y-3">
-          <h2 className="font-serif text-xl tracking-normal text-[#F8F9FA]">
+          <h2 className="font-serif text-xl tracking-normal text-foreground">
             {t("expenses.utilitiesTitle")}
           </h2>
           {utilities.isError ? (
@@ -358,7 +358,7 @@ function ExpensesPage() {
 
       <section className="space-y-3">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-          <h2 className="font-serif text-xl tracking-normal text-[#F8F9FA]">
+          <h2 className="font-serif text-xl tracking-normal text-foreground">
             {t("expenses.ledgerTitle")}
           </h2>
           <div className="flex flex-wrap items-center gap-2">
@@ -373,7 +373,7 @@ function ExpensesPage() {
             >
               <SelectTrigger
                 aria-label={t("expenses.colProperty")}
-                className="h-9 w-44 border-border/80 bg-[#121212] text-[13px]"
+                className="h-9 w-44 border-border/80 bg-muted text-[13px]"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -397,7 +397,7 @@ function ExpensesPage() {
             >
               <SelectTrigger
                 aria-label={t("expenses.colStatus")}
-                className="h-9 w-36 border-border/80 bg-[#121212] text-[13px]"
+                className="h-9 w-36 border-border/80 bg-muted text-[13px]"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -456,7 +456,7 @@ function ExpensesPage() {
       />
 
       <AlertDialog open={toDelete !== null} onOpenChange={(open) => !open && setToDelete(null)}>
-        <AlertDialogContent className="rounded-2xl border-primary/30 bg-[#141414]">
+        <AlertDialogContent className="rounded-2xl border-primary/30 bg-card">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("expenses.deleteTitle")}</AlertDialogTitle>
             <AlertDialogDescription>

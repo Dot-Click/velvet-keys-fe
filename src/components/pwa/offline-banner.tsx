@@ -9,7 +9,7 @@ export function OfflineBanner() {
   if (online) return null;
 
   return (
-    <div role="status" className="border-b border-primary/40 bg-[#141414] text-foreground">
+    <div role="status" className="border-b border-primary/40 bg-card text-foreground">
       <div className="flex items-center gap-2.5 px-4 py-1.5 sm:px-8 lg:px-12">
         <WifiOff className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
         <p className="min-w-0 flex-1 text-xs font-medium">{t("pwa.offline.banner")}</p>

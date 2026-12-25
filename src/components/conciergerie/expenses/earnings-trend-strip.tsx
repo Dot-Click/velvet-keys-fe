@@ -23,7 +23,7 @@ export function EarningsTrendStrip({ months, label }: { months: MonthlyPnl[]; la
   const peak = Math.max(1, ...months.map((month) => month.commissionMinor));
 
   return (
-    <section className="grid grid-cols-1 gap-4 rounded-2xl border border-primary/25 bg-[#141414] p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-end">
+    <section className="grid grid-cols-1 gap-4 rounded-2xl border border-primary/25 bg-card p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-end">
       <div className="space-y-2">
         <p className="text-[0.7rem] text-muted-foreground">{label}</p>
         <p dir="ltr" className="figure-serif text-4xl leading-none text-primary rtl:text-right">
@@ -34,7 +34,7 @@ export function EarningsTrendStrip({ months, label }: { months: MonthlyPnl[]; la
             className={cn(
               "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs",
               // More commission earned is the positive colour; less is the warning colour
-              up ? "border-[#A2E8DD]/40 text-[#A2E8DD]" : "border-[#FF85A1]/40 text-[#FF85A1]",
+              up ? "border-lagoon/40 text-lagoon" : "border-rose/40 text-rose",
             )}
           >
             {up ? (
@@ -73,13 +73,13 @@ export function EarningsTrendStrip({ months, label }: { months: MonthlyPnl[]; la
                 style={{ height: `${Math.max(4, (month.commissionMinor / peak) * 100)}%`, originY: 1 }}
                 className={cn(
                   "w-full max-w-10 rounded-t-md",
-                  last ? "bg-gradient-to-t from-[#1F7A6C] to-[#A2E8DD]" : "bg-[#A2E8DD]/25",
+                  last ? "bg-gradient-to-t from-[#1F7A6C] to-lagoon" : "bg-lagoon/25",
                 )}
               />
               <span
                 className={cn(
                   "text-[0.62rem] uppercase tracking-wider",
-                  last ? "text-[#A2E8DD]" : "text-muted-foreground",
+                  last ? "text-lagoon" : "text-muted-foreground",
                 )}
               >
                 {formatMonth(month.month, { style: "short" })}

@@ -46,7 +46,7 @@ export function PlanSummary({
         <p className="text-label-caps text-primary">{t("screen.planBadge")}</p>
         <h2
           id="plan-summary"
-          className="font-display text-2xl uppercase tracking-[0.1em] text-[#F8F9FA]"
+          className="font-display text-2xl uppercase tracking-[0.1em] text-foreground"
         >
           {t("screen.planTitle")}
         </h2>
@@ -74,7 +74,7 @@ export function PlanSummary({
           accent="muted"
         />
 
-        <div className="space-y-3 rounded-2xl border border-primary/40 bg-gradient-to-b from-[#1A1712] to-[#141414] p-5 shadow-xl">
+        <div className="space-y-3 rounded-2xl border border-primary/40 bg-gradient-to-b from-accent-gold to-card p-5 shadow-xl">
           <div className="flex items-center justify-between gap-2">
             <p className="text-label-caps text-primary">{t("screen.nextInvoice")}</p>
             <Receipt className="size-4 text-primary" aria-hidden="true" />
@@ -112,7 +112,7 @@ export function PlanSummary({
             </div>
           </dl>
           {hasFreeMonths && (
-            <p className="text-[0.68rem] text-[#A2E8DD]">{t("screen.includesFreeMonths")}</p>
+            <p className="text-[0.68rem] text-lagoon">{t("screen.includesFreeMonths")}</p>
           )}
         </div>
       </div>
@@ -122,7 +122,7 @@ export function PlanSummary({
 
 const ACCENTS = {
   gold: "border-primary/30 text-primary",
-  jade: "border-[#A2E8DD]/30 text-[#A2E8DD]",
+  jade: "border-lagoon/30 text-lagoon",
   muted: "border-border/80 text-foreground",
 } as const;
 
@@ -142,13 +142,13 @@ function UnitCard({
   const { t } = useTranslation("billing");
   return (
     <div
-      className={cn("space-y-3 rounded-2xl border bg-[#141414] p-5", ACCENTS[accent].split(" ")[0])}
+      className={cn("space-y-3 rounded-2xl border bg-card p-5", ACCENTS[accent].split(" ")[0])}
     >
       <div className="flex items-center justify-between gap-2">
         <p className="text-label-caps text-muted-foreground">{label}</p>
         <span className={ACCENTS[accent].split(" ")[1]}>{icon}</span>
       </div>
-      <p className="font-serif text-3xl font-light text-[#F8F9FA]">
+      <p className="font-serif text-3xl font-light text-foreground">
         {t("screen.unitsTimesPrice", { count, price: formatMoney(priceMinor, ACCOUNT_CURRENCY) })}
       </p>
       <p className="font-mono text-xs text-muted-foreground">
@@ -189,7 +189,7 @@ function OperationsPlan({
       label: t("screen.ltrUnits"),
       count: summary.ltrUnits,
       priceMinor: summary.ltrPriceMinor,
-      tone: "text-[#A2E8DD] border-[#A2E8DD]/30",
+      tone: "text-lagoon border-lagoon/30",
     },
     {
       id: "sync",
@@ -206,18 +206,18 @@ function OperationsPlan({
         {cards.map((card) => (
           <div
             key={card.id}
-            className="group hover-lift space-y-3 rounded-2xl border border-border/70 bg-[#141414] p-5"
+            className="group hover-lift space-y-3 rounded-2xl border border-border/70 bg-card p-5"
           >
             <span
               className={cn(
-                "grid size-10 place-items-center rounded-xl border bg-[#161616]",
+                "grid size-10 place-items-center rounded-xl border bg-muted",
                 card.tone,
               )}
             >
               <card.icon className="icon-nudge size-5" aria-hidden="true" />
             </span>
             <p className="text-[0.7rem] text-muted-foreground">{card.label}</p>
-            <p className="figure-serif text-3xl leading-none text-[#F8F9FA]">
+            <p className="figure-serif text-3xl leading-none text-foreground">
               {t("screen.unitsTimesPrice", {
                 count: card.count,
                 price: formatMoney(card.priceMinor, ACCOUNT_CURRENCY),
@@ -231,7 +231,7 @@ function OperationsPlan({
           </div>
         ))}
       </div>
-      <div className="hover-lift flex flex-col justify-between gap-4 rounded-2xl border border-primary/35 bg-[linear-gradient(160deg,rgba(212,175,55,0.10),transparent_65%),#141414] p-5 lg:col-span-5">
+      <div className="hover-lift flex flex-col justify-between gap-4 rounded-2xl border border-primary/35 bg-[linear-gradient(160deg,rgba(243,182,63,0.10),transparent_65%),var(--card)] p-5 lg:col-span-5">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
             <p className="text-[0.7rem] text-primary">{t("screen.nextInvoice")}</p>
@@ -266,7 +266,7 @@ function OperationsPlan({
           </div>
         </dl>
         {hasFreeMonths && (
-          <p className="text-[0.7rem] text-[#A2E8DD]">{t("screen.includesFreeMonths")}</p>
+          <p className="text-[0.7rem] text-lagoon">{t("screen.includesFreeMonths")}</p>
         )}
       </div>
     </section>

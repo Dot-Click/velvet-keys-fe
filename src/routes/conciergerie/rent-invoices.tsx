@@ -53,7 +53,7 @@ const FILTERS = ["all", "unpaid", "late", "paid"] as const;
 type StatusFilter = (typeof FILTERS)[number];
 
 const LATE_EDGE =
-  "[&>td:first-child]:shadow-[inset_3px_0_0_#FF85A1] rtl:[&>td:first-child]:shadow-[inset_-3px_0_0_#FF85A1] border-s-[3px] border-s-[#FF85A1] md:border-s-0";
+  "[&>td:first-child]:shadow-[inset_3px_0_0_#FF85A1] rtl:[&>td:first-child]:shadow-[inset_-3px_0_0_#FF85A1] border-s-[3px] border-s-rose md:border-s-0";
 
 function RentInvoicesPage() {
   const { t } = useTranslation(["conciergerie", "common"]);
@@ -168,7 +168,7 @@ function RentInvoicesPage() {
         <span className="block whitespace-nowrap text-xs">
           <span className="block text-foreground">{formatDate(parseDay(row.dueDate))}</span>
           {row.status === "late" && (
-            <span className="block text-[#FF85A1]">
+            <span className="block text-rose">
               {t("today.rentLate", { count: daysLate(row) })}
             </span>
           )}
@@ -214,7 +214,7 @@ function RentInvoicesPage() {
                 <MoreHorizontal className="size-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48 border-border bg-[#141414]">
+            <DropdownMenuContent align="end" className="w-48 border-border bg-card">
               <DropdownMenuItem
                 className="cursor-pointer gap-2 text-xs"
                 onSelect={() => setPreviewInvoice(row)}
@@ -283,7 +283,7 @@ function RentInvoicesPage() {
                       {generateButton}
                     </span>
                   </TooltipTrigger>
-                  <TooltipContent className="max-w-64 border border-border bg-[#141414] text-xs text-foreground">
+                  <TooltipContent className="max-w-64 border border-border bg-card text-xs text-foreground">
                     {t("rentInvoices.generateNeedsIssuer")}
                   </TooltipContent>
                 </Tooltip>
@@ -298,10 +298,10 @@ function RentInvoicesPage() {
       {!issuerReady && (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-xl border border-border/70 border-s-[3px] border-s-[#FF85A1] bg-[#191214] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-xl border border-border/70 border-s-[3px] border-s-rose bg-accent-rose px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[#FF85A1]" aria-hidden="true" />
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
             <div className="space-y-0.5">
               <p className="text-sm font-medium text-foreground">
                 {t("rentInvoices.issuerIncompleteTitle")}
@@ -460,7 +460,7 @@ function GenerateConfirm({
       aria-modal="true"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
     >
-      <div className="w-full max-w-md space-y-4 rounded-2xl border border-primary/30 bg-[#141414] p-6">
+      <div className="w-full max-w-md space-y-4 rounded-2xl border border-primary/30 bg-card p-6">
         <h2 className="font-display text-lg uppercase tracking-[0.12em] text-foreground">
           {t("rentInvoices.generate", { month })}
         </h2>

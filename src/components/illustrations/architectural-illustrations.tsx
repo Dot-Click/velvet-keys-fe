@@ -590,7 +590,7 @@ export function ArchitecturalDivider({
       style={{ opacity }}
     >
       {/* Left Hairline */}
-      <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-[#D4AF37]" />
+      <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-primary/50 to-primary" />
 
       {/* Center Crest Emblem */}
       <div className="mx-4 flex items-center gap-2 text-primary">
@@ -603,7 +603,7 @@ export function ArchitecturalDivider({
       </div>
 
       {/* Right Hairline */}
-      <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#D4AF37]/50 to-[#D4AF37]" />
+      <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-primary/50 to-primary" />
     </div>
   );
 }
@@ -902,7 +902,7 @@ export function ArchitecturalCalendar({
       viewBox="0 0 90 90"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={cn("text-[#A2E8DD] overflow-visible", className)}
+      className={cn("text-lagoon overflow-visible", className)}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}

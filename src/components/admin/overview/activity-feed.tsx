@@ -18,13 +18,13 @@ import { cn } from "@/lib/utils";
 import type { ActivityEntry, ActivityKind } from "@/types/admin-overview";
 
 const ICONS: Record<ActivityKind, { icon: LucideIcon; tone: string }> = {
-  signup: { icon: UserPlus, tone: "text-[#A2E8DD]" },
-  payment: { icon: Receipt, tone: "text-[#A2E8DD]" },
+  signup: { icon: UserPlus, tone: "text-lagoon" },
+  payment: { icon: Receipt, tone: "text-lagoon" },
   offer: { icon: Gift, tone: "text-primary" },
-  ban: { icon: Ban, tone: "text-[#FF85A1]" },
-  unban: { icon: BadgeCheck, tone: "text-[#A2E8DD]" },
-  delist: { icon: EyeOff, tone: "text-[#FF85A1]" },
-  relist: { icon: Eye, tone: "text-[#A2E8DD]" },
+  ban: { icon: Ban, tone: "text-rose" },
+  unban: { icon: BadgeCheck, tone: "text-lagoon" },
+  delist: { icon: EyeOff, tone: "text-rose" },
+  relist: { icon: Eye, tone: "text-lagoon" },
   price: { icon: Tag, tone: "text-primary" },
   reminder: { icon: BellRing, tone: "text-muted-foreground" },
 };
@@ -60,7 +60,7 @@ export function ActivityFeed({ entries }: { entries: ActivityEntry[] }) {
     return <p className="text-xs text-muted-foreground">{t("activity.empty")}</p>;
   }
   return (
-    <ul className="divide-y divide-border/60 rounded-lg border border-border/80 bg-[#121212]">
+    <ul className="divide-y divide-border/60 rounded-lg border border-border/80 bg-muted">
       {entries.map((entry) => {
         const { icon: Icon, tone } = ICONS[entry.kind];
         const target =
@@ -75,7 +75,7 @@ export function ActivityFeed({ entries }: { entries: ActivityEntry[] }) {
           <li key={entry.id} className="flex items-center gap-3 px-4 py-2.5">
             <span
               className={cn(
-                "grid size-7 shrink-0 place-items-center rounded-full bg-[#1C1C1C]",
+                "grid size-7 shrink-0 place-items-center rounded-full bg-secondary",
                 tone,
               )}
             >

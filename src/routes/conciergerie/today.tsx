@@ -208,8 +208,8 @@ function TodayContent({ data, refetch }: { data: Today; refetch: () => void }) {
           </span>
         }
         actions={
-          <span className="inline-flex h-9 items-center gap-2 rounded-full border border-[#A2E8DD]/30 bg-[#A2E8DD]/8 px-3 text-xs text-[#A2E8DD]">
-            <span className="size-1.5 animate-pulse rounded-full bg-[#A2E8DD]" aria-hidden="true" />
+          <span className="inline-flex h-9 items-center gap-2 rounded-full border border-lagoon/30 bg-lagoon/8 px-3 text-xs text-lagoon">
+            <span className="size-1.5 animate-pulse rounded-full bg-lagoon" aria-hidden="true" />
             <time className="tabular-nums" dir="ltr">
               {t("today.clock", { time: clockLabel, offset: clockOffset })}
             </time>

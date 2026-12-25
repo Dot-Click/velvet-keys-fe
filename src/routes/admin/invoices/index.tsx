@@ -52,7 +52,7 @@ function SummaryCard({
   hint?: string | undefined;
 }) {
   return (
-    <div className="rounded-lg border border-border/80 bg-[#121212] px-4 py-3">
+    <div className="rounded-lg border border-border/80 bg-muted px-4 py-3">
       <p className="text-label-caps text-muted-foreground">{label}</p>
       <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">{value}</p>
       {hint && <p className="text-xs tabular-nums text-muted-foreground">{hint}</p>}
@@ -247,7 +247,7 @@ function AdminInvoicesPage() {
       csv: (invoice) => (invoice.status === "overdue" ? daysOverdue(invoice) : 0),
       cell: (invoice) =>
         invoice.status === "overdue" ? (
-          <span className="font-semibold text-[#FF85A1]">
+          <span className="font-semibold text-rose">
             {t("col.days", { count: daysOverdue(invoice) })}
           </span>
         ) : (
@@ -326,7 +326,7 @@ function AdminInvoicesPage() {
               value={generatePeriod}
               onChange={(event) => setGeneratePeriod(event.target.value)}
               placeholder="YYYY-MM"
-              className="h-9 w-28 border-border/80 bg-[#121212] text-xs"
+              className="h-9 w-28 border-border/80 bg-muted text-xs"
             />
             <Button
               size="sm"
@@ -441,7 +441,7 @@ function AdminInvoicesPage() {
       />
 
       {selectedInvoices.length > 0 && (
-        <div className="sticky bottom-4 z-20 mx-auto flex w-fit max-w-full flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-[#141414] px-4 py-2.5 shadow-2xl">
+        <div className="sticky bottom-4 z-20 mx-auto flex w-fit max-w-full flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-card px-4 py-2.5 shadow-2xl">
           <span className="text-xs font-medium tabular-nums">
             {t("bulk.selected", { count: selectedInvoices.length })}
           </span>

@@ -111,13 +111,13 @@ function UnitDetail({ property, unit }: { property: PropertyDetail; unit: Unit }
             loading="eager"
             className="size-full"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
           <div className="absolute bottom-6 inset-x-6 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <UnitTypeBadge type={unit.type} />
               {archived && <UnitArchivedBadge />}
             </div>
-            <h1 className="font-serif text-3xl tracking-wide text-[#F8F9FA] sm:text-4xl">
+            <h1 className="font-serif text-3xl tracking-wide text-foreground sm:text-4xl">
               {unit.name}
             </h1>
             <p className="text-sm text-muted-foreground">
@@ -127,7 +127,7 @@ function UnitDetail({ property, unit }: { property: PropertyDetail; unit: Unit }
         </div>
 
         <div className="space-y-6 xl:col-span-5">
-          <section className="space-y-5 rounded-2xl border border-primary/20 bg-[#141414] p-6 shadow-xl">
+          <section className="space-y-5 rounded-2xl border border-primary/20 bg-card p-6 shadow-xl">
             <dl className="grid grid-cols-2 gap-4 text-sm">
               <div className="space-y-1">
                 <dt className="text-label-caps text-muted-foreground">{t("units.colBedrooms")}</dt>
@@ -203,7 +203,7 @@ function UnitDetail({ property, unit }: { property: PropertyDetail; unit: Unit }
       />
 
       <AlertDialog open={archiveOpen} onOpenChange={setArchiveOpen}>
-        <AlertDialogContent className="border-primary/30 bg-[#141414]">
+        <AlertDialogContent className="border-primary/30 bg-card">
           <AlertDialogHeader className="text-start sm:text-start">
             <AlertDialogTitle className="font-display uppercase tracking-[0.12em]">
               {t("units.archiveTitle", { name: unit.name })}

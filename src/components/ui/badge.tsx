@@ -8,17 +8,17 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-primary/35 bg-primary/10 text-primary shadow-[0_0_10px_rgba(212,175,55,0.1)]",
+          "border-primary/35 bg-primary/10 text-primary shadow-[0_0_10px_rgba(243,182,63,0.1)]",
         secondary: "border-border bg-secondary text-secondary-foreground",
         destructive:
-          "border-destructive/60 bg-destructive/20 text-[#FFA3B5] shadow-[0_0_12px_rgba(139,0,43,0.25)]",
+          "border-destructive/60 bg-destructive/20 text-rose shadow-[0_0_12px_rgba(179,32,63,0.25)]",
         outline: "border-border/80 text-muted-foreground bg-transparent",
         confirmed:
-          "border-[#A2E8DD]/40 bg-[#A2E8DD]/12 text-[#A2E8DD] shadow-[0_0_12px_rgba(162,232,221,0.15)]",
+          "border-lagoon/40 bg-lagoon/12 text-lagoon shadow-[0_0_12px_rgba(27,111,102,0.15)]",
         pending:
-          "border-primary/40 bg-primary/12 text-primary shadow-[0_0_12px_rgba(212,175,55,0.15)]",
+          "border-primary/40 bg-primary/12 text-primary shadow-[0_0_12px_rgba(243,182,63,0.15)]",
         critical:
-          "border-destructive/60 bg-destructive/22 text-[#FFA3B5] shadow-[0_0_12px_rgba(139,0,43,0.3)]",
+          "border-destructive/60 bg-destructive/22 text-rose shadow-[0_0_12px_rgba(179,32,63,0.3)]",
       },
     },
     defaultVariants: { variant: "default" },

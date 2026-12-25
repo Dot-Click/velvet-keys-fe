@@ -15,18 +15,18 @@ export function OwnerCard({ owner }: { owner: OwnerSummary }) {
     <Link
       to="/conciergerie/owners/$ownerId"
       params={{ ownerId: owner.userId }}
-      className="group hover-lift flex h-full flex-col gap-4 rounded-2xl border border-border/70 bg-[#141414] p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+      className="group hover-lift flex h-full flex-col gap-4 rounded-2xl border border-border/70 bg-card p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
     >
       <div className="flex items-start justify-between gap-3">
         <InitialsAvatar
           name={owner.name}
           size="lg"
-          className="size-16 text-2xl ring-2 ring-primary/60 ring-offset-[3px] ring-offset-[#141414]"
+          className="size-16 text-2xl ring-2 ring-primary/60 ring-offset-[3px] ring-offset-card"
         />
         <OwnerStatusBadge status={owner.inviteStatus} />
       </div>
       <div className="min-w-0">
-        <h3 className="truncate font-serif text-xl leading-tight tracking-normal text-[#F8F9FA] group-hover:text-primary">
+        <h3 className="truncate font-serif text-xl leading-tight tracking-normal text-foreground group-hover:text-primary">
           {owner.name}
         </h3>
         <p className="truncate text-xs text-muted-foreground" dir="ltr">
@@ -66,7 +66,7 @@ export function OwnerPropertyCard({ property }: { property: Property }) {
     <Link
       to="/conciergerie/properties/$propertyId"
       params={{ propertyId: property.id }}
-      className="group hover-lift flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-[#141414] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+      className="group hover-lift flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         <MediaImage
@@ -77,15 +77,15 @@ export function OwnerPropertyCard({ property }: { property: Property }) {
           variant="card"
           className="hover-zoom size-full"
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/10 to-transparent" />
+        <span className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
         {property.commissionPct !== null && (
-          <span className="absolute end-3 top-3 rounded-full border border-primary/40 bg-black/60 px-2.5 py-0.5 text-[0.68rem] tabular-nums text-primary backdrop-blur-md">
+          <span className="absolute end-3 top-3 rounded-full border border-primary/40 bg-black/60 px-2.5 py-0.5 text-[0.68rem] tabular-nums text-white backdrop-blur-md">
             {t("properties.commissionChip", { pct: formatPercent(property.commissionPct) })}
           </span>
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="truncate font-serif text-lg leading-tight tracking-normal text-[#F8F9FA] group-hover:text-primary">
+        <h3 className="truncate font-serif text-lg leading-tight tracking-normal text-foreground group-hover:text-primary">
           {property.name}
         </h3>
         <p className="truncate text-xs text-muted-foreground">{property.city}</p>

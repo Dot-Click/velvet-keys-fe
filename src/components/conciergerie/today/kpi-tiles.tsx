@@ -62,9 +62,9 @@ export function KpiTiles({
             aria-pressed={selected}
             onClick={() => onSelect(selected ? "all" : tile.id)}
             className={cn(
-              "group hover-lift flex items-center gap-3 rounded-xl border bg-[#141414] p-3.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+              "group hover-lift flex items-center gap-3 rounded-xl border bg-card p-3.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
               selected
-                ? "border-primary/70 shadow-[0_0_0_1px_rgba(212,175,55,0.35),0_10px_30px_rgba(212,175,55,0.08)]"
+                ? "border-primary/70 shadow-[0_0_0_1px_rgba(243,182,63,0.35),0_10px_30px_rgba(243,182,63,0.08)]"
                 : "border-border/70",
             )}
           >
@@ -75,7 +75,7 @@ export function KpiTiles({
               </span>
               <span
                 dir="ltr"
-                className="figure-serif block whitespace-nowrap text-[1.75rem] leading-none text-[#F8F9FA] rtl:text-right"
+                className="figure-serif block whitespace-nowrap text-[1.75rem] leading-none text-foreground rtl:text-right"
               >
                 <CountUp value={tile.count.total} />
               </span>

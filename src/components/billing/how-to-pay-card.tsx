@@ -39,12 +39,12 @@ export function HowToPayCard({
   return (
     <section
       aria-labelledby="how-to-pay"
-      className="space-y-5 rounded-2xl border border-border/80 bg-[#141414] p-6 shadow-xl"
+      className="space-y-5 rounded-2xl border border-border/80 bg-card p-6 shadow-xl"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1">
           <p className="text-label-caps text-primary">{t("pay.badge")}</p>
-          <h2 id="how-to-pay" className="font-serif text-2xl text-[#F8F9FA]">
+          <h2 id="how-to-pay" className="font-serif text-2xl text-foreground">
             {t("pay.title")}
           </h2>
         </div>
@@ -98,7 +98,7 @@ export function HowToPayCard({
         </div>
       </dl>
 
-      <p className="flex items-start gap-2 rounded-xl border border-[#A2E8DD]/30 bg-[#A2E8DD]/5 p-3 text-xs leading-relaxed text-[#A2E8DD]">
+      <p className="flex items-start gap-2 rounded-xl border border-lagoon/30 bg-lagoon/5 p-3 text-xs leading-relaxed text-lagoon">
         <Check className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
         {t("pay.confirmation")}
       </p>

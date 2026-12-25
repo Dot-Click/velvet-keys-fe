@@ -52,7 +52,7 @@ export function OperationsInvoicesTable({
       align: "end",
       cell: (invoice) =>
         invoice.totalMinor === 0 ? (
-          <span className="rounded-full border border-[#A2E8DD]/40 bg-[#A2E8DD]/10 px-2.5 py-0.5 text-[0.68rem] text-[#A2E8DD]">
+          <span className="rounded-full border border-lagoon/40 bg-lagoon/10 px-2.5 py-0.5 text-[0.68rem] text-lagoon">
             {t("screen.freePill")}
           </span>
         ) : (
@@ -98,7 +98,7 @@ export function OperationsInvoicesTable({
 
   return (
     <section aria-labelledby="billing-invoices" className="space-y-3">
-      <h2 id="billing-invoices" className="font-serif text-xl tracking-normal text-[#F8F9FA]">
+      <h2 id="billing-invoices" className="font-serif text-xl tracking-normal text-foreground">
         {t("screen.invoicesTitle")}
       </h2>
       <DataTable
@@ -109,7 +109,7 @@ export function OperationsInvoicesTable({
         onRowClick={onOpen}
         rowClassName={(invoice) =>
           invoice.status === "overdue"
-            ? "[&>td:first-child]:shadow-[inset_3px_0_0_#FF85A1] rtl:[&>td:first-child]:shadow-[inset_-3px_0_0_#FF85A1] border-s-[3px] border-s-[#FF85A1] md:border-s-0"
+            ? "[&>td:first-child]:shadow-[inset_3px_0_0_#FF85A1] rtl:[&>td:first-child]:shadow-[inset_-3px_0_0_#FF85A1] border-s-[3px] border-s-rose md:border-s-0"
             : undefined
         }
         empty={

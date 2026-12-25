@@ -24,12 +24,12 @@ export function FilterSelect({
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger
         aria-label={label}
-        className="h-9 border-border/80 bg-[#121212] text-[13px] xl:w-48"
+        className="h-9 border-border/80 bg-muted text-[13px] xl:w-48"
       >
         <span className="me-1 shrink-0 text-muted-foreground">{label}:</span>
         <SelectValue />
       </SelectTrigger>
-      <SelectContent className="border-border bg-[#141414] text-[13px]">
+      <SelectContent className="border-border bg-card text-[13px]">
         <SelectItem value="all">{t("filters.all")}</SelectItem>
         {options.map((option) => (
           <SelectItem key={option.value} value={option.value}>

@@ -98,7 +98,7 @@ export function GuestPoliceDetailsSection({
   return (
     <section
       aria-label={t("bookingDrawer.policeDeclaration.title")}
-      className="space-y-4 rounded-xl border border-border/70 bg-[#161616] p-4"
+      className="space-y-4 rounded-xl border border-border/70 bg-muted p-4"
     >
       <div>
         <h4 className="text-label-caps text-muted-foreground">
@@ -141,7 +141,7 @@ export function GuestPoliceDetailsSection({
               <SelectTrigger id="guest-id-type" className={drawerInputClassName}>
                 <SelectValue placeholder={t("bookingDrawer.policeDeclaration.selectPlaceholder")} />
               </SelectTrigger>
-              <SelectContent className="border-border bg-[#141414]">
+              <SelectContent className="border-border bg-card">
                 <SelectItem value={EMPTY} className="py-2 text-xs">
                   {t("bookingDrawer.policeDeclaration.selectPlaceholder")}
                 </SelectItem>
@@ -260,7 +260,7 @@ export function GuestPoliceDetailsSection({
               <SelectTrigger id="guest-purpose-of-visit" className={drawerInputClassName}>
                 <SelectValue placeholder={t("bookingDrawer.policeDeclaration.selectPlaceholder")} />
               </SelectTrigger>
-              <SelectContent className="border-border bg-[#141414]">
+              <SelectContent className="border-border bg-card">
                 <SelectItem value={EMPTY} className="py-2 text-xs">
                   {t("bookingDrawer.policeDeclaration.selectPlaceholder")}
                 </SelectItem>
@@ -298,7 +298,7 @@ export function GuestPoliceDetailsSection({
                 value={form.accompanyingMinors ?? ""}
                 onChange={(event) => set("accompanyingMinors", event.target.value)}
                 rows={2}
-                className="border-border/80 bg-[#121212] text-xs"
+                className="border-border/80 bg-muted text-xs"
               />
             </DrawerField>
           </div>

@@ -210,7 +210,7 @@ function InviteSent({
         transition={{ delay: reduceMotion ? 0 : 1.9, duration: 0.4 }}
         className="space-y-1.5"
       >
-        <p className="font-serif text-2xl text-[#F8F9FA]">{t("owners.invitationSent")}</p>
+        <p className="font-serif text-2xl text-foreground">{t("owners.invitationSent")}</p>
         <p className="text-sm text-muted-foreground">{t("owners.invitationSentDesc", { email })}</p>
       </motion.div>
       <p className="text-xs text-muted-foreground">
@@ -264,7 +264,7 @@ function PropertyPicker({
   const query = useProperties();
 
   return (
-    <div className="max-h-64 space-y-1.5 overflow-y-auto rounded-xl border border-border/70 bg-[#121212] p-2">
+    <div className="max-h-64 space-y-1.5 overflow-y-auto rounded-xl border border-border/70 bg-muted p-2">
       {query.isError ? (
         <div role="alert" className="space-y-2 p-3 text-center text-xs text-muted-foreground">
           <p>{t("common:states.errorBody")}</p>
@@ -275,7 +275,7 @@ function PropertyPicker({
       ) : query.isPending ? (
         <div className="space-y-1.5" aria-busy="true" aria-label={t("common:states.loading")}>
           {[0, 1, 2].map((row) => (
-            <div key={row} className="h-14 animate-pulse rounded-lg bg-[#181818]" />
+            <div key={row} className="h-14 animate-pulse rounded-lg bg-secondary" />
           ))}
         </div>
       ) : query.data.length === 0 ? (
@@ -287,7 +287,7 @@ function PropertyPicker({
           <label
             key={property.id}
             htmlFor={`assign-${property.id}`}
-            className="flex cursor-pointer items-center gap-3 rounded-lg p-2 hover:bg-[#181818]"
+            className="flex cursor-pointer items-center gap-3 rounded-lg p-2 hover:bg-secondary"
           >
             <Checkbox
               id={`assign-${property.id}`}

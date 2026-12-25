@@ -66,7 +66,7 @@ export function AdminPage({
           ) : (
             eyebrow && <p className="text-label-caps text-muted-foreground">{eyebrow}</p>
           )}
-          <h1 className="truncate font-display text-2xl uppercase tracking-[0.08em] text-[#F8F9FA]">
+          <h1 className="truncate font-display text-2xl uppercase tracking-[0.08em] text-foreground">
             {title}
           </h1>
           {subtitle && <div className="text-[13px] text-muted-foreground">{subtitle}</div>}

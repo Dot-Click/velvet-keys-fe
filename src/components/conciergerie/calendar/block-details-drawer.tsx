@@ -57,8 +57,8 @@ export function BlockDetailsDrawer({
             className={cn(
               "rounded-full border px-2 py-0.5 text-[0.62rem] uppercase tracking-wider",
               isBlock
-                ? "border-[#FF85A1]/50 bg-destructive/20 text-[#FF85A1]"
-                : "border-[#A2E8DD]/40 bg-[#A2E8DD]/10 text-[#A2E8DD]",
+                ? "border-rose/50 bg-destructive/20 text-rose"
+                : "border-lagoon/40 bg-lagoon/10 text-lagoon",
             )}
           >
             {item.kind === "block"
@@ -70,7 +70,7 @@ export function BlockDetailsDrawer({
     >
       {item && (
         <div className="space-y-4 text-xs">
-          <p className="rounded-lg border border-border/80 bg-[#161616] p-4 leading-relaxed text-foreground">
+          <p className="rounded-lg border border-border/80 bg-muted p-4 leading-relaxed text-foreground">
             {item.kind === "turnover"
               ? t("calendar.turnoverBody", {
                   date: formatDateFields(parseDay(item.start), {

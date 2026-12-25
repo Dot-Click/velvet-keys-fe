@@ -49,7 +49,7 @@ export function ResolveDialog({
 
   return (
     <Dialog open={Boolean(ticket)} onOpenChange={(open) => !open && onCancel()}>
-      <DialogContent className="max-w-md border-border bg-[#0F0F0F]">
+      <DialogContent className="max-w-md border-border bg-muted">
         <form onSubmit={submit} noValidate className="space-y-4">
           <DialogTitle>{t("maintenance.resolveTitle")}</DialogTitle>
           <DialogDescription>{ticket?.title}</DialogDescription>

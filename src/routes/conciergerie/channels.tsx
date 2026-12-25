@@ -109,7 +109,7 @@ function ChannelsContent({
                 {t("channels.howTitle")}
               </Button>
             </PopoverTrigger>
-            <PopoverContent align="end" className="w-80 border-border bg-[#141414] p-4 text-xs">
+            <PopoverContent align="end" className="w-80 border-border bg-card p-4 text-xs">
               <ol className="space-y-3">
                 {(["how1", "how2", "how3"] as const).map((key, index) => (
                   <li key={key} className="flex gap-3">

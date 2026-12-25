@@ -243,7 +243,7 @@ function RepairForm({ onDone }: { onDone: () => void }) {
             <SelectTrigger id="repair-property" className={drawerInputClassName}>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="border-border bg-[#141414]">
+            <SelectContent className="border-border bg-card">
               {activeProperties.map((property) => (
                 <SelectItem key={property.id} value={property.id} className="text-xs">
                   {property.name}
@@ -268,7 +268,7 @@ function RepairForm({ onDone }: { onDone: () => void }) {
               <SelectTrigger id="repair-unit" className={drawerInputClassName}>
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="border-border bg-[#141414]">
+              <SelectContent className="border-border bg-card">
                 {units.map((unit) => (
                   <SelectItem key={unit.id} value={unit.id} className="text-xs">
                     {unit.name} · {unit.type}
@@ -305,7 +305,7 @@ function RepairForm({ onDone }: { onDone: () => void }) {
           }}
           className={cn(
             "dash-march flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl px-4 py-6 text-center transition-colors",
-            over ? "bg-primary/10" : "bg-[#121212] hover:bg-primary/[0.04]",
+            over ? "bg-primary/10" : "bg-muted hover:bg-primary/[0.04]",
           )}
         >
           {create.isPending ? (
@@ -357,7 +357,7 @@ function RepairForm({ onDone }: { onDone: () => void }) {
                   type="button"
                   onClick={() => setFiles((current) => current.filter((_, item) => item !== index))}
                   aria-label={t("forms.removeImage")}
-                  className="absolute end-1 top-1 grid size-6 place-items-center rounded-full bg-black/70 text-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                  className="absolute end-1 top-1 grid size-6 place-items-center rounded-full bg-black/70 text-white opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
                 >
                   <X className="size-3.5" aria-hidden="true" />
                 </button>
@@ -383,8 +383,8 @@ function RepairForm({ onDone }: { onDone: () => void }) {
                 className={cn(
                   "group flex flex-col items-center gap-2 rounded-xl border px-2 py-4 text-sm transition-all",
                   selected
-                    ? cn(meta.tile, "shadow-[0_8px_24px_rgba(0,0,0,0.4)]")
-                    : "border-border/60 bg-[#121212] text-muted-foreground hover:border-primary/30 hover:text-foreground",
+                    ? cn(meta.tile, "shadow-[0_8px_24px_rgba(120,80,20,0.09)]")
+                    : "border-border/60 bg-muted text-muted-foreground hover:border-primary/30 hover:text-foreground",
                 )}
               >
                 <meta.icon
@@ -460,7 +460,7 @@ function RepairForm({ onDone }: { onDone: () => void }) {
           placeholder={t("maintenance.descriptionPlaceholder")}
           aria-invalid={descriptionError}
           rows={3}
-          className="border-border/80 bg-[#121212] text-sm"
+          className="border-border/80 bg-muted text-sm"
         />
       </DrawerField>
 

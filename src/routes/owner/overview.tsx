@@ -83,7 +83,7 @@ function Delta({ value, className = "" }: { value: number | null; className?: st
   return (
     <span
       className={`inline-flex items-center gap-1 text-xs font-mono ${
-        value < 0 ? "text-destructive-foreground" : "text-[#A2E8DD]"
+        value < 0 ? "text-destructive-foreground" : "text-lagoon"
       } ${className}`}
     >
       <Icon className="size-3.5 rtl-flip" />
@@ -236,7 +236,7 @@ function OwnerOverviewContent({
   return (
     <div className="relative min-h-screen px-4 py-8 sm:px-8 lg:px-12 max-w-[1720px] mx-auto space-y-12">
       {/* 1. Greeting Hero Section */}
-      <section className="relative overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-r from-[#141414] via-[#121212] to-[#181612] p-8 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+      <section className="relative overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-r from-card via-muted to-accent-gold p-8 sm:p-12 shadow-[0_20px_50px_rgba(120,80,20,0.14)]">
         {/* Subtle gold hairline motif & ambient glow */}
         <div className="absolute inset-0 texture-vein opacity-50 pointer-events-none" />
         <div className="absolute -top-32 -start-32 size-96 rounded-full bg-primary/10 blur-[100px] pointer-events-none" />
@@ -248,7 +248,7 @@ function OwnerOverviewContent({
               <span>{t("owner:overview.portfolioTag")}</span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[56px] font-light tracking-[0.06em] text-[#F8F9FA] leading-[1.12]">
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[56px] font-light tracking-[0.06em] text-foreground leading-[1.12]">
               {t("owner:overview.greeting")} <br />
               <span className="font-normal italic gold-gradient-text tracking-normal">
                 {firstName}
@@ -289,7 +289,7 @@ function OwnerOverviewContent({
                   className="size-full transition-transform duration-700 hover:scale-105"
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-black/20" />
+              <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-black/20" />
               <div className="absolute bottom-3 inset-x-0 text-center">
                 <span className="text-[0.62rem] uppercase tracking-[0.2em] text-primary/90 font-medium">
                   {heroProperty
@@ -310,7 +310,7 @@ function OwnerOverviewContent({
             {/* Net Profit Hero Card (6 cols × 2 rows on md+) */}
             <div className={`md:col-span-6 ${showCommission ? "md:row-span-3" : "md:row-span-2"}`}>
               <TiltCard
-                className="h-full rounded-xl border border-primary/30 bg-[#141414] p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(0,0,0,0.7)] group"
+                className="h-full rounded-xl border border-primary/30 bg-card p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(120,80,20,0.14)] group"
                 maxTilt={4}
               >
                 <div>
@@ -323,7 +323,7 @@ function OwnerOverviewContent({
 
                   {/* 72px gold figure */}
                   <div className="mt-5">
-                    <div className="font-serif text-5xl sm:text-6xl lg:text-[72px] leading-none tracking-tight font-light text-[#D4AF37] font-tabular">
+                    <div className="font-serif text-5xl sm:text-6xl lg:text-[72px] leading-none tracking-tight font-light text-primary font-tabular">
                       <CountUp value={Math.round(kpis.netProfitMinor / 100)} />
                       <span className="font-sans text-lg sm:text-xl font-normal text-muted-foreground ms-2">
                         MAD
@@ -351,8 +351,8 @@ function OwnerOverviewContent({
                       >
                         <defs>
                           <linearGradient id="goldAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="#D4AF37" stopOpacity={0.4} />
-                            <stop offset="95%" stopColor="#D4AF37" stopOpacity={0.0} />
+                            <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.4} />
+                            <stop offset="95%" stopColor="var(--primary)" stopOpacity={0.0} />
                           </linearGradient>
                         </defs>
                         <RechartsTooltip
@@ -360,7 +360,7 @@ function OwnerOverviewContent({
                             if (active && payload && payload.length) {
                               const point = payload[0]?.payload as (typeof sparkline)[number];
                               return (
-                                <div className="rounded-lg border border-primary/40 bg-[#141414] p-2 text-xs shadow-xl font-mono">
+                                <div className="rounded-lg border border-primary/40 bg-card p-2 text-xs shadow-xl font-mono">
                                   <p className="text-muted-foreground">
                                     {formatMonth(point.month, { withYear: true })}
                                   </p>
@@ -376,7 +376,7 @@ function OwnerOverviewContent({
                         <Area
                           type="monotone"
                           dataKey="netProfit"
-                          stroke="#D4AF37"
+                          stroke="var(--primary)"
                           strokeWidth={2}
                           fillOpacity={1}
                           fill="url(#goldAreaGrad)"
@@ -406,7 +406,7 @@ function OwnerOverviewContent({
                             cy="18"
                             r="15.5"
                             fill="none"
-                            stroke="#D4AF37"
+                            stroke="var(--primary)"
                             strokeWidth="3"
                             strokeDasharray="100"
                             strokeDashoffset={100 - Math.max(0, Math.min(100, netMargin))}
@@ -447,7 +447,7 @@ function OwnerOverviewContent({
                         {money(deductions)} {t("owner:overview.total")}
                       </span>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-[#202020] overflow-hidden flex">
+                    <div className="h-2 w-full rounded-full bg-secondary overflow-hidden flex">
                       {showCommission && kpis.commissionMinor > 0 && (
                         <div
                           style={{ width: `${share(kpis.commissionMinor)}%` }}
@@ -457,23 +457,23 @@ function OwnerOverviewContent({
                       )}
                       <div
                         style={{ width: `${share(kpis.payrollMinor)}%` }}
-                        className="bg-[#D4AF37]/90 h-full"
+                        className="bg-primary/90 h-full"
                         title={t("owner:overview.payroll")}
                       />
                       <div
                         style={{ width: `${share(kpis.utilitiesMinor)}%` }}
-                        className="bg-[#A2E8DD]/90 h-full"
+                        className="bg-lagoon/90 h-full"
                         title={t("owner:overview.utilities")}
                       />
                       <div
                         style={{ width: `${share(kpis.repairsMinor)}%` }}
-                        className="bg-[#8B002B]/90 h-full"
+                        className="bg-destructive/90 h-full"
                         title={t("owner:overview.repairs")}
                       />
                       {otherMinor > 0 && (
                         <div
                           style={{ width: `${share(otherMinor)}%` }}
-                          className="bg-[#5A5A5A] h-full"
+                          className="bg-muted-foreground/40 h-full"
                           title={t("owner:overview.other", { defaultValue: "Other" })}
                         />
                       )}
@@ -487,21 +487,21 @@ function OwnerOverviewContent({
                         </span>
                       )}
                       <span className="flex items-center gap-1">
-                        <span className="size-2 rounded-full bg-[#D4AF37]" />{" "}
+                        <span className="size-2 rounded-full bg-primary" />{" "}
                         {t("owner:overview.payroll")} ({formatPercent(share(kpis.payrollMinor))})
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="size-2 rounded-full bg-[#A2E8DD]" />{" "}
+                        <span className="size-2 rounded-full bg-lagoon" />{" "}
                         {t("owner:overview.utilities")} ({formatPercent(share(kpis.utilitiesMinor))}
                         )
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="size-2 rounded-full bg-[#8B002B]" />{" "}
+                        <span className="size-2 rounded-full bg-destructive" />{" "}
                         {t("owner:overview.repairs")} ({formatPercent(share(kpis.repairsMinor))})
                       </span>
                       {otherMinor > 0 && (
                         <span className="flex items-center gap-1">
-                          <span className="size-2 rounded-full bg-[#5A5A5A]" />{" "}
+                          <span className="size-2 rounded-full bg-muted-foreground/40" />{" "}
                           {t("owner:overview.other", { defaultValue: "Other" })} (
                           {formatPercent(share(otherMinor))})
                         </span>
@@ -515,7 +515,7 @@ function OwnerOverviewContent({
             {/* Beside it: Gross Revenue Card (6 cols) */}
             <div className="md:col-span-6">
               <TiltCard
-                className="h-full rounded-xl border border-primary/20 bg-[#141414] p-6 shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
+                className="h-full rounded-xl border border-primary/20 bg-card p-6 shadow-[0_16px_40px_rgba(120,80,20,0.14)]"
                 maxTilt={3}
               >
                 <div className="flex items-center justify-between pb-2 border-b border-border/60">
@@ -526,7 +526,7 @@ function OwnerOverviewContent({
                 </div>
 
                 <div className="mt-4 flex items-baseline justify-between">
-                  <div className="font-serif text-3xl sm:text-4xl text-[#F8F9FA] font-light">
+                  <div className="font-serif text-3xl sm:text-4xl text-foreground font-light">
                     <CountUp value={Math.round(kpis.grossRevenueMinor / 100)} />
                     <span className="text-xs text-muted-foreground ms-1.5 font-sans">MAD</span>
                   </div>
@@ -537,8 +537,8 @@ function OwnerOverviewContent({
                           <Area
                             type="monotone"
                             dataKey="grossRevenue"
-                            stroke="#D4AF37"
-                            fill="#D4AF37"
+                            stroke="var(--primary)"
+                            fill="var(--primary)"
                             fillOpacity={0.15}
                           />
                         </AreaChart>
@@ -569,7 +569,7 @@ function OwnerOverviewContent({
             {showCommission && (
               <div className="md:col-span-3">
                 <TiltCard
-                  className="h-full rounded-xl border border-primary/20 bg-[#141414] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
+                  className="h-full rounded-xl border border-primary/20 bg-card p-5 shadow-[0_16px_40px_rgba(120,80,20,0.14)]"
                   maxTilt={3}
                 >
                   <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-border/60">
@@ -598,7 +598,7 @@ function OwnerOverviewContent({
             {/* Beside it: Payroll Card */}
             <div className="md:col-span-3">
               <TiltCard
-                className="h-full rounded-xl border border-primary/20 bg-[#141414] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
+                className="h-full rounded-xl border border-primary/20 bg-card p-5 shadow-[0_16px_40px_rgba(120,80,20,0.14)]"
                 maxTilt={3}
               >
                 <div className="flex items-center justify-between pb-1.5 border-b border-border/60">
@@ -630,21 +630,21 @@ function OwnerOverviewContent({
             {/* STR occupancy, plus how many long-term units are leased */}
             <div className={showCommission ? "md:col-span-6" : "md:col-span-3"}>
               <TiltCard
-                className="h-full rounded-xl border border-primary/20 bg-[#141414] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
+                className="h-full rounded-xl border border-primary/20 bg-card p-5 shadow-[0_16px_40px_rgba(120,80,20,0.14)]"
                 maxTilt={3}
               >
                 <div className="flex items-center justify-between pb-1.5 border-b border-border/60">
-                  <span className="text-[0.64rem] uppercase tracking-wider text-[#A2E8DD] font-semibold">
+                  <span className="text-[0.64rem] uppercase tracking-wider text-lagoon font-semibold">
                     {t("owner:overview.strOccupancy")}
                   </span>
-                  <span className="text-[0.68rem] text-[#A2E8DD] font-mono">
+                  <span className="text-[0.68rem] text-lagoon font-mono">
                     {strOccupancyChange === null
                       ? "—"
                       : formatPercent(strOccupancyChange, { signed: true })}
                   </span>
                 </div>
                 <div className="mt-3 space-y-2">
-                  <p className="font-serif text-2xl text-[#A2E8DD] font-light font-tabular">
+                  <p className="font-serif text-2xl text-lagoon font-light font-tabular">
                     {hasStr && strOccupancy !== null ? (
                       <CountUp value={strOccupancy} decimals={1} suffix="%" />
                     ) : (
@@ -659,10 +659,10 @@ function OwnerOverviewContent({
                           total: ltrUnitTotal,
                         })}
                       </p>
-                      <div className="h-1 w-full rounded-full bg-[#202020] overflow-hidden">
+                      <div className="h-1 w-full rounded-full bg-secondary overflow-hidden">
                         <div
                           style={{ width: `${(ltrLeased / ltrUnitTotal) * 100}%` }}
-                          className="h-full bg-[#A2E8DD]"
+                          className="h-full bg-lagoon"
                         />
                       </div>
                     </div>
@@ -684,7 +684,7 @@ function OwnerOverviewContent({
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-label-caps text-primary">{t("owner:overview.estateShowcase")}</p>
-                <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+                <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-foreground">
                   {t("owner:overview.featuredResidences")}
                 </h2>
               </div>
@@ -701,7 +701,7 @@ function OwnerOverviewContent({
                 <div
                   key={row.property.id}
                   onClick={() => setSelectedProperty(row)}
-                  className="w-[320px] h-[400px] shrink-0 snap-start cursor-pointer rounded-xl border border-primary/20 bg-[#141414] overflow-hidden flex flex-col justify-between shadow-[0_18px_45px_rgba(0,0,0,0.7)] group hover:border-primary/50 hover:-translate-y-1 transition-all duration-300"
+                  className="w-[320px] h-[400px] shrink-0 snap-start cursor-pointer rounded-xl border border-primary/20 bg-card overflow-hidden flex flex-col justify-between shadow-[0_18px_45px_rgba(120,80,20,0.14)] group hover:border-primary/50 hover:-translate-y-1 transition-all duration-300"
                 >
                   {/* Top 60% Image with dark gradient overlay */}
                   <div className="relative h-[60%] w-full overflow-hidden">
@@ -713,9 +713,9 @@ function OwnerOverviewContent({
                       name={row.property.name}
                       className="size-full transition-transform duration-700 group-hover:scale-108"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-black/30 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-black/30 to-transparent" />
                     <div className="absolute top-3 start-3">
-                      <span className="rounded-full border border-primary/40 bg-black/60 px-2.5 py-0.5 text-[0.62rem] uppercase tracking-wider text-primary font-medium backdrop-blur-md">
+                      <span className="rounded-full border border-primary/40 bg-black/60 px-2.5 py-0.5 text-[0.62rem] uppercase tracking-wider text-white font-medium backdrop-blur-md">
                         {unitMixLabel(row.property.unitCounts)}
                       </span>
                     </div>
@@ -724,7 +724,7 @@ function OwnerOverviewContent({
                   {/* Bottom 40% Metadata & 3 Micro Stats */}
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-serif text-xl text-[#F8F9FA] group-hover:text-primary transition-colors">
+                      <h3 className="font-serif text-xl text-foreground group-hover:text-primary transition-colors">
                         {row.property.name}
                       </h3>
                       <p className="text-xs text-muted-foreground">
@@ -772,7 +772,7 @@ function OwnerOverviewContent({
                 <p className="text-label-caps text-primary">
                   {t("owner:overview.estateTelemetry")}
                 </p>
-                <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-[#F8F9FA]">
+                <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-foreground">
                   {t("owner:overview.portfolioLedger")}
                 </h2>
               </div>
@@ -781,10 +781,10 @@ function OwnerOverviewContent({
               </span>
             </div>
 
-            <TableCards className="rounded-xl border border-primary/20 bg-[#141414] overflow-hidden shadow-2xl">
+            <TableCards className="rounded-xl border border-primary/20 bg-card overflow-hidden shadow-2xl">
               <div className="relative overflow-x-auto">
                 <table className="w-full text-start text-sm font-sans">
-                  <thead className="sticky top-0 z-10 border-b border-border/80 bg-[#111111]/95 backdrop-blur-md text-[0.68rem] uppercase tracking-[0.15em] text-muted-foreground">
+                  <thead className="sticky top-0 z-10 border-b border-border/80 bg-muted/95 backdrop-blur-md text-[0.68rem] uppercase tracking-[0.15em] text-muted-foreground">
                     <tr>
                       <th className="py-4 px-6 font-medium text-start">
                         {t("owner:overview.colProperty")}
@@ -839,7 +839,7 @@ function OwnerOverviewContent({
                       <tr
                         key={row.property.id}
                         onClick={() => setSelectedProperty(row)}
-                        className="group cursor-pointer hover:bg-[#1A1814] transition-colors"
+                        className="group cursor-pointer hover:bg-accent-gold transition-colors"
                       >
                         <td className="py-4 px-6">
                           <div className="flex items-center gap-3.5">
@@ -852,7 +852,7 @@ function OwnerOverviewContent({
                               className="size-10 rounded-lg border border-primary/30 shrink-0"
                             />
                             <div>
-                              <p className="font-serif text-base text-[#F8F9FA] group-hover:text-primary transition-colors">
+                              <p className="font-serif text-base text-foreground group-hover:text-primary transition-colors">
                                 {row.property.name}
                               </p>
                               <p className="text-xs text-muted-foreground">{row.property.city}</p>
@@ -885,10 +885,10 @@ function OwnerOverviewContent({
                           <div className="space-y-1.5 w-36 text-xs">
                             <PropertyOccupancy row={row} />
                             {row.strUnits > 0 && (
-                              <div className="h-1.5 w-full rounded-full bg-[#202020] overflow-hidden">
+                              <div className="h-1.5 w-full rounded-full bg-secondary overflow-hidden">
                                 <div
                                   style={{ width: `${row.strOccupancyPct ?? 0}%` }}
-                                  className="h-full bg-gradient-to-r from-[#D4AF37] to-[#A2E8DD]"
+                                  className="h-full bg-gradient-to-r from-primary to-lagoon"
                                 />
                               </div>
                             )}
@@ -920,7 +920,7 @@ function OwnerOverviewContent({
 
         {/* 5. Right Rail (≥1440px only): "Attention" Feed */}
         <aside className="hidden xl:block xl:col-span-4 space-y-6">
-          <div className="sticky top-28 rounded-xl border border-primary/25 bg-[#141414] p-6 shadow-2xl space-y-6">
+          <div className="sticky top-28 rounded-xl border border-primary/25 bg-card p-6 shadow-2xl space-y-6">
             <div className="flex items-center justify-between border-b border-border/80 pb-4">
               <div>
                 <p className="text-label-caps text-primary">
@@ -951,7 +951,7 @@ function OwnerOverviewContent({
               {attentionItems.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-lg border border-border/70 bg-[#161616] p-4 space-y-2 hover:border-primary/40 transition-colors"
+                  className="rounded-lg border border-border/70 bg-muted p-4 space-y-2 hover:border-primary/40 transition-colors"
                 >
                   <div className="flex items-center justify-between">
                     <span
@@ -960,7 +960,7 @@ function OwnerOverviewContent({
                           ? "bg-destructive/15 text-destructive-foreground border border-destructive/30"
                           : item.urgency === "warning"
                             ? "bg-primary/15 text-primary border border-primary/30"
-                            : "bg-[#A2E8DD]/15 text-[#A2E8DD] border border-[#A2E8DD]/30"
+                            : "bg-lagoon/15 text-lagoon border border-lagoon/30"
                       }`}
                     >
                       {t(`owner:overview.attention.${item.kind}`)}
@@ -1048,7 +1048,7 @@ function OwnerOverviewContent({
                 name={selectedProperty.property.name}
                 className="size-full"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
             </div>
 
             {/* The backend stores no property description; show the real facts it does have */}
@@ -1065,7 +1065,7 @@ function OwnerOverviewContent({
 
             {/* KPI Matrix */}
             <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="rounded-lg border border-border/80 bg-[#161616] p-3">
+              <div className="rounded-lg border border-border/80 bg-muted p-3">
                 <p className="text-[0.62rem] uppercase tracking-wider text-muted-foreground">
                   {t("owner:overview.monthlyRevenue")}
                 </p>
@@ -1075,7 +1075,7 @@ function OwnerOverviewContent({
                     : "…"}
                 </p>
               </div>
-              <div className="rounded-lg border border-border/80 bg-[#161616] p-3">
+              <div className="rounded-lg border border-border/80 bg-muted p-3">
                 <p className="text-[0.62rem] uppercase tracking-wider text-muted-foreground">
                   {t("owner:overview.averageNightlyRate")}
                 </p>
@@ -1083,7 +1083,7 @@ function OwnerOverviewContent({
                   {money(selectedProperty.adrMinor)}
                 </p>
               </div>
-              <div className="rounded-lg border border-border/80 bg-[#161616] p-3">
+              <div className="rounded-lg border border-border/80 bg-muted p-3">
                 <p className="text-[0.62rem] uppercase tracking-wider text-muted-foreground">
                   {t("owner:overview.staffPayroll")}
                 </p>
@@ -1091,7 +1091,7 @@ function OwnerOverviewContent({
                   {selectedProperty.kpis ? money(selectedProperty.kpis.payrollMinor) : "…"}
                 </p>
               </div>
-              <div className="rounded-lg border border-border/80 bg-[#161616] p-3">
+              <div className="rounded-lg border border-border/80 bg-muted p-3">
                 <p className="text-[0.62rem] uppercase tracking-wider text-muted-foreground">
                   {t("owner:overview.occupancyRate")}
                 </p>
@@ -1102,7 +1102,7 @@ function OwnerOverviewContent({
             </div>
 
             {/* Breakdown */}
-            <div className="rounded-lg border border-border/80 bg-[#161616] p-4 space-y-3">
+            <div className="rounded-lg border border-border/80 bg-muted p-4 space-y-3">
               <p className="text-label-caps text-muted-foreground">
                 {t("owner:overview.costBreakdown")}
               </p>

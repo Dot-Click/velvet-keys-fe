@@ -136,7 +136,7 @@ function LeaseDetailContent({ detail }: { detail: LeaseDetail }) {
             loading="eager"
             className="hover-zoom absolute inset-0 size-full"
           />
-          <span className="absolute inset-0 bg-gradient-to-t from-[#111] via-[#111]/45 to-transparent" />
+          <span className="absolute inset-0 bg-gradient-to-t from-muted via-muted/45 to-transparent" />
           <div className="absolute inset-x-5 bottom-4 space-y-3">
             <div className="flex flex-wrap gap-2">
               <LeaseStatePill state={detail.computedStatus} />
@@ -148,8 +148,8 @@ function LeaseDetailContent({ detail }: { detail: LeaseDetail }) {
       </div>
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
-        <section className="space-y-4 rounded-2xl border border-border/70 bg-[#141414] p-5 lg:col-span-7">
-          <h2 className="font-serif text-xl tracking-normal text-[#F8F9FA]">
+        <section className="space-y-4 rounded-2xl border border-border/70 bg-card p-5 lg:col-span-7">
+          <h2 className="font-serif text-xl tracking-normal text-foreground">
             {t("leaseDrawer.terms")}
           </h2>
           <dl className="grid grid-cols-1 gap-5 text-sm sm:grid-cols-2">
@@ -160,7 +160,7 @@ function LeaseDetailContent({ detail }: { detail: LeaseDetail }) {
               })}
             </Term>
             <Term label={t("leaseDrawer.monthlyRent")}>
-              <span dir="ltr" className="figure-serif text-xl text-[#A2E8DD]">
+              <span dir="ltr" className="figure-serif text-xl text-lagoon">
                 {formatMoney(detail.monthlyRentMinor, detail.currency)}
               </span>
             </Term>
@@ -175,8 +175,8 @@ function LeaseDetailContent({ detail }: { detail: LeaseDetail }) {
           </dl>
         </section>
 
-        <section className="space-y-3 rounded-2xl border border-border/70 bg-[#141414] p-5 lg:col-span-5">
-          <h2 className="font-serif text-xl tracking-normal text-[#F8F9FA]">
+        <section className="space-y-3 rounded-2xl border border-border/70 bg-card p-5 lg:col-span-5">
+          <h2 className="font-serif text-xl tracking-normal text-foreground">
             {t("leaseDetail.contract")}
           </h2>
           {detail.contractFileId ? (
@@ -186,10 +186,10 @@ function LeaseDetailContent({ detail }: { detail: LeaseDetail }) {
                 disabled={!contract.url}
                 onClick={() => setDialog("contract")}
                 aria-label={t("leaseDetail.openContract")}
-                className="group relative h-36 w-28 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-[#EDE6D6] shadow-[0_10px_24px_rgba(0,0,0,0.45)] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+                className="group relative h-36 w-28 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-[#EDE6D6] shadow-[0_10px_24px_rgba(120,80,20,0.09)] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <span aria-hidden="true" className="absolute inset-x-3 top-3 space-y-1.5">
-                  <span className="block h-1.5 w-2/3 rounded-full bg-[#8B7A55]/60" />
+                  <span className="block h-1.5 w-2/3 rounded-full bg-muted/60" />
                   {Array.from({ length: 9 }, (_, index) => (
                     <span
                       key={index}
@@ -200,11 +200,11 @@ function LeaseDetailContent({ detail }: { detail: LeaseDetail }) {
                     />
                   ))}
                 </span>
-                <span className="absolute bottom-2 start-2 rounded bg-[#8B002B] px-1 text-[0.55rem] font-semibold text-white">
+                <span className="absolute bottom-2 start-2 rounded bg-destructive px-1 text-[0.55rem] font-semibold text-white">
                   PDF
                 </span>
                 <span className="absolute inset-0 grid place-items-center bg-black/55 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/60 bg-[#141414]/90 px-3 py-1 text-xs text-primary">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/60 bg-card/90 px-3 py-1 text-xs text-primary">
                     <Eye className="size-3.5" aria-hidden="true" />
                     {t("leaseDetail.open")}
                   </span>
@@ -232,15 +232,15 @@ function LeaseDetailContent({ detail }: { detail: LeaseDetail }) {
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="font-serif text-2xl tracking-normal text-[#F8F9FA]">
+          <h2 className="font-serif text-2xl tracking-normal text-foreground">
             {t("leaseDetail.scheduleTitle")}
           </h2>
           <ul className="flex flex-wrap gap-3 text-[0.68rem] text-muted-foreground">
             {(
               [
-                ["paid", "bg-[#A2E8DD]"],
+                ["paid", "bg-lagoon"],
                 ["unpaid", "bg-primary"],
-                ["late", "bg-[#FF85A1]"],
+                ["late", "bg-rose"],
                 ["not_yet_generated", "bg-muted-foreground/50"],
               ] as const
             ).map(([state, dot]) => (

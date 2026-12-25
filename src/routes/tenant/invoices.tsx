@@ -60,7 +60,7 @@ function InvoiceList({ portal }: { portal: TenantPortalTuple }) {
           "rounded-xl border px-4 py-3 text-sm",
           outstanding.length > 0
             ? "border-primary/30 bg-primary/5 text-foreground"
-            : "border-[#A2E8DD]/30 bg-[#A2E8DD]/5 text-[#A2E8DD]",
+            : "border-lagoon/30 bg-lagoon/5 text-lagoon",
         )}
       >
         {outstanding.length > 0
@@ -109,7 +109,7 @@ function InvoiceCard({
   return (
     <li
       className={cn(
-        "space-y-5 rounded-2xl border bg-[#141414] p-5 sm:p-6",
+        "space-y-5 rounded-2xl border bg-card p-5 sm:p-6",
         row.status === "late"
           ? "border-destructive/60 shadow-[inset_3px_0_0_var(--destructive)] rtl:shadow-[inset_-3px_0_0_var(--destructive)]"
           : row.status === "unpaid"
@@ -119,7 +119,7 @@ function InvoiceCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-serif text-xl text-[#F8F9FA]">
+          <p className="font-serif text-xl text-foreground">
             {formatMonth(row.period, { style: "long", withYear: true })}
           </p>
           <p className="font-mono text-[0.68rem] text-muted-foreground">{row.number}</p>
@@ -135,7 +135,7 @@ function InvoiceCard({
           <p
             className={cn(
               "text-xs",
-              row.status === "late" ? "text-[#FF85A1]" : "text-muted-foreground",
+              row.status === "late" ? "text-rose" : "text-muted-foreground",
             )}
           >
             {row.status === "paid" && row.paidAt

@@ -22,7 +22,7 @@ import type { AdminInvoiceListItem } from "@/types/platform-admin";
 import { ReadOnlyGuard } from "@/components/account/read-only-guard";
 
 const FIELD_LABEL = "text-label-caps text-muted-foreground";
-const FIELD_ERROR = "text-xs text-[#FF85A1]";
+const FIELD_ERROR = "text-xs text-rose";
 
 /**
  * Records a bank transfer against an invoice: the bank reference and when it arrived.
@@ -75,7 +75,7 @@ export function MarkPaidDialog({
 
   return (
     <Dialog open onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-xl border-border/80 bg-[#141414] text-[13px]">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-xl border-border/80 bg-card text-[13px]">
         <form onSubmit={submit} className="space-y-5" noValidate>
           <DialogHeader className="space-y-2 text-start">
             <DialogTitle className="font-display text-lg uppercase tracking-[0.08em]">
@@ -86,7 +86,7 @@ export function MarkPaidDialog({
             </DialogDescription>
           </DialogHeader>
 
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-lg border border-border/80 bg-[#111111] px-3.5 py-3">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-lg border border-border/80 bg-muted px-3.5 py-3">
             <dt className="text-xs text-muted-foreground">{t("markPaid.invoice")}</dt>
             <dd className="tabular-nums text-xs">{invoice.number}</dd>
             <dt className="text-xs text-muted-foreground">{t("markPaid.amount")}</dt>
@@ -104,7 +104,7 @@ export function MarkPaidDialog({
               value={paidOn}
               maxDate={toISODate(today())}
               onChange={(date) => setPaidOn(date ? toISODate(date) : "")}
-              className="h-9 border-border/80 bg-[#111111] text-[13px]"
+              className="h-9 border-border/80 bg-muted text-[13px]"
             />
           </div>
 
@@ -121,7 +121,7 @@ export function MarkPaidDialog({
               aria-invalid={attempted && !referenceValid}
               autoComplete="off"
               dir="auto"
-              className="h-9 border-border/80 bg-[#111111] text-[13px] aria-[invalid=true]:border-destructive"
+              className="h-9 border-border/80 bg-muted text-[13px] aria-[invalid=true]:border-destructive"
             />
             {attempted && !referenceValid && (
               <p className={FIELD_ERROR}>

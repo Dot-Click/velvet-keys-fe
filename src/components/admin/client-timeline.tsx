@@ -11,9 +11,9 @@ const PRODUCTS: BillingProduct[] = ["str", "ltr", "sync"];
 /** Known moderation/offer action kinds get their own dot color; anything else is neutral. */
 const ACTION_DOTS: Record<string, string> = {
   ban: "bg-destructive",
-  unban: "bg-[#A2E8DD]",
+  unban: "bg-lagoon",
   delist: "bg-destructive/70",
-  relist: "bg-[#A2E8DD]",
+  relist: "bg-lagoon",
   manual_offer: "bg-primary",
 };
 const DEFAULT_DOT = "bg-muted-foreground/50";
@@ -56,7 +56,7 @@ function TodayMarker() {
   const { t } = useTranslation("admin");
   return (
     <>
-      <span className="absolute start-0 top-0 size-3 rounded-full border-2 border-primary bg-[#0B0B0B] shadow-[0_0_0_3px_rgba(212,175,55,0.15)]" />
+      <span className="absolute start-0 top-0 size-3 rounded-full border-2 border-primary bg-background shadow-[0_0_0_3px_rgba(243,182,63,0.15)]" />
       <p className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-primary">
         {t("timeline.today")}
       </p>

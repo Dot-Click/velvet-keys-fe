@@ -59,7 +59,7 @@ export function MediaImage({
   }, [src]);
 
   return (
-    <div className={cn("relative overflow-hidden bg-[#121212]", className)}>
+    <div className={cn("relative overflow-hidden bg-muted", className)}>
       {src && state !== "failed" ? (
         <>
           {lqip && (
@@ -88,7 +88,7 @@ export function MediaImage({
           {/* Warm grade over the photo */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(212,175,55,0.10),rgba(140,82,30,0.14))] mix-blend-soft-light"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(243,182,63,0.10),rgba(140,82,30,0.14))] mix-blend-soft-light"
           />
         </>
       ) : (

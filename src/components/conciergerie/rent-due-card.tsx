@@ -105,20 +105,20 @@ export function RentDueCard({
       id={id}
       aria-labelledby="rent-due-title"
       className={cn(
-        "rounded-2xl border bg-[#141414] p-4 transition-shadow",
+        "rounded-2xl border bg-card p-4 transition-shadow",
         highlighted
-          ? "border-primary/70 shadow-[0_0_0_1px_rgba(212,175,55,0.35)]"
+          ? "border-primary/70 shadow-[0_0_0_1px_rgba(243,182,63,0.35)]"
           : lateCount > 0
-            ? "border-[#FF85A1]/25"
+            ? "border-rose/25"
             : "border-border/70",
       )}
     >
       <div className="mb-2 flex items-center justify-between gap-3">
         <h3
           id="rent-due-title"
-          className="flex items-center gap-2 font-serif text-lg tracking-normal text-[#F8F9FA]"
+          className="flex items-center gap-2 font-serif text-lg tracking-normal text-foreground"
         >
-          <Banknote className="size-4 text-[#A2E8DD]" aria-hidden="true" />
+          <Banknote className="size-4 text-lagoon" aria-hidden="true" />
           {t("today.rentDue")}
         </h3>
         {visible.length > 0 && (
@@ -143,13 +143,13 @@ export function RentDueCard({
                   transition={{ duration: 0.3, ease: LUXURY_EASE }}
                 >
                   <SwipeRow onSwipe={() => receive(item)} label={t("today.markReceived")}>
-                    <div className="flex items-center gap-3 bg-[#141414] py-2.5">
+                    <div className="flex items-center gap-3 bg-card py-2.5">
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-serif text-[0.95rem] text-[#F8F9FA]">
+                        <p className="truncate font-serif text-[0.95rem] text-foreground">
                           {item.tenantName}
                         </p>
                         <p className="truncate text-[0.7rem] text-muted-foreground">
-                          <span className={late ? "text-[#FF85A1]" : undefined}>
+                          <span className={late ? "text-rose" : undefined}>
                             {dueLabel(item)}
                           </span>
                           {" · "}
@@ -163,7 +163,7 @@ export function RentDueCard({
                         dir="ltr"
                         className={cn(
                           "shrink-0 text-xs font-medium tabular-nums",
-                          late ? "text-[#FF85A1]" : "text-foreground",
+                          late ? "text-rose" : "text-foreground",
                         )}
                       >
                         {formatMAD(item.amountMAD)}

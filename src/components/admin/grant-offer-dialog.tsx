@@ -79,7 +79,7 @@ export function GrantOfferDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-lg rounded-xl border-border/80 bg-[#141414] text-[13px]">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-lg rounded-xl border-border/80 bg-card text-[13px]">
         <form onSubmit={submit} className="space-y-5" noValidate>
           <DialogHeader className="space-y-2 text-start">
             <DialogTitle className="flex items-center gap-2 font-display text-lg uppercase tracking-[0.08em]">
@@ -93,7 +93,7 @@ export function GrantOfferDialog({
 
           <fieldset className="space-y-2">
             <legend className="text-label-caps text-muted-foreground">{t("grant.months")}</legend>
-            <div className="divide-y divide-border/60 rounded-lg border border-border/80 bg-[#111111]">
+            <div className="divide-y divide-border/60 rounded-lg border border-border/80 bg-muted">
               {PRODUCTS.map((product) => {
                 const running = client.freeUntil[product];
                 return (
@@ -125,7 +125,7 @@ export function GrantOfferDialog({
               })}
             </div>
             {attempted && total === 0 && (
-              <p className="text-xs text-[#FF85A1]">{t("grant.pickMonths")}</p>
+              <p className="text-xs text-rose">{t("grant.pickMonths")}</p>
             )}
           </fieldset>
 

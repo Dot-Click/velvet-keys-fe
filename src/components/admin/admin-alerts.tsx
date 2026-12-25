@@ -17,12 +17,12 @@ const GROUPS: { kind: AttentionKind; icon: React.ReactNode; tone: string }[] = [
   {
     kind: "overdue",
     icon: <ReceiptText className="size-3.5" aria-hidden="true" />,
-    tone: "text-[#FF85A1]",
+    tone: "text-rose",
   },
   {
     kind: "read_only",
     icon: <LockKeyhole className="size-3.5" aria-hidden="true" />,
-    tone: "text-[#FF85A1]",
+    tone: "text-rose",
   },
   {
     kind: "ending",
@@ -54,7 +54,7 @@ export function AdminAlerts({ items }: { items: AttentionItem[] }) {
 
   return (
     <>
-      <div className="divide-y divide-border/70 rounded-lg border border-border/80 bg-[#121212]">
+      <div className="divide-y divide-border/70 rounded-lg border border-border/80 bg-muted">
         {GROUPS.map((group) => {
           const list = items.filter((item) => item.kind === group.kind);
           return (
@@ -72,7 +72,7 @@ export function AdminAlerts({ items }: { items: AttentionItem[] }) {
               >
                 {group.icon}
                 {t(`alerts.${group.kind}`)}
-                <span className="rounded-full bg-[#1C1C1C] px-1.5 tabular-nums text-[0.65rem] text-muted-foreground">
+                <span className="rounded-full bg-secondary px-1.5 tabular-nums text-[0.65rem] text-muted-foreground">
                   {list.length}
                 </span>
               </h3>
@@ -151,7 +151,7 @@ function AttentionDetail({ item }: { item: AttentionItem }) {
         <>
           <span className="tabular-nums">{item.invoice?.number}</span> ·{" "}
           {moneyExact(item.amountMinor ?? 0)} ·{" "}
-          <span className="text-[#FF85A1]">
+          <span className="text-rose">
             {t("alerts.daysOverdue", { count: item.daysOverdue ?? 0 })}
           </span>
         </>

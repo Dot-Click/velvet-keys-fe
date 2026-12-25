@@ -48,10 +48,10 @@ function OwnerField({ value, onChange }: { value: string; onChange: (value: stri
   return (
     <DrawerField id="property-owner" label={t("forms.owner")} hint={hint}>
       <Select value={value} onValueChange={onChange} disabled={owners.isPending}>
-        <SelectTrigger id="property-owner" className="h-10 border-border/80 bg-[#161616] text-xs">
+        <SelectTrigger id="property-owner" className="h-10 border-border/80 bg-muted text-xs">
           <SelectValue placeholder={t("forms.ownerPlaceholder")} />
         </SelectTrigger>
-        <SelectContent className="border-border bg-[#141414]">
+        <SelectContent className="border-border bg-card">
           <SelectItem value={NO_OWNER} className="text-xs py-2">
             {t("properties.noOwner")}
           </SelectItem>
@@ -211,11 +211,11 @@ export function PropertyFormDrawer({ open, onClose, property }: PropertyFormDraw
           <Select value={city} onValueChange={setCity}>
             <SelectTrigger
               id="property-city"
-              className="h-10 border-border/80 bg-[#161616] text-xs"
+              className="h-10 border-border/80 bg-muted text-xs"
             >
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="border-border bg-[#141414]">
+            <SelectContent className="border-border bg-card">
               {MOROCCAN_CITIES.map((option) => (
                 <SelectItem key={option} value={option} className="text-xs py-2">
                   {option}

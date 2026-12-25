@@ -95,7 +95,7 @@ function DraftForms({
       <div
         role="radiogroup"
         aria-label={t("calendar.addTitle")}
-        className="flex items-center gap-0.5 rounded-lg border border-border/70 bg-[#121212] p-0.5"
+        className="flex items-center gap-0.5 rounded-lg border border-border/70 bg-muted p-0.5"
       >
         {(["stay", "block"] as const).map((option) => (
           <button
@@ -144,7 +144,7 @@ function UnitSelect({
       <SelectTrigger id={id} className={drawerInputClassName}>
         <SelectValue />
       </SelectTrigger>
-      <SelectContent className="border-border bg-[#141414]">
+      <SelectContent className="border-border bg-card">
         {rows.map((row) => (
           <SelectItem key={row.unit.unitId} value={row.unit.unitId} className="text-xs">
             {row.property.propertyName} · {row.unit.unitName}
@@ -316,7 +316,7 @@ function StayForm({
         suggestions.length > 0 && (
           <ul
             aria-label={t("calendar.returningGuests")}
-            className="divide-y divide-border/50 overflow-hidden rounded-lg border border-border/70 bg-[#141414]"
+            className="divide-y divide-border/50 overflow-hidden rounded-lg border border-border/70 bg-card"
           >
             {suggestions.map((guest) => (
               <li key={guest.id}>
@@ -388,7 +388,7 @@ function StayForm({
             <SelectTrigger id="stay-payment" className={drawerInputClassName}>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="border-border bg-[#141414]">
+            <SelectContent className="border-border bg-card">
               {PAYMENT.map((value) => (
                 <SelectItem key={value} value={value} className="text-xs">
                   {t(`calendar.payment.${value}`)}
@@ -402,7 +402,7 @@ function StayForm({
             <SelectTrigger id="stay-deposit" className={drawerInputClassName}>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="border-border bg-[#141414]">
+            <SelectContent className="border-border bg-card">
               {DEPOSIT.map((value) => (
                 <SelectItem key={value} value={value} className="text-xs">
                   {t(`calendar.deposit.${value}`)}
@@ -417,12 +417,12 @@ function StayForm({
           id="stay-notes"
           value={notes}
           onChange={(event) => setNotes(event.target.value)}
-          className="min-h-20 border-border/80 bg-[#161616] text-xs"
+          className="min-h-20 border-border/80 bg-muted text-xs"
         />
       </DrawerField>
 
       {error && (
-        <p role="alert" className="text-xs text-[#FF85A1]">
+        <p role="alert" className="text-xs text-rose">
           {error}
         </p>
       )}
@@ -524,7 +524,7 @@ function BlockForm({
           <SelectTrigger id="block-reason" className={drawerInputClassName}>
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="border-border bg-[#141414]">
+          <SelectContent className="border-border bg-card">
             {REASONS.map((value) => (
               <SelectItem key={value} value={value} className="text-xs">
                 {t(`calendar.blockReason.${value}`)}
@@ -535,7 +535,7 @@ function BlockForm({
       </DrawerField>
 
       {error && (
-        <p role="alert" className="text-xs text-[#FF85A1]">
+        <p role="alert" className="text-xs text-rose">
           {error}
         </p>
       )}

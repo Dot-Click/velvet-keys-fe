@@ -43,11 +43,11 @@ export function ReasonField({
         placeholder={t("reason.placeholder")}
         aria-invalid={invalid}
         aria-describedby={`${id}-hint`}
-        className="resize-none border-border/80 bg-[#111111] text-[13px] aria-[invalid=true]:border-destructive"
+        className="resize-none border-border/80 bg-muted text-[13px] aria-[invalid=true]:border-destructive"
       />
       <p
         id={`${id}-hint`}
-        className={cn("text-xs", invalid ? "text-[#FF85A1]" : "text-muted-foreground")}
+        className={cn("text-xs", invalid ? "text-rose" : "text-muted-foreground")}
       >
         {invalid
           ? t("reason.tooShort", { count: MIN_REASON_LENGTH })
@@ -98,12 +98,12 @@ export function ReasonDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-xl border-border/80 bg-[#141414] text-[13px]">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-xl border-border/80 bg-card text-[13px]">
         <form onSubmit={submit} className="space-y-5" noValidate>
           <DialogHeader className="space-y-2 text-start">
             <DialogTitle className="flex items-center gap-2 font-display text-lg uppercase tracking-[0.08em]">
               {tone === "danger" && (
-                <AlertTriangle className="size-4 text-[#FF85A1]" aria-hidden="true" />
+                <AlertTriangle className="size-4 text-rose" aria-hidden="true" />
               )}
               {title}
             </DialogTitle>

@@ -90,34 +90,34 @@ function DevDesignSystemPage() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            <div className="rounded-xl border border-border/60 bg-[#0B0B0B] p-4 space-y-3">
-              <div className="h-14 rounded-lg bg-[#0B0B0B] border border-border" />
+            <div className="rounded-xl border border-border/60 bg-background p-4 space-y-3">
+              <div className="h-14 rounded-lg bg-background border border-border" />
               <div>
                 <p className="text-xs font-semibold text-foreground">Deep Charcoal</p>
-                <p className="text-[0.65rem] font-mono text-muted-foreground">#0B0B0B · Canvas</p>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-border/60 bg-[#141414] p-4 space-y-3">
-              <div className="h-14 rounded-lg bg-[#141414] border border-border" />
-              <div>
-                <p className="text-xs font-semibold text-foreground">Surface Card</p>
-                <p className="text-[0.65rem] font-mono text-muted-foreground">#141414 · Card</p>
+                <p className="text-[0.65rem] font-mono text-muted-foreground">#FDF8EF · Canvas</p>
               </div>
             </div>
 
             <div className="rounded-xl border border-border/60 bg-card p-4 space-y-3">
-              <div className="h-14 rounded-lg bg-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.4)]" />
+              <div className="h-14 rounded-lg bg-card border border-border" />
               <div>
-                <p className="text-xs font-semibold text-[#D4AF37]">Burnished Gold</p>
+                <p className="text-xs font-semibold text-foreground">Surface Card</p>
+                <p className="text-[0.65rem] font-mono text-muted-foreground">#FFFFFF · Card</p>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-border/60 bg-card p-4 space-y-3">
+              <div className="h-14 rounded-lg bg-primary shadow-[0_0_20px_rgba(243,182,63,0.4)]" />
+              <div>
+                <p className="text-xs font-semibold text-primary">Burnished Gold</p>
                 <p className="text-[0.65rem] font-mono text-muted-foreground">#D4AF37 · Primary</p>
               </div>
             </div>
 
             <div className="rounded-xl border border-border/60 bg-card p-4 space-y-3">
-              <div className="h-14 rounded-lg bg-[#8B002B] shadow-[0_0_20px_rgba(139,0,43,0.3)]" />
+              <div className="h-14 rounded-lg bg-destructive shadow-[0_0_20px_rgba(179,32,63,0.3)]" />
               <div>
-                <p className="text-xs font-semibold text-[#FF85A1]">Muted Ruby</p>
+                <p className="text-xs font-semibold text-rose">Muted Ruby</p>
                 <p className="text-[0.65rem] font-mono text-muted-foreground">
                   #8B002B · Destructive
                 </p>
@@ -125,15 +125,15 @@ function DevDesignSystemPage() {
             </div>
 
             <div className="rounded-xl border border-border/60 bg-card p-4 space-y-3">
-              <div className="h-14 rounded-lg bg-[#A2E8DD] shadow-[0_0_20px_rgba(162,232,221,0.3)]" />
+              <div className="h-14 rounded-lg bg-lagoon shadow-[0_0_20px_rgba(27,111,102,0.3)]" />
               <div>
-                <p className="text-xs font-semibold text-[#A2E8DD]">Jade Mint</p>
+                <p className="text-xs font-semibold text-lagoon">Jade Mint</p>
                 <p className="text-[0.65rem] font-mono text-muted-foreground">#A2E8DD · Success</p>
               </div>
             </div>
 
             <div className="rounded-xl border border-border/60 bg-card p-4 space-y-3">
-              <div className="h-14 rounded-lg bg-[#F8F9FA]" />
+              <div className="h-14 rounded-lg bg-foreground" />
               <div>
                 <p className="text-xs font-semibold text-foreground">Bone White</p>
                 <p className="text-[0.65rem] font-mono text-muted-foreground">
@@ -162,7 +162,7 @@ function DevDesignSystemPage() {
             </Button>
             <Button
               onClick={() => triggerToast("jade")}
-              className="bg-[#A2E8DD] text-[#0B0B0B] hover:brightness-110 text-xs uppercase tracking-wider font-semibold"
+              className="bg-lagoon text-background hover:brightness-110 text-xs uppercase tracking-wider font-semibold"
             >
               Trigger Jade Success Toast
             </Button>
@@ -185,7 +185,7 @@ function DevDesignSystemPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="rounded-xl border border-primary/20 bg-[#141414] p-6 text-center space-y-4">
+            <div className="rounded-xl border border-primary/20 bg-card p-6 text-center space-y-4">
               <div className="flex justify-center">
                 <ArchitecturalDoorway className="size-24" />
               </div>
@@ -194,7 +194,7 @@ function DevDesignSystemPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-primary/20 bg-[#141414] p-6 text-center space-y-4">
+            <div className="rounded-xl border border-primary/20 bg-card p-6 text-center space-y-4">
               <div className="flex justify-center">
                 <ArchitecturalTools className="size-24" />
               </div>
@@ -203,7 +203,7 @@ function DevDesignSystemPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-primary/20 bg-[#141414] p-6 text-center space-y-4">
+            <div className="rounded-xl border border-primary/20 bg-card p-6 text-center space-y-4">
               <div className="flex justify-center">
                 <ArchitecturalLedger className="size-24" />
               </div>
@@ -212,7 +212,7 @@ function DevDesignSystemPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-primary/20 bg-[#141414] p-6 text-center space-y-4">
+            <div className="rounded-xl border border-primary/20 bg-card p-6 text-center space-y-4">
               <div className="flex justify-center">
                 <ArchitecturalArch404 className="size-24" />
               </div>

@@ -175,19 +175,19 @@ function BookingBody({ initial, onClose }: { initial: Booking; onClose: () => vo
           variant="card"
           className="size-full"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
         <div className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate font-serif text-xl text-[#F8F9FA]">{booking.unitName}</p>
+            <p className="truncate font-serif text-xl text-foreground">{booking.unitName}</p>
             <p className="truncate text-xs text-muted-foreground">{booking.propertyName}</p>
           </div>
           {synced && platform ? (
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#A2E8DD]/40 bg-[#0F1A18]/90 px-2.5 py-1 text-[0.65rem] text-[#A2E8DD] backdrop-blur">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-lagoon/40 bg-accent-lagoon/90 px-2.5 py-1 text-[0.65rem] text-lagoon backdrop-blur">
               <ChannelMark platform={platform} className="size-3.5 text-[0.5rem]" />
               {t("bookings.syncedFrom", { platform: t(`channels.platform.${platform}`) })}
             </span>
           ) : (
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary/40 bg-[#17150F]/90 px-2.5 py-1 text-[0.65rem] text-primary backdrop-blur">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary/40 bg-accent-gold/90 px-2.5 py-1 text-[0.65rem] text-primary backdrop-blur">
               <KeyRound className="size-3" aria-hidden="true" />
               {t("bookings.sourceName.direct")}
             </span>
@@ -196,15 +196,15 @@ function BookingBody({ initial, onClose }: { initial: Booking; onClose: () => vo
       </div>
 
       {synced && platform && (
-        <p className="flex items-start gap-2.5 rounded-lg border border-[#A2E8DD]/30 bg-[#A2E8DD]/[0.06] p-3 text-xs leading-relaxed text-muted-foreground">
-          <Lock className="mt-0.5 size-3.5 shrink-0 text-[#A2E8DD]" aria-hidden="true" />
+        <p className="flex items-start gap-2.5 rounded-lg border border-lagoon/30 bg-lagoon/[0.06] p-3 text-xs leading-relaxed text-muted-foreground">
+          <Lock className="mt-0.5 size-3.5 shrink-0 text-lagoon" aria-hidden="true" />
           {t("bookingDrawer.syncedNote", { platform: t(`channels.platform.${platform}`) })}
         </p>
       )}
       {cancelled && (
         <p
           role="status"
-          className="rounded-lg border border-[#FF85A1]/40 bg-destructive/10 p-3 text-xs leading-relaxed text-[#FF85A1]"
+          className="rounded-lg border border-rose/40 bg-destructive/10 p-3 text-xs leading-relaxed text-rose"
         >
           {t("bookingDrawer.cancelledNote")}
         </p>
@@ -213,13 +213,13 @@ function BookingBody({ initial, onClose }: { initial: Booking; onClose: () => vo
       {/* Guest card */}
       <section
         aria-label={t("bookingDrawer.guest")}
-        className="space-y-4 rounded-xl border border-border/70 bg-[#161616] p-4"
+        className="space-y-4 rounded-xl border border-border/70 bg-muted p-4"
       >
         <div className="flex items-center gap-3">
           <InitialsAvatar name={booking.guest.name} size="lg" />
           <div className="min-w-0">
             <p className="text-label-caps text-muted-foreground">{t("bookingDrawer.guest")}</p>
-            <p className="truncate font-serif text-xl leading-tight text-[#F8F9FA]">
+            <p className="truncate font-serif text-xl leading-tight text-foreground">
               {booking.guest.name}
             </p>
             <p className="truncate text-xs text-muted-foreground">
@@ -242,7 +242,7 @@ function BookingBody({ initial, onClose }: { initial: Booking; onClose: () => vo
       {/* Stay */}
       <section
         aria-label={t("bookingDrawer.stay")}
-        className="space-y-4 rounded-xl border border-border/70 bg-[#161616] p-4"
+        className="space-y-4 rounded-xl border border-border/70 bg-muted p-4"
       >
         <div className="flex items-center justify-between gap-3">
           <h4 className="text-label-caps text-muted-foreground">{t("bookingDrawer.stay")}</h4>
@@ -311,7 +311,7 @@ function BookingBody({ initial, onClose }: { initial: Booking; onClose: () => vo
         <div className="border-t border-border/60 pt-4">
           {detail.isError ? (
             <div role="alert" className="flex items-center justify-between gap-3 text-xs">
-              <span className="text-[#FF85A1]">{t("bookingDrawer.timelineFailed")}</span>
+              <span className="text-rose">{t("bookingDrawer.timelineFailed")}</span>
               <Button
                 type="button"
                 variant="ghost"
@@ -339,8 +339,8 @@ function BookingBody({ initial, onClose }: { initial: Booking; onClose: () => vo
                       className={cn(
                         "grid size-6 shrink-0 place-items-center rounded-full border",
                         item.event === "cancelled"
-                          ? "border-[#FF85A1] bg-destructive/20 text-[#FF85A1]"
-                          : "border-[#A2E8DD] bg-[#A2E8DD]/15 text-[#A2E8DD]",
+                          ? "border-rose bg-destructive/20 text-rose"
+                          : "border-lagoon bg-lagoon/15 text-lagoon",
                       )}
                     >
                       <Check className="size-3" aria-hidden="true" />
@@ -372,7 +372,7 @@ function BookingBody({ initial, onClose }: { initial: Booking; onClose: () => vo
                   variant="outline"
                   disabled={busy}
                   onClick={() => run(checkInAction, "bookingDrawer.checkedInDone")}
-                  className="h-9 border-[#A2E8DD]/50 text-[#A2E8DD]"
+                  className="h-9 border-lagoon/50 text-lagoon"
                 >
                   {t("bookingDrawer.checkInAction")}
                 </Button>
@@ -399,7 +399,7 @@ function BookingBody({ initial, onClose }: { initial: Booking; onClose: () => vo
       {/* Payment */}
       <section
         aria-label={t("bookingDrawer.payment")}
-        className="space-y-3 rounded-xl border border-border/70 bg-[#161616] p-4"
+        className="space-y-3 rounded-xl border border-border/70 bg-muted p-4"
       >
         <div className="flex items-center justify-between gap-3">
           <h4 className="text-label-caps text-muted-foreground">{t("bookingDrawer.payment")}</h4>
@@ -474,7 +474,7 @@ function BookingBody({ initial, onClose }: { initial: Booking; onClose: () => vo
           placeholder={t("bookingDrawer.internalNotesPlaceholder")}
           rows={3}
           readOnly={!notesEdit}
-          className="border-border/80 bg-[#161616] text-sm"
+          className="border-border/80 bg-muted text-sm"
         />
         <p className="text-[0.68rem] text-muted-foreground">
           {t("bookingDrawer.internalNotesHint")}
@@ -491,7 +491,7 @@ function BookingBody({ initial, onClose }: { initial: Booking; onClose: () => vo
                 variant="ghost"
                 disabled={busy}
                 onClick={() => setCancelOpen(true)}
-                className="h-9 text-[#FF85A1] hover:text-[#FF85A1]"
+                className="h-9 text-rose hover:text-rose"
               >
                 {t("bookingDrawer.cancelBooking")}
               </Button>
@@ -587,10 +587,10 @@ function LabeledInput({
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={invalid}
         {...(error ? { "aria-describedby": `${id}-error` } : {})}
-        className="h-10 border-border/80 bg-[#121212] text-sm"
+        className="h-10 border-border/80 bg-muted text-sm"
       />
       {error && (
-        <p id={`${id}-error`} className="text-[0.7rem] text-[#FF85A1]">
+        <p id={`${id}-error`} className="text-[0.7rem] text-rose">
           {error}
         </p>
       )}
@@ -624,7 +624,7 @@ function Segmented<T extends string>({
               "rounded-lg border py-2 text-[0.7rem] font-semibold uppercase tracking-wider transition-colors",
               value === option.value
                 ? "border-primary bg-primary/15 text-primary"
-                : "border-border/60 bg-[#121212] text-muted-foreground hover:text-foreground",
+                : "border-border/60 bg-muted text-muted-foreground hover:text-foreground",
             )}
           >
             {option.label}

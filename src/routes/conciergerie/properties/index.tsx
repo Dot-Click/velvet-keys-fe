@@ -248,7 +248,7 @@ function NameCell({ property }: { property: Property }) {
         />
       </span>
       <span className="min-w-0">
-        <span className="block truncate font-serif text-[0.98rem] text-[#F8F9FA]">
+        <span className="block truncate font-serif text-[0.98rem] text-foreground">
           {property.name}
         </span>
         <span className="block truncate text-[0.7rem] text-muted-foreground">{property.city}</span>

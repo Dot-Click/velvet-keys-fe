@@ -41,7 +41,7 @@ export function RentInvoicePreviewDialog({
 
   return (
     <Dialog open={Boolean(invoice)} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[92vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border-primary/30 bg-[#141414] sm:rounded-2xl">
+      <DialogContent className="max-h-[92vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border-primary/30 bg-card sm:rounded-2xl">
         <DialogHeader className="flex flex-col gap-3 pe-8 text-start rtl:ps-8 sm:flex-row sm:items-center sm:justify-between sm:text-start">
           <div className="space-y-1">
             <p className="text-label-caps text-primary">{t("rentInvoices.previewBadge")}</p>
@@ -75,7 +75,7 @@ export function RentInvoicePreviewDialog({
             </PrintCopy>
           </>
         ) : (
-          <div className="space-y-4 rounded-lg bg-[#F8F9FA]/5 p-6" aria-busy="true">
+          <div className="space-y-4 rounded-lg bg-foreground/5 p-6" aria-busy="true">
             <Skeleton className="h-16 w-2/3" />
             <Skeleton className="h-24 w-full" />
             <Skeleton className="h-32 w-full" />

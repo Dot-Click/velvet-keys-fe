@@ -45,7 +45,7 @@ export function InvoiceHeaderPreview({ legal }: { legal: CompanyLegal }) {
       <SubscriptionInvoiceDocument invoice={invoice} overview={context} />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[18%] bg-gradient-to-t from-[#121212] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[18%] bg-gradient-to-t from-muted to-transparent"
       />
     </div>
   );

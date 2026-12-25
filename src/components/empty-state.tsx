@@ -82,7 +82,7 @@ export function EmptyState({
         return <ArchitecturalDocument className="size-24 mb-3" />;
       default:
         return icon ? (
-          <div className="relative mb-5 grid size-14 place-items-center rounded-full border border-primary/30 bg-gradient-to-b from-[#1C1A14] to-[#121212] text-primary shadow-[0_0_24px_rgba(212,175,55,0.12)]">
+          <div className="relative mb-5 grid size-14 place-items-center rounded-full border border-primary/30 bg-gradient-to-b from-accent-gold to-muted text-primary shadow-[0_0_24px_rgba(243,182,63,0.12)]">
             <div className="size-6 [&_svg]:size-full">{icon}</div>
           </div>
         ) : (

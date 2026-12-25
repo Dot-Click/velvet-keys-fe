@@ -239,14 +239,14 @@ function TicketBody({
         </>
       )}
 
-      <p className="whitespace-pre-line rounded-xl border border-border/70 bg-[#161616] p-4 text-sm leading-relaxed text-foreground">
+      <p className="whitespace-pre-line rounded-xl border border-border/70 bg-muted p-4 text-sm leading-relaxed text-foreground">
         {ticket.description}
       </p>
 
       <AssignedWorkers ticket={ticket} canWrite={canWrite} showContacts={!ownerView} />
 
       <div className="grid grid-cols-1 gap-3">
-        <div className="rounded-xl border border-border/70 bg-[#161616] p-4">
+        <div className="rounded-xl border border-border/70 bg-muted p-4">
           <p className="text-[0.7rem] text-muted-foreground">
             {ticket.actualCostMinor !== null
               ? t("maintenance.actualCostLabel")
@@ -313,15 +313,15 @@ function ActivityTimeline({ events }: { events: TicketEvent[] }) {
           <li key={`${event.at}-${index}`} className="relative">
             <span
               className={cn(
-                "absolute -start-8 top-0 grid size-6 place-items-center rounded-full border bg-[#141414]",
-                latest ? "border-primary text-primary" : "border-[#A2E8DD]/60 text-[#A2E8DD]",
+                "absolute -start-8 top-0 grid size-6 place-items-center rounded-full border bg-card",
+                latest ? "border-primary text-primary" : "border-lagoon/60 text-lagoon",
               )}
             >
               <Icon className="size-3" aria-hidden="true" />
             </span>
             <p className="text-sm text-foreground">{eventLabel(event, t)}</p>
             {event.type === "note" && event.note && (
-              <p className="mt-0.5 whitespace-pre-line rounded-lg bg-[#121212] px-3 py-2 text-xs text-foreground/90">
+              <p className="mt-0.5 whitespace-pre-line rounded-lg bg-muted px-3 py-2 text-xs text-foreground/90">
                 {event.note}
               </p>
             )}
@@ -354,7 +354,7 @@ function Lightbox({
   return (
     <Dialog open={index !== null} onOpenChange={(open) => !open && onChange(null)}>
       <DialogContent
-        className="w-[calc(100%-2rem)] max-w-4xl border-border bg-[#0B0B0B] p-3 sm:rounded-2xl"
+        className="w-[calc(100%-2rem)] max-w-4xl border-border bg-background p-3 sm:rounded-2xl"
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") step(1);
           if (event.key === "ArrowLeft") step(-1);
@@ -397,7 +397,7 @@ function Lightbox({
             )}
             <p
               className={cn(
-                "absolute start-1/2 -translate-x-1/2 rounded-full bg-black/60 px-2.5 py-0.5 text-xs tabular-nums text-foreground",
+                "absolute start-1/2 -translate-x-1/2 rounded-full bg-black/60 px-2.5 py-0.5 text-xs tabular-nums text-white",
                 isVideoMedia(photo) ? "top-2" : "bottom-2",
               )}
             >
@@ -410,7 +410,7 @@ function Lightbox({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t("maintenance.downloadMedia", { number: index + 1 })}
-                className="absolute start-2 top-2 grid size-9 place-items-center rounded-full border border-border/80 bg-[#0B0B0B]/85 text-foreground hover:text-primary"
+                className="absolute start-2 top-2 grid size-9 place-items-center rounded-full border border-border/80 bg-background/85 text-foreground hover:text-primary"
               >
                 <Download className="size-4" aria-hidden="true" />
               </a>
@@ -456,7 +456,7 @@ function AssignedWorkers({
   }
 
   return (
-    <section className="space-y-3 rounded-xl border border-border/70 bg-[#161616] p-4">
+    <section className="space-y-3 rounded-xl border border-border/70 bg-muted p-4">
       <div className="flex items-center justify-between gap-2">
         <h4 className="text-[0.7rem] text-muted-foreground">{t("maintenance.fieldWorkers")}</h4>
         {canWrite && !editing && (

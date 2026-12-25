@@ -41,7 +41,7 @@ export function GenerateInvoicesDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl border-primary/30 bg-[#141414] sm:rounded-2xl">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl border-primary/30 bg-card sm:rounded-2xl">
         {open && <Progress month={month} items={items} run={run} onClose={onClose} />}
       </DialogContent>
     </Dialog>
@@ -105,7 +105,7 @@ function Progress({
       {failed ? (
         <p
           role="alert"
-          className="rounded-xl border border-[#FF85A1]/40 bg-destructive/15 p-4 text-sm text-[#FF85A1]"
+          className="rounded-xl border border-rose/40 bg-destructive/15 p-4 text-sm text-rose"
         >
           {t("rentInvoices.generateModal.failed")}
         </p>
@@ -130,7 +130,7 @@ function Progress({
                   className={cn(
                     "flex items-center gap-3 rounded-lg border px-3 py-2 text-xs transition-colors",
                     finished
-                      ? "border-[#A2E8DD]/30 bg-[#A2E8DD]/[0.06]"
+                      ? "border-lagoon/30 bg-lagoon/[0.06]"
                       : active
                         ? "border-primary/40 bg-primary/[0.06]"
                         : "border-border/50 opacity-50",
@@ -143,7 +143,7 @@ function Progress({
                           key="done"
                           initial={{ scale: 0.4, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
-                          className="text-[#A2E8DD]"
+                          className="text-lagoon"
                         >
                           <Check className="size-4" aria-hidden="true" />
                         </motion.span>

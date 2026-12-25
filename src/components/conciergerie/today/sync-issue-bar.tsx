@@ -36,15 +36,15 @@ export function SyncIssueBar({ count }: { count: number }) {
   return (
     <div
       role="alert"
-      className="flex items-center gap-3 rounded-lg border border-border/70 border-s-[3px] border-s-[#FF85A1] bg-[#191214] px-3 py-2 text-xs"
+      className="flex items-center gap-3 rounded-lg border border-border/70 border-s-[3px] border-s-rose bg-accent-rose px-3 py-2 text-xs"
     >
-      <AlertTriangle className="size-4 shrink-0 text-[#FF85A1]" aria-hidden="true" />
+      <AlertTriangle className="size-4 shrink-0 text-rose" aria-hidden="true" />
       <p className="min-w-0 flex-1 truncate text-foreground/90">
         {t("today.syncCount", { count })}
       </p>
       <Link
         to="/conciergerie/channels"
-        className="group inline-flex shrink-0 items-center gap-1 font-medium text-[#FF85A1] hover:underline"
+        className="group inline-flex shrink-0 items-center gap-1 font-medium text-rose hover:underline"
       >
         {t("today.openChannels")}
         <ArrowRight

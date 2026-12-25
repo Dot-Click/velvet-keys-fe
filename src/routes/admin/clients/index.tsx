@@ -168,7 +168,7 @@ function AdminClientsPage() {
       csv: (c) => c.overdueCount,
       cell: (c) =>
         c.overdueCount > 0 ? (
-          <span className="font-semibold text-[#FF85A1]">{c.overdueCount}</span>
+          <span className="font-semibold text-rose">{c.overdueCount}</span>
         ) : (
           <span className="text-muted-foreground/70">—</span>
         ),
