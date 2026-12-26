@@ -80,7 +80,7 @@ export function UnitStatusBoard({ units }: { units: UnitBoardItem[] }) {
                           upload={null}
                           className={cn(
                             "size-full rounded-lg",
-                            unit.status === "vacant_dirty" && "opacity-60",
+                            unit.status === "vacant_dirty" && "opacity-80",
                           )}
                         />
                       </button>

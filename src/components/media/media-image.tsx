@@ -108,11 +108,11 @@ function MediaFallback({ name }: { name: string }) {
     >
       <span
         aria-hidden="true"
-        className="absolute bottom-[14%] left-1/2 aspect-[3/4] h-[70%] -translate-x-1/2 rounded-t-full border border-b-0 border-primary/25"
+        className="absolute bottom-[14%] left-1/2 aspect-[3/4] h-[70%] -translate-x-1/2 rounded-t-full border border-b-0 border-primary/30"
       />
       <span
         aria-hidden="true"
-        className="relative translate-y-[12%] font-['Cormorant_Garamond',Georgia,serif] leading-none tracking-[0.04em] text-primary [font-size:clamp(0.6rem,26cqmin,4.5rem)]"
+        className="relative translate-y-[12%] font-['Cormorant_Garamond',Georgia,serif] font-semibold leading-none tracking-[0.04em] text-primary [font-size:clamp(0.7rem,30cqmin,4.5rem)]"
       >
         {initialsOf(name)}
       </span>
