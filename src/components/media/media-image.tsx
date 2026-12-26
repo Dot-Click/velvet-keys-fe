@@ -98,21 +98,21 @@ export function MediaImage({
   );
 }
 
-/** Charcoal tile with gold initials under a faint arch, sized to whatever frame holds it. */
+/** Themed tile with the unit's initials under a faint arch, sized to whatever frame holds it. */
 function MediaFallback({ name }: { name: string }) {
   return (
     <div
       role="img"
       aria-label={name}
-      className="absolute inset-0 grid place-items-center bg-[radial-gradient(120%_90%_at_50%_0%,#262421_0%,#171717_55%,#0E0E0E_100%)] [container-type:size]"
+      className="absolute inset-0 grid place-items-center bg-[radial-gradient(120%_90%_at_50%_0%,var(--secondary)_0%,var(--muted)_55%,var(--accent)_100%)] [container-type:size]"
     >
       <span
         aria-hidden="true"
-        className="absolute bottom-[14%] left-1/2 aspect-[3/4] h-[70%] -translate-x-1/2 rounded-t-full border border-b-0 border-primary/15"
+        className="absolute bottom-[14%] left-1/2 aspect-[3/4] h-[70%] -translate-x-1/2 rounded-t-full border border-b-0 border-primary/25"
       />
       <span
         aria-hidden="true"
-        className="relative translate-y-[12%] font-['Cormorant_Garamond',Georgia,serif] leading-none tracking-[0.04em] text-primary/90 [font-size:clamp(0.6rem,26cqmin,4.5rem)]"
+        className="relative translate-y-[12%] font-['Cormorant_Garamond',Georgia,serif] leading-none tracking-[0.04em] text-primary [font-size:clamp(0.6rem,26cqmin,4.5rem)]"
       >
         {initialsOf(name)}
       </span>

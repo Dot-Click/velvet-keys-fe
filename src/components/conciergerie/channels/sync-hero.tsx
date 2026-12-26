@@ -49,7 +49,7 @@ export function SyncHero({
   return (
     <section
       aria-label={t("channels.hero.label")}
-      className="relative overflow-hidden rounded-2xl border border-primary/20 bg-[radial-gradient(120%_140%_at_50%_0%,rgba(243,182,63,0.10),transparent_60%),#121212] px-5 py-5 sm:px-8"
+      className="relative overflow-hidden rounded-2xl border border-primary/20 bg-[radial-gradient(120%_140%_at_50%_0%,rgba(243,182,63,0.10),transparent_60%),var(--card)] px-5 py-5 sm:px-8"
     >
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:gap-10">
         <div className="flex flex-1 items-center gap-3 sm:gap-4" dir="ltr">

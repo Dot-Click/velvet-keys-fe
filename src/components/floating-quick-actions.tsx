@@ -67,7 +67,7 @@ export function FloatingQuickActions({ onAction, className }: FloatingQuickActio
                   onAction("booking");
                 }}
                 size="sm"
-                className="h-10 rounded-full border border-primary/40 bg-muted px-4 text-xs font-medium text-foreground shadow-xl hover:border-primary hover:bg-[#1E1C15] flex items-center gap-2 group"
+                className="h-10 rounded-full border border-primary/40 bg-muted px-4 text-xs font-medium text-foreground shadow-xl hover:border-primary hover:bg-[var(--accent-gold)] flex items-center gap-2 group"
               >
                 <UserCheck className="size-3.5 text-primary group-hover:scale-110 transition-transform" />
                 <span>{t("floatingActions.newBooking")}</span>
@@ -81,7 +81,7 @@ export function FloatingQuickActions({ onAction, className }: FloatingQuickActio
                   onAction("repair");
                 }}
                 size="sm"
-                className="h-10 rounded-full border border-destructive/40 bg-muted px-4 text-xs font-medium text-foreground shadow-xl hover:border-destructive hover:bg-[#201115] flex items-center gap-2 group"
+                className="h-10 rounded-full border border-destructive/40 bg-muted px-4 text-xs font-medium text-foreground shadow-xl hover:border-destructive hover:bg-[var(--accent-rose)] flex items-center gap-2 group"
               >
                 <Wrench className="size-3.5 text-destructive-foreground group-hover:scale-110 transition-transform" />
                 <span>{t("floatingActions.logRepair")}</span>

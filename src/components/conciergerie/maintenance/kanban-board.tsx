@@ -89,7 +89,7 @@ export function KanbanBoard({
                 drop(status);
               }}
               className={cn(
-                "flex h-[calc(100dvh-var(--shell-top,64px)-300px)] min-h-[440px] flex-col overflow-hidden rounded-2xl border bg-[#131313] transition-[border-color,box-shadow] duration-300",
+                "flex h-[calc(100dvh-var(--shell-top,64px)-300px)] min-h-[440px] flex-col overflow-hidden rounded-2xl border bg-[var(--muted)] transition-[border-color,box-shadow] duration-300",
                 over === status
                   ? "border-primary/60 shadow-[0_0_0_1px_rgba(243,182,63,0.35)]"
                   : "border-border/70",

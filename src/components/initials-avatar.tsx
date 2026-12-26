@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 const SIZE = { sm: "size-8 text-[0.68rem]", md: "size-10 text-sm", lg: "size-14 text-lg" } as const;
 const TONE = {
   gold: "border-primary/40 bg-accent-gold text-primary",
-  jade: "border-lagoon/40 bg-[#101A18] text-lagoon",
+  jade: "border-lagoon/40 bg-[var(--accent-lagoon)] text-lagoon",
 } as const;
 
 /** Round avatar with a person's initials in Cormorant. */

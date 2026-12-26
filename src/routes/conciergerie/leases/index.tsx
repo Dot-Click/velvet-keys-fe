@@ -237,7 +237,7 @@ function LeasesContent({
             mobileTitle={(lease) => <UnitCell lease={lease} />}
             rowClassName={(lease) =>
               lease.nextDueStatus === "late"
-                ? "[&>td:first-child]:shadow-[inset_3px_0_0_#FF85A1] rtl:[&>td:first-child]:shadow-[inset_-3px_0_0_#FF85A1]"
+                ? "[&>td:first-child]:shadow-[inset_3px_0_0_var(--rose)] rtl:[&>td:first-child]:shadow-[inset_-3px_0_0_var(--rose)]"
                 : undefined
             }
           />

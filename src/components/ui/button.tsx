@@ -15,7 +15,7 @@ const buttonVariants = cva(
         outline:
           "border-border bg-card/60 text-foreground hover:border-primary/50 hover:bg-card hover:text-primary active:translate-y-0",
         secondary:
-          "border-border bg-secondary text-secondary-foreground hover:border-primary/40 hover:bg-[#222222] active:translate-y-0",
+          "border-border bg-secondary text-secondary-foreground hover:border-primary/40 hover:bg-[var(--secondary)] active:translate-y-0",
         ghost:
           "border-transparent bg-transparent text-muted-foreground hover:bg-card hover:text-foreground hover:border-border/60 active:translate-y-0",
         link: "border-transparent text-primary underline-offset-4 hover:underline",

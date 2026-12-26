@@ -204,7 +204,7 @@ export function WorkerAvatars({ workers }: { workers: TicketWorker[] }) {
         />
       ))}
       {extra > 0 && (
-        <span className="grid size-6 place-items-center rounded-full bg-[#2A2A2A] text-[0.55rem] text-muted-foreground ring-2 ring-secondary">
+        <span className="grid size-6 place-items-center rounded-full bg-[var(--secondary)] text-[0.55rem] text-muted-foreground ring-2 ring-secondary">
           +{extra}
         </span>
       )}

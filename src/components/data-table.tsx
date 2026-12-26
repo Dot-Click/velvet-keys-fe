@@ -128,7 +128,7 @@ export function DataTable<T>({
                       scope="rowgroup"
                       colSpan={columns.length + (clickable ? 1 : 0)}
                       className={cn(
-                        "bg-[#171717] px-4 py-2 text-start text-[0.7rem] font-medium text-muted-foreground",
+                        "bg-[var(--muted)] px-4 py-2 text-start text-[0.7rem] font-medium text-muted-foreground",
                         scrollClassName && "sticky top-[41px] z-10",
                       )}
                     >

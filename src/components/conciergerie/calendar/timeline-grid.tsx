@@ -341,7 +341,7 @@ export function TimelineGrid({
                 ref={isToday ? todayRef : undefined}
                 className={cn(
                   "relative flex w-[var(--cal-col)] shrink-0 scroll-ms-[calc(var(--unit-col)+var(--cal-col))] flex-col items-center justify-center gap-0.5 border-e border-border/40 text-center",
-                  weekend && "bg-[#1A1612]",
+                  weekend && "bg-[var(--accent-gold)]",
                   isToday && "bg-lagoon/[0.06]",
                 )}
               >

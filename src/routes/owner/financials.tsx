@@ -268,7 +268,7 @@ function OwnerFinancialsContent({
           </p>
         </div>
 
-        <div className="rounded-xl border border-primary/40 bg-[#171510] p-6 shadow-xl space-y-2">
+        <div className="rounded-xl border border-primary/40 bg-[var(--accent-gold)] p-6 shadow-xl space-y-2">
           <p className="text-label-caps text-primary">
             {t("owner:financials.consolidatedNetProfit")}
           </p>

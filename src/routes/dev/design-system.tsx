@@ -119,7 +119,7 @@ function DevDesignSystemPage() {
               <div>
                 <p className="text-xs font-semibold text-rose">Muted Ruby</p>
                 <p className="text-[0.65rem] font-mono text-muted-foreground">
-                  #8B002B · Destructive
+                  var(--destructive) · Destructive
                 </p>
               </div>
             </div>

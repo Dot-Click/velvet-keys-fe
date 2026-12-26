@@ -180,7 +180,7 @@ export function TurnoverChip({
       title={label}
       style={pointStyle(x, 16)}
       className={cn(
-        "group absolute top-[38px] z-[25] grid size-4 place-items-center rounded-full border bg-accent-lagoon shadow-[0_0_0_2px_#111] transition-transform hover:scale-125",
+        "group absolute top-[38px] z-[25] grid size-4 place-items-center rounded-full border bg-accent-lagoon shadow-[0_0_0_2px_var(--card)] transition-transform hover:scale-125",
         done ? "border-lagoon/25 text-lagoon/40" : "border-lagoon/60 text-lagoon",
       )}
     >

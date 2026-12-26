@@ -53,7 +53,7 @@ const FILTERS = ["all", "unpaid", "late", "paid"] as const;
 type StatusFilter = (typeof FILTERS)[number];
 
 const LATE_EDGE =
-  "[&>td:first-child]:shadow-[inset_3px_0_0_#FF85A1] rtl:[&>td:first-child]:shadow-[inset_-3px_0_0_#FF85A1] border-s-[3px] border-s-rose md:border-s-0";
+  "[&>td:first-child]:shadow-[inset_3px_0_0_var(--rose)] rtl:[&>td:first-child]:shadow-[inset_-3px_0_0_var(--rose)] border-s-[3px] border-s-rose md:border-s-0";
 
 function RentInvoicesPage() {
   const { t } = useTranslation(["conciergerie", "common"]);

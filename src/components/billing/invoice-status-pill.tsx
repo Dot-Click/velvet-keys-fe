@@ -13,7 +13,7 @@ const STYLES: Record<AnyInvoiceStatus, string> = {
   sent: "border-primary/40 bg-primary/10 text-primary",
   overdue: "border-destructive/70 bg-destructive/25 text-destructive-foreground",
   draft: "border-border/80 bg-muted text-muted-foreground",
-  free: "border-border/80 bg-[#1A1A1A] text-muted-foreground",
+  free: "border-border/80 bg-[var(--secondary)] text-muted-foreground",
   void: "border-border/80 bg-muted text-muted-foreground line-through",
 };
 

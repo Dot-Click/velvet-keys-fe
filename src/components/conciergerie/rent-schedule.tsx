@@ -115,7 +115,7 @@ export function RentSchedule({
             className={cn(
               "space-y-3 rounded-xl border p-4",
               row.status === "late"
-                ? "border-destructive/50 bg-[#1C1215]"
+                ? "border-destructive/50 bg-[var(--accent-rose)]"
                 : "border-border/70 bg-muted",
               row.period === current && "ring-1 ring-primary/40",
             )}

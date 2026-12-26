@@ -422,7 +422,7 @@ function AdminInvoicesPage() {
         isSelectable={isPayable}
         rowClassName={(invoice) =>
           invoice.status === "overdue"
-            ? "shadow-[inset_3px_0_0_#8B002B] rtl:shadow-[inset_-3px_0_0_#8B002B]"
+            ? "shadow-[inset_3px_0_0_var(--destructive)] rtl:shadow-[inset_-3px_0_0_var(--destructive)]"
             : undefined
         }
         toolbar={
